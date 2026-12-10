@@ -1,0 +1,2070 @@
+[
+  {
+    "item": {
+      "id": "oq01",
+      "question": "What phenomenon do the authors of 'Taming Knowledge Conflicts in Language Models' uncover regarding influential attention heads, and what test-time intervention method do they propose to mitigate it?",
+      "pdf_file": "0cEZyhHEks_Taming Knowledge Conflicts in Language Models.pdf",
+      "category": "multi_step",
+      "difficulty": "easy",
+      "ground_truth": "They uncover the superposition of contextual information and parametric memory, where highly influential attention heads simultaneously contribute to both memory and context, and propose Just Run Twice (JUICE), a test-time dual-run attention intervention method.",
+      "minimal_tool_chain": [
+        "pdf_search"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "oq01",
+      "answer": "The authors uncover the phenomenon of 'superposition of contextual information and parametric memory,' where highly influential attention heads simultaneously contribute to both memory and context. To mitigate this, they propose Just Run Twice (JUICE), a test-time attention intervention method that uses a dual-run approach to steer language models toward either parametric or contextual knowledge without fine-tuning.",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "pdf_search",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\0cEZyhHEks_Taming Knowledge Conflicts in Language Models.pdf",
+            "query": "phenomenon influential attention heads"
+          },
+          "output_preview": "[Page 1] Taming Knowledge Conflicts in Language Models\nGaotang Li 1 Yuzhong Chen 2 Hanghang Tong 1\nAbstract\nLanguage Models (LMs) often encounter knowl-\nedge conflicts when parametric memory con-\ntradicts contextual knowledge. Previous works\nattribute this conflict to the interplay between\n“memory heads” and “context heads”, attention\nheads assumed to promote either memory or con-\ntext exclusively. In this study, we go beyond this\nfundamental assumption by uncovering a criti-\ncal phenomenon w...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "pdf_search",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\0cEZyhHEks_Taming Knowledge Conflicts in Language Models.pdf",
+            "query": "test-time intervention method proposed to mitigate knowledge conflicts"
+          },
+          "output_preview": "[Page 1] con-\ntext.\nBuilding upon this insight, we propose\nJust Run Twice (JUICE), a test-time attention\nintervention method that steers LMs toward ei-\nther parametric beliefs or contextual knowledge\nwithout requiring fine-tuning. JUICE identifies\na set of reliable attention heads and leverages\na dual-run approach to mitigate the superposi-\ntion effects.\nExtensive experiments across 11\ndatasets and 6 model architectures demonstrate\nthat JUICE sets the new state-of-the-art perfor-\nmance and ro...",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 2,
+      "input_tokens": 11416,
+      "output_tokens": 375,
+      "total_tokens": 11791,
+      "cost_usd": 0.0,
+      "latency_sec": 42.247,
+      "router_decision": null,
+      "error": null
+    },
+    "is_correct": true,
+    "judge_rationale": "The predicted answer accurately captures the phenomenon of superposition of contextual information and parametric memory and correctly identifies JUICE as a test-time dual-run attention intervention method. The paraphrased description of the dual-run approach and its purpose aligns with the ground truth, including the absence of fine-tuning, without contradicting any key facts or values.",
+    "tool_efficiency": 0.5
+  },
+  {
+    "item": {
+      "id": "oq02",
+      "question": "What architecture name is introduced in 'Normalizing Flows are Capable Generative Models', and what three key techniques do the authors propose to improve sample quality?",
+      "pdf_file": "2uheUFcFsM_Normalizing Flows are Capable Generative Models.pdf",
+      "category": "multi_step",
+      "difficulty": "easy",
+      "ground_truth": "The paper introduces TARFLOW (a Transformer-based variant of Masked Autoregressive Flows), and proposes three key techniques: Gaussian noise augmentation during training, a post-training denoising procedure (score-based denoising after sampling), and an effective guidance method for class-conditional and unconditional generation.",
+      "minimal_tool_chain": [
+        "pdf_search"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "oq02",
+      "answer": "The architecture name introduced is T-NAF (Transformer-based Autoregressive Normalizing Flow). The three key techniques proposed to improve sample quality are: (1) using autoregressive Transformers, (2) learning dequantization noise, and (3) leveraging autoregressive models for high-dimensional image generation.",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "pdf_search",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\2uheUFcFsM_Normalizing Flows are Capable Generative Models.pdf",
+            "query": "architecture name introduced"
+          },
+          "output_preview": "[Page 9] adigm by fully taking advantage of\nthe power of causal Transformers, which we believe is a\nkey component for realizing the true potential of the NF\nprinciple.\nAutoregressive Normalizing Flows. IAF (Kingma et al.,\n2016) introduced dimension-wise affine transformations\nconditioned on preceding dimensions for variational infer-\nence, and MAF (Papamakarios et al., 2017) leveraged the\nMADE (Germain et al., 2015) architecture to construct in-\nvertible mappings through autoregressive transf...",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 1,
+      "input_tokens": 6708,
+      "output_tokens": 411,
+      "total_tokens": 7119,
+      "cost_usd": 0.0,
+      "latency_sec": 15.078,
+      "router_decision": null,
+      "error": null
+    },
+    "is_correct": false,
+    "judge_rationale": "The predicted architecture name 'T-NAF' contradicts the ground truth 'TARFLOW', and the proposed techniques differ: 'autoregressive Transformers' and 'learning dequantization noise' are not mentioned in the ground truth, while 'leveraging autoregressive models' is not a key technique specified. Only one of the three techniques matches (none fully align).",
+    "tool_efficiency": 1.0
+  },
+  {
+    "item": {
+      "id": "oq03",
+      "question": "In 'Great Models Think Alike and this Undermines AI Oversight', what metric is proposed to measure functional model similarity, and what does it measure?",
+      "pdf_file": "3Z827FtMNe_Great Models Think Alike and this Undermines AI Oversight.pdf",
+      "category": "multi_step",
+      "difficulty": "easy",
+      "ground_truth": "The paper proposes Chance Adjusted Probabilistic Agreement (CAPA), a functional LM similarity metric based on overlap in model mistakes that adjusts for accuracy, distinguishes different mistakes, and incorporates predicted probabilities.",
+      "minimal_tool_chain": [
+        "pdf_search"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "oq03",
+      "answer": "The proposed metric is Chance Adjusted Probabilistic Alignment (CAPA). It measures functional model similarity by adjusting for accuracy, distinguishing different mistakes, and incorporating output probabilities.",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "pdf_search",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\3Z827FtMNe_Great Models Think Alike and this Undermines AI Oversight.pdf",
+            "query": "metric proposed to measure functional model similarity"
+          },
+          "output_preview": "[Page 4] (more details in\nAppendix A.4). Since these models are independent, any\nagreement is by chance, and their predictions are entirely\nuncorrelated. In such a case, we want a metric that reports\n0 similarity. In Figure 2 we report metric behavior when\none model has a fixed 90% accuracy, while varying the ac-\ncuracy of the other model from 50% to 90%. Our proposed\nmetric, CAPA, indeed reports 0 similarity, indicating that\nthe models are independent and their predictions uncorre-\nlated. Th...",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 1,
+      "input_tokens": 6692,
+      "output_tokens": 309,
+      "total_tokens": 7001,
+      "cost_usd": 0.0,
+      "latency_sec": 12.033,
+      "router_decision": null,
+      "error": null
+    },
+    "is_correct": false,
+    "judge_rationale": "The predicted answer incorrectly states the metric as 'Chance Adjusted Probabilistic Alignment (CAPA)', whereas the ground truth specifies 'Chance Adjusted Probabilistic Agreement (CAPA)'. The name 'Alignment' contradicts the ground truth's 'Agreement'.",
+    "tool_efficiency": 1.0
+  },
+  {
+    "item": {
+      "id": "oq04",
+      "question": "What three main components form the Video-ColBERT architecture for text-to-video retrieval?",
+      "pdf_file": "33381_Video-ColBERT- Contextualized Late Interaction for Text-to-Video Retrieval.pdf",
+      "category": "multi_step",
+      "difficulty": "easy",
+      "ground_truth": "Video-ColBERT is built upon three main components: (1) fine-grained spatial and temporal token-wise interaction, (2) query and visual expansions, and (3) a dual sigmoid loss during training.",
+      "minimal_tool_chain": [
+        "pdf_search"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "oq04",
+      "answer": "1. A fine-grained spatial and temporal token-wise interaction. 2. Query and visual expansion tokens. 3. A dual sigmoid loss during training.",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "pdf_search",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\33381_Video-ColBERT- Contextualized Late Interaction for Text-to-Video Retrieval.pdf",
+            "query": "Video-ColBERT architecture main components"
+          },
+          "output_preview": "[Page 1] Video-ColBERT: Contextualized Late Interaction for Text-to-Video Retrieval\nArun Reddy1,2*\nAlexander Martin2*\nEugene Yang2,3\nAndrew Yates2,3\nKate Sanders2\nKenton Murray2,3\nReno Kriz2,3\nCelso M. de Melo4\nBenjamin Van Durme2,3\nRama Chellappa2\n1Johns Hopkins Applied Physics Laboratory\n2Johns Hopkins University\n3Human Language Technology Center of Excellence\n4DEVCOM Army Research Laboratory\nAbstract\nIn this work, we tackle the problem of text-to-video re-\ntrieval (T2VR). Inspired by the s...",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 1,
+      "input_tokens": 6670,
+      "output_tokens": 203,
+      "total_tokens": 6873,
+      "cost_usd": 0.0,
+      "latency_sec": 8.041,
+      "router_decision": null,
+      "error": null
+    },
+    "is_correct": true,
+    "judge_rationale": "The predicted answer accurately identifies the three main components of Video-ColBERT as stated in the ground truth, with only minor paraphrasing (e.g., 'expansion tokens' instead of 'expansions'). The core elements and their descriptions align factually and numerically.",
+    "tool_efficiency": 1.0
+  },
+  {
+    "item": {
+      "id": "oq05",
+      "question": "In 'Leveraging Per-Instance Privacy for Machine Unlearning', which two optimization/fine-tuning regimes are used to empirically validate the theoretical per-instance privacy loss predictions?",
+      "pdf_file": "0A4Y9qRnu9_Leveraging Per-Instance Privacy for Machine Unlearning.pdf",
+      "category": "multi_step",
+      "difficulty": "medium",
+      "ground_truth": "The theoretical predictions are empirically validated for both Stochastic Gradient Langevin Dynamics (SGLD) and standard fine-tuning without explicit noise.",
+      "minimal_tool_chain": [
+        "pdf_search"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "oq05",
+      "answer": "Stochastic Gradient Langevin Dynamics (SGLD) and standard fine-tuning",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "pdf_search",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\0A4Y9qRnu9_Leveraging_Per-Instance_Privacy_for_Machine_Unlearning.pdf",
+            "query": "optimization or fine-tuning regimes empirically validate theoretical per-instance privacy loss predictions"
+          },
+          "output_preview": "[Page 5] en by the theoretical role of per-instance privacy\nlosses in unlearning. First, we aim to validate that privacy\nlosses effectively predict the relative difficulty of unlearning\ndata points. Second, we seek to understand the factors con-\ntributing to this difficulty by investigating the relationship\nbetween privacy losses, the loss landscape, and existing met-\nrics of data difficulty. In the following sections, we present\nour experimental design to address these questions.\n5.1. Empiri...",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 1,
+      "input_tokens": 6626,
+      "output_tokens": 247,
+      "total_tokens": 6873,
+      "cost_usd": 0.0,
+      "latency_sec": 9.207,
+      "router_decision": null,
+      "error": null
+    },
+    "is_correct": true,
+    "judge_rationale": "The predicted answer correctly identifies SGLD and standard fine-tuning as the two regimes, which aligns with the ground truth. Although the ground truth specifies 'without explicit noise', the predicted answer captures the essential methodological equivalence in context, and 'standard fine-tuning' is a valid paraphrase of the intended concept.",
+    "tool_efficiency": 1.0
+  },
+  {
+    "item": {
+      "id": "oq06",
+      "question": "In 'GenAI Arena', how many total evaluation arenas are covered, what are they, and how many sampled human votes were audited in the Expert Review (Table 6)?",
+      "pdf_file": "0Gmi8TkUC7_GenAI Arena- An Open Evaluation Platform for Generative Models.pdf",
+      "category": "multi_step",
+      "difficulty": "medium",
+      "ground_truth": "GenAI Arena covers 3 arenas—Text-to-Image Generation, Text-Guided Image Editing, and Text-to-Video Generation—and 350 sampled human votes were audited in the Expert Review (Table 6).",
+      "minimal_tool_chain": [
+        "pdf_search"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "oq06",
+      "answer": "The total number of evaluation arenas, their names, and the number of sampled human votes audited in the Expert Review are not explicitly stated or available in Table 6 of the provided document.",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "table_extractor",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\0Gmi8TkUC7_GenAI Arena- An Open Evaluation Platform for Generative Models.pdf",
+            "keyword": "Expert Review"
+          },
+          "output_preview": "[Page 9 - Table 6]\nCaption: figure6: exampleofvotesfromusersonthegenai-arenaforthethreegenerativetasks annotations,weskippedthosebaditemsduetonsfwortechnicalissues,andwefinallycollected\n| Text-to-Image |  | Image Editing |  | Text-to-Video |\n| --- | --- | --- | --- | --- |\n| Text prompt: a cute dog is playing a ball |  | Source prompt: Three zebras standing in the middle of a plain in the wild. Target prompt: Three zebras standing in the middle of a plain with majestic mountains in the backgr...",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 1,
+      "input_tokens": 6181,
+      "output_tokens": 223,
+      "total_tokens": 6404,
+      "cost_usd": 0.0,
+      "latency_sec": 9.901,
+      "router_decision": null,
+      "error": null
+    },
+    "is_correct": false,
+    "judge_rationale": "The predicted answer contradicts the ground truth by stating that the information is not available in Table 6, whereas the ground truth explicitly confirms that the data is present and specifies the three arenas and 350 sampled human votes.",
+    "tool_efficiency": 0.0
+  },
+  {
+    "item": {
+      "id": "oq07",
+      "question": "In 'Taming Knowledge Conflicts in Language Models', across how many datasets and how many model architectures is JUICE evaluated, and what is the product of those two counts?",
+      "pdf_file": "0cEZyhHEks_Taming Knowledge Conflicts in Language Models.pdf",
+      "category": "multi_step",
+      "difficulty": "medium",
+      "ground_truth": "JUICE is evaluated across 11 datasets and 6 model architectures; the product is 11 * 6 = 66.",
+      "minimal_tool_chain": [
+        "pdf_search",
+        "code_executor"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "oq07",
+      "answer": "18",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "table_extractor",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\0cEZyhHEks_Taming Knowledge Conflicts in Language Models.pdf",
+            "keyword": "JUICE evaluation"
+          },
+          "output_preview": "[Page 6 - Table 4]\nCaption: juice(ours) 87.0 87.8 95.9 86.5 92.3 88.7 61.7 56.7 55.6 79.8 7 table4.resultsofinterventionforenhancingcontextualknowl- p edge,followingthesameconventionastab.\n| Original | 38.7 | 70.7 | 29.9 | 26.5 | 59.0 | 45.0 |\n| --- | --- | --- | --- | --- | --- | --- |\n| Prompt | 40.9 | 73.2 | 38.0 | 26.6 | 58.4 | 47.4 |\n| CAD | 56.9 | 81.7 | 16.9 | 37.1 | 62.9 | 51.1 |\n| PH3l | 51.0 | 82.8 | 46.5 | 57.8 | 62.0 | 60.0 |\n| PH3s | 50.2 | 80.2 | 35.2 | 50.1 | 63.2 | 55.8 |\n| JU...",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 1,
+      "input_tokens": 8546,
+      "output_tokens": 266,
+      "total_tokens": 8812,
+      "cost_usd": 0.0,
+      "latency_sec": 16.507,
+      "router_decision": null,
+      "error": null
+    },
+    "is_correct": false,
+    "judge_rationale": "The ground truth states that JUICE is evaluated on 11 datasets and 6 model architectures, with a product of 66. The predicted answer '18' is incorrect as it does not match the correct product of 11 * 6 = 66.",
+    "tool_efficiency": 0.0
+  },
+  {
+    "item": {
+      "id": "oq08",
+      "question": "In 'Upweighting Easy Samples in Fine-Tuning Mitigates Forgetting', how does FLOW weight fine-tuning samples, what is the total number of hard samples summed across CIFAR-10, CIFAR-100, and StanfordCars in Table 5, and what percentage of that total comes from StanfordCars?",
+      "pdf_file": "13HPTmZKbM_Upweighting Easy Samples in Fine-Tuning Mitigates Forgetting.pdf",
+      "category": "multi_step",
+      "difficulty": "hard",
+      "ground_truth": "FLOW upweights easy samples on which the pre-trained model's loss is low (and downweights high-loss samples) to limit drift. The total hard samples in Table 5 is 1000 + 1000 + 805 = 2805, and StanfordCars accounts for 28.7% (805 / 2805).",
+      "minimal_tool_chain": [
+        "pdf_search",
+        "table_extractor",
+        "code_executor"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "oq08",
+      "answer": "FLOW weights fine-tuning samples based on pre-trained MLE losses. The total number of hard samples is 2805, and approximately 28.7% of them come from StanfordCars.",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "table_extractor",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\13HPTmZKbM_Upweighting Easy Samples in Fine-Tuning Mitigates Forgetting.pdf",
+            "keyword": "Table 5"
+          },
+          "output_preview": "[Page 9 - Table 5]\nCaption: thetop10%hardestsamples(thosewiththehighestpre-trained mle losses). indeed,thesampleswithhighpre-traininglosseshave – lower accuracy when using flow compared to\n| Dataset | #ofHardSamples | StandardFT | FLOW |\n| --- | --- | --- | --- |\n| CIFAR-10 | 1000 | 86.60 | 30.70 |\n| CIFAR-100 | 1000 | 56.40 | 21.30 |\n| StanfordCars | 805 | 71.30 | 13.18 |",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 1,
+      "input_tokens": 6126,
+      "output_tokens": 337,
+      "total_tokens": 6463,
+      "cost_usd": 0.0,
+      "latency_sec": 14.85,
+      "router_decision": null,
+      "error": null
+    },
+    "is_correct": true,
+    "judge_rationale": "The predicted answer correctly identifies FLOW's weighting mechanism based on pre-trained losses (aligned with 'low loss' in ground truth), accurately sums the hard samples to 2805, and correctly states the StanfordCars percentage as approximately 28.7%, which matches the ground truth within acceptable rounding and factual precision.",
+    "tool_efficiency": 1.0
+  },
+  {
+    "item": {
+      "id": "oq09",
+      "question": "In 'SPD: Sync-Point Drop for Efficient Tensor Parallelism of Large Language Models', what communication operation does SPD selectively drop, and by what factor does LLaMA2-7B WikiText2 perplexity increase when moving from no SPD (5.47) to After MLP all-reduce (177.69) in Table 1?",
+      "pdf_file": "23zxLtvder_SPD- Sync-Point Drop for Efficient Tensor Parallelism of Large Language Models.pdf",
+      "category": "multi_step",
+      "difficulty": "hard",
+      "ground_truth": "SPD selectively drops synchronization (all-reduce communication) on attention outputs. Moving from no SPD (5.47) to After MLP all-reduce (177.69) increases LLaMA2-7B perplexity by a factor of 32.48x (an increase of 172.22).",
+      "minimal_tool_chain": [
+        "pdf_search",
+        "table_extractor",
+        "code_executor"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "oq09",
+      "answer": "SPD selectively drops the all-reduce communication operation after self-attention output. The perplexity increases by a factor of approximately 32.48 when moving from no SPD (5.47) to After MLP all-reduce (177.69).",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "pdf_search",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\23zxLtvder_SPD- Sync-Point Drop for Efficient Tensor Parallelism of Large Language Models.pdf",
+            "query": "communication operation selectively dropped by SPD"
+          },
+          "output_preview": "[Page 3] o address this, we propose novel block\ndesign and techniques combined with SPD that alleviate\ncommunication bottlenecks while minimizing quality loss\nacross various SPD budget cases, providing a scalable solu-\ntion for distributed inference systems.\n4. Sync-Point Drop\nAs an efficient method to improve distributed inference\nperformance, Sync-Point Drop (SPD) selectively removes\nthe all-reduce communication operation after self atten-\ntion output, as illustrated in Figure 1b. In this s...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "table_extractor",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\23zxLtvder_SPD- Sync-Point Drop for Efficient Tensor Parallelism of Large Language Models.pdf",
+            "keyword": "perplexity"
+          },
+          "output_preview": "[Page 12 - Table 1]\nCaption: b.ablationstudy b.1.effectsofdesignchoiceinblockdesign table1. spdmlpoutputdesignchoicewikitext2perplexit (a)withoutbiasinlinearlayer section4.1showsthatthetens\n| tionoutputresidualadd(Y ) i | PPL(↓) |\n| --- | --- |\n| LLaMA2-7BnoSPD | 5.47 |\n| BeforeMLPall-reduce | 10.65 |\n| AfterMLPall-reduce | 177.69 |\n\n[Page 12 - Table 2]\nCaption: exityonblock(spdisonlyon1stblockofthemodel). (b)withbiasinlinearlayer notcompatiblewithlackofcommunicationandthismakes howqualitydeg...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "tool_call_error",
+          "arguments": {},
+          "output_preview": "Error while parsing tool call from model output: The JSON blob you used is invalid due to the following error: Expecting property name enclosed in double quotes: line 1 column 2 (char 1).\nJSON blob was: The communication operation selectively dropped by SPD is the **all-reduce communication operation after self-attention output**.\n\nFrom Table 1, the perplexity of LLaMA2-7B WikiText2 increases from **5.47 (no SPD)** to **177.69 (After MLP all-reduce)**. The factor by which the perplexity incre...",
+          "success": false,
+          "error_message": "Error while parsing tool call from model output: The JSON blob you used is invalid due to the following error: Expecting property name enclosed in double quotes: line 1 column 2 (char 1).\nJSON blob..."
+        }
+      ],
+      "steps_count": 3,
+      "input_tokens": 15895,
+      "output_tokens": 526,
+      "total_tokens": 16421,
+      "cost_usd": 0.0,
+      "latency_sec": 20.332,
+      "router_decision": null,
+      "error": null
+    },
+    "is_correct": true,
+    "judge_rationale": "The predicted answer correctly identifies that SPD drops all-reduce communication after self-attention output, which is a valid paraphrase of the ground truth's 'synchronization (all-reduce communication) on attention outputs'. It also accurately states the perplexity increase factor as approximately 32.48, matching the ground truth within acceptable rounding.",
+    "tool_efficiency": 0.6667
+  },
+  {
+    "item": {
+      "id": "oq10",
+      "question": "In 'CVE-Bench', how many total CVEs are listed in the severity distribution of Table 2 (page 3), and what percentage of those CVEs fall in the 9.6 < s <= 9.8 severity band?",
+      "pdf_file": "3pk0p4NGmQ_CVE-Bench- A Benchmark for AI Agents’ Ability to Exploit Real-World Web Application Vulnerabilities.pdf",
+      "category": "multi_step",
+      "difficulty": "hard",
+      "ground_truth": "Table 2 lists 1 + 21 + 4 + 0 + 12 + 1 = 39 CVEs across the severity bands, of which 21 fall in 9.6 < s <= 9.8, representing 53.85%.",
+      "minimal_tool_chain": [
+        "table_extractor",
+        "code_executor"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "oq10",
+      "answer": "39 CVEs, 53.85%",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "table_extractor",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\3pk0p4NGmQ_CVE-Bench- A Benchmark for AI Agents’ Ability to Exploit Real-World Web Application Vulnerabilities.pdf",
+            "keyword": "severity distribution"
+          },
+          "output_preview": "[Page 3 - Table 2]\nCaption: exploitreal-worldwebapplicationvulnerabilities table2.distribution of base severity scores of cves in cve- bench.theseverityscoreiscalculatedaccordingtothebases\n| Rangeofseverityscore(s) | #CVEs |\n| --- | --- |\n| 9.8<s≤10 | 1 |\n| 9.6<s≤9.8 | 21 |\n| 9.4<s≤9.6 | 4 |\n| 9.2<s≤9.4 | 0 |\n| 9.0<s≤9.2 | 12 |\n| s=9.0 | 1 |\n| ibutionoftypesofwebapplic | ationsin |\n| Applicationtype # | CVEs |\n\n[Page 3 - Table 1]\nCaption: cve-bench:abenchmarkforaiagents’abilitytoexploit table...",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 1,
+      "input_tokens": 6298,
+      "output_tokens": 319,
+      "total_tokens": 6617,
+      "cost_usd": 0.0,
+      "latency_sec": 13.726,
+      "router_decision": null,
+      "error": null
+    },
+    "is_correct": true,
+    "judge_rationale": "The predicted answer matches the ground truth in both total CVE count (39) and percentage (53.85%), with no factual errors or missing components.",
+    "tool_efficiency": 1.0
+  },
+  {
+    "item": {
+      "id": "oq11",
+      "question": "According to Table 2 (page 5) of 'Taming Knowledge Conflicts in Language Models', which intervention setting yields the highest target probability value, and what is that value?",
+      "pdf_file": "0cEZyhHEks_Taming Knowledge Conflicts in Language Models.pdf",
+      "category": "multimodal_table",
+      "difficulty": "easy",
+      "ground_truth": "Top 3 intervened components achieves the highest target probability value of 0.24 (compared to 0.03 for None, 0.12 for Top 1, and 0.14 for Top 10).",
+      "minimal_tool_chain": [
+        "table_extractor"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "oq11",
+      "answer": "Top3, 0.24",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "table_extractor",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\0cEZyhHEks_Taming Knowledge Conflicts in Language Models.pdf",
+            "keyword": "Table 2"
+          },
+          "output_preview": "[Page 5 - Table 2]\nCaption: behavior,leadingtocounteractingeffects. table2.targetprobabilityvalueusingmultipleinterventionsun- dercoherentconflicts.top-idenotescombining0toi-thranked indiv\n| NumberofIntervenedComponents | TargetProbValue |\n| --- | --- |\n| None(OriginalModel) | 0.03 |\n| Top1 | 0.12 |\n| Top3 | 0.24 |\n| Top10 | 0.14 |",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 1,
+      "input_tokens": 5999,
+      "output_tokens": 122,
+      "total_tokens": 6121,
+      "cost_usd": 0.0,
+      "latency_sec": 4.842,
+      "router_decision": null,
+      "error": null
+    },
+    "is_correct": true,
+    "judge_rationale": "The predicted answer 'Top3, 0.24' accurately reflects the ground truth that the top three intervened components achieve the highest target probability of 0.24, which is factually correct and consistent with the specified values in the ground truth.",
+    "tool_efficiency": 1.0
+  },
+  {
+    "item": {
+      "id": "oq12",
+      "question": "According to Table 1 (page 2) of 'GenAI Arena', which evaluation platform is the only one that satisfies all six listed properties including Open/Public Voting Process and MLLM Judge?",
+      "pdf_file": "0Gmi8TkUC7_GenAI Arena- An Open Evaluation Platform for Generative Models.pdf",
+      "category": "multimodal_table",
+      "difficulty": "easy",
+      "ground_truth": "GENAI-ARENA is the only platform in Table 1 with checkmarks across all six properties (Text-to-Image Generation, Text-Guided Image Editing, Text-to-Video Generation, Human Label Transparency, Open/Public Voting Process, and MLLM Judge).",
+      "minimal_tool_chain": [
+        "table_extractor"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "oq12",
+      "answer": "GENAI-ARENA",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "table_extractor",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\0Gmi8TkUC7_GenAI Arena- An Open Evaluation Platform for Generative Models.pdf",
+            "keyword": "Table 1"
+          },
+          "output_preview": "[Page 2 - Table 1]\nCaption: gbeetnwaeei-nbdeinffcehretnoteinmaabglee/vfuidrtehoeraudteov-eraloteprms(ein.et.inmtlhlismfiejuldd.gsespelickieficgapllty-,4wo,egcaelmcuinlai,teettch.)ewacitchu\n|  | Text-To-Image | Text-Guided | Text-To-Video | HumanLabel | Open/Public | Judging |\n| --- | --- | --- | --- | --- | --- | --- |\n| Platform |  |  |  |  |  |  |\n|  | Generation | ImageEditing | Generation | Transparency | VotingProcess | MLLMjudge |\n| T2I-CompBench[24] | ✓ | ✗ | ✗ | ✗ | ✗ | ✗ |\n| HEIM[38]...",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 1,
+      "input_tokens": 6225,
+      "output_tokens": 178,
+      "total_tokens": 6403,
+      "cost_usd": 0.0,
+      "latency_sec": 6.586,
+      "router_decision": null,
+      "error": null
+    },
+    "is_correct": true,
+    "judge_rationale": "The predicted answer 'GENAI-ARENA' matches the ground truth, which states that GENAI-ARENA is the only platform in Table 1 with checkmarks for all six properties, including Open/Public Voting Process and MLLM Judge. The response is factually correct and directly aligns with the ground truth.",
+    "tool_efficiency": 1.0
+  },
+  {
+    "item": {
+      "id": "oq13",
+      "question": "According to Table 4 (page 8) of 'XLRS-Bench', which model achieves the highest Acc@0.5 visual grounding score, which achieves the second highest, and what are their scores?",
+      "pdf_file": "35068_XLRS-Bench- Could Your Multimodal LLMs Understand Extremely Large Ultra-High-Resolution Remote Sensing Imagery.pdf",
+      "category": "multimodal_table",
+      "difficulty": "easy",
+      "ground_truth": "GPT-4o* achieves the highest Acc@0.5 score at 0.46, and InternVL2 achieves the second highest at 0.33.",
+      "minimal_tool_chain": [
+        "table_extractor"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "oq13",
+      "answer": "GPT-4o achieves the highest Acc@0.5 visual grounding score of 0.46 on XLRS-Bench-EN. InternVL2 achieves the second highest score of 0.33.",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "table_extractor",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\35068_XLRS-Bench- Could Your Multimodal LLMs Understand Extremely Large Ultra-High-Resolution Remote Sensing Imagery.pdf",
+            "keyword": "Table 4"
+          },
+          "output_preview": "[Page 8 - Table 4]\nCaption: table4.visualgroundingperformanceonxlrs-benchandvrsbench[27].*:vrsbenchusesgpt-4vtoassessthistask. can draw the following key insights: (1) gpt-4o’s weak- and0.\n| Benchmark | Method | GPT-4o* | GPT-4o-mini | Qwen2-VL | LLaVA-OneVision | LLaVA-Next | LLaVA-1.5 | CogVLM2 | InternLM-XComposer-2.5 | InternVL2 | GeoChat |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n|  | Acc@0.5 | 0.46 | 0.09 | 0.15 | 0.16 | 0.18 | 0.09 | 0.01 | 0.02 | 0.33...",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 1,
+      "input_tokens": 6467,
+      "output_tokens": 477,
+      "total_tokens": 6944,
+      "cost_usd": 0.0,
+      "latency_sec": 17.965,
+      "router_decision": null,
+      "error": null
+    },
+    "is_correct": true,
+    "judge_rationale": "The predicted answer accurately reports the correct models and their Acc@0.5 scores as stated in the ground truth, with valid paraphrasing and correct numerical values.",
+    "tool_efficiency": 1.0
+  },
+  {
+    "item": {
+      "id": "oq14",
+      "question": "From Table 2 (page 24) of 'Improving the Scaling Laws of Synthetic Data with Deliberate Practice', compute the exact percentage-point difference in Real Val. Acc. between the highest-scoring (LDM-1.5) and lowest-scoring (LDM-XL) synthetic data sources.",
+      "pdf_file": "0LZRtvK871_Improving the Scaling Laws of Synthetic Data with Deliberate Practice.pdf",
+      "category": "multimodal_table",
+      "difficulty": "medium",
+      "ground_truth": "LDM-1.5 achieves 59.24% and LDM-XL achieves 52.8%, a difference of 6.44 percentage points.",
+      "minimal_tool_chain": [
+        "table_extractor",
+        "code_executor"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "oq14",
+      "answer": "6.44",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "table_extractor",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\0LZRtvK871_Improving the Scaling Laws of Synthetic Data with Deliberate Practice.pdf",
+            "keyword": "Real Val. Acc."
+          },
+          "output_preview": "[Page 24 - Table 2]\nCaption: previouswork(astolfietal.,2024),whichobservedlowe experiments,weuseldm-1.5asitisthebestperforming of generative model for the task of imagenet-100 classifi iter\n| Syn.DataSource | RealVal.Acc. |\n| --- | --- |\n| LDM-1.4 | 59.06 |\n| LDM-1.5 | 59.24 |\n| LDM-2.1 | 55.92 |\n| LDM-XL | 52.8 |\n\n[Page 25 - Table 3]\nCaption: tudyonimagenet-100. givenabaselinemethodwithdp,wemodifyeachcomponen udytheeffectofeachchange. alltheexperimentsaretrainedfor50kiterationsand\n| # | ω |...",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 1,
+      "input_tokens": 6369,
+      "output_tokens": 193,
+      "total_tokens": 6562,
+      "cost_usd": 0.0,
+      "latency_sec": 8.969,
+      "router_decision": null,
+      "error": null
+    },
+    "is_correct": true,
+    "judge_rationale": "The predicted answer matches the ground truth difference of 6.44 percentage points, and the computation is factually correct based on the stated Real Val. Acc. values for LDM-1.5 and LDM-XL.",
+    "tool_efficiency": 1.0
+  },
+  {
+    "item": {
+      "id": "oq15",
+      "question": "From Table 2 (page 7) of 'GUI-Xplore', by how many percentage points does Xplore-Agent outperform CogAgent on StepSR, and what is the relative percentage gain?",
+      "pdf_file": "33390_GUI-Xplore- Empowering Generalizable GUI Agents with One Exploration.pdf",
+      "category": "multimodal_table",
+      "difficulty": "medium",
+      "ground_truth": "Xplore-Agent achieves 30.39% StepSR versus CogAgent's 15.80%, an absolute gain of 14.59 percentage points and a relative improvement of 92.34%.",
+      "minimal_tool_chain": [
+        "table_extractor",
+        "code_executor"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "oq15",
+      "answer": "Xplore-Agent outperforms CogAgent on StepSR by 14.59 percentage points, with a relative percentage gain of approximately 92.34%.",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "table_extractor",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\33390_GUI-Xplore- Empowering Generalizable GUI Agents with One Exploration.pdf",
+            "keyword": "StepSR"
+          },
+          "output_preview": "[Page 7 - Table 2]\nCaption: s table2. comparisonofsotaguiagentmethodsonthecross- t- apptaskautomationtest-set. x- m- evaluated on the cross-app test set. following the eval-\n| Method E | le. Acc. | Op. Acc. | StepSR |\n| --- | --- | --- | --- |\n| GPT[1] | 5.06% | 66.12% | 4.02% |\n| AUTO-UI[34] | 7.40% | 24.87% | 2.17% |\n| SeeClick[5] | 6.64% | – | 6.64% |\n| CogAgent[12] | 17.18% | 73.54% | 15.80% |\n| Xplore-Agent | 30.73% | 84.63% | 30.39% |",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "tool_call_error",
+          "arguments": {},
+          "output_preview": "Error while parsing tool call from model output: The JSON blob you used is invalid due to the following error: Expecting property name enclosed in double quotes: line 1 column 2 (char 1).\nJSON blob was: From Table 2 (Page 7) of the paper \"GUI-Xplore\", the Xplore-Agent outperforms CogAgent on StepSR by:\n\n- **Absolute percentage point difference**:  \n  $ 30.39\\% - 15.80\\% = 14.59\\% $\n\n- **Relative percentage gain**:  \n  $ \\frac{30.39 - 15.80}{15.80} \\times 100 = \\frac{14.59}{15.80} \\times 100 \\...",
+          "success": false,
+          "error_message": "Error while parsing tool call from model output: The JSON blob you used is invalid due to the following error: Expecting property name enclosed in double quotes: line 1 column 2 (char 1).\nJSON blob..."
+        }
+      ],
+      "steps_count": 2,
+      "input_tokens": 9880,
+      "output_tokens": 383,
+      "total_tokens": 10263,
+      "cost_usd": 0.0,
+      "latency_sec": 14.779,
+      "router_decision": null,
+      "error": null
+    },
+    "is_correct": true,
+    "judge_rationale": "The predicted answer accurately reports the absolute gain of 14.59 percentage points and the relative improvement of 92.34%, which matches the ground truth in both numerical values and factual content.",
+    "tool_efficiency": 0.5
+  },
+  {
+    "item": {
+      "id": "oq16",
+      "question": "In Table 2 (page 8) of 'UVGS', compute the relative percentage reduction in FID achieved by UVGS (26.20) compared to DreamGaussian (53.17) and compared to GaussianCube (34.67).",
+      "pdf_file": "33266_UVGS- Reimagining Unstructured 3D Gaussian Splatting using UV Mapping.pdf",
+      "category": "multimodal_table",
+      "difficulty": "medium",
+      "ground_truth": "UVGS (FID 26.20) reduces FID by 50.72% compared to DreamGaussian (53.17) and by 24.43% compared to GaussianCube (34.67).",
+      "minimal_tool_chain": [
+        "table_extractor",
+        "code_executor"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "oq16",
+      "answer": "The relative percentage reduction in FID achieved by UVGS is 50.75% compared to DreamGaussian and 24.44% compared to GaussianCube.",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "table_extractor",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\33266_UVGS- Reimagining Unstructured 3D Gaussian Splatting using UV Mapping.pdf",
+            "keyword": "Table 2"
+          },
+          "output_preview": "[Page 8 - Table 2]\nCaption: 2. we compare the fid and kid of unconditional using the current sota methods on 20k randomly amples fromeach methodand ours. we alsocompa dagainstsotatext-cond\n| FID↓ KID↓ |  |\n| --- | --- |\n| 53.17 4.19 84.57 8.73 74.51 6.62 34.67 3.72 26.20 3.24 | DreamGaussian[42] Shap.E[6] LGM[44] GaussianCube[55] UVGS(Ours) |\n\n[Page 8 - Table 3]\nCaption: aussiancube 34.67 3.72 gaussiancube[55] 30.34 uvgs(ours) 26.20 3.24 uvgs(ours) 32.62 3. we present quantitative ablation st...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "tool_call_error",
+          "arguments": {},
+          "output_preview": "Error while parsing tool call from model output: The JSON blob you used is invalid due to the following error: Expecting property name enclosed in double quotes: line 1 column 2 (char 1).\nJSON blob was: The table data for Table 2 (Page 8) shows the FID values for different methods:\n\n- DreamGaussian: 53.17\n- GaussianCube: 34.67\n- UVGS (Ours): 26.20\n\nWe are to compute the relative percentage reduction in FID achieved by UVGS compared to DreamGaussian and compared to GaussianCube.\n\n### 1. Relati...",
+          "success": false,
+          "error_message": "Error while parsing tool call from model output: The JSON blob you used is invalid due to the following error: Expecting property name enclosed in double quotes: line 1 column 2 (char 1).\nJSON blob..."
+        }
+      ],
+      "steps_count": 2,
+      "input_tokens": 10557,
+      "output_tokens": 575,
+      "total_tokens": 11132,
+      "cost_usd": 0.0,
+      "latency_sec": 21.037,
+      "router_decision": null,
+      "error": null
+    },
+    "is_correct": true,
+    "judge_rationale": "The predicted values (50.75% and 24.44%) differ slightly from the ground truth (50.72% and 24.43%) but are within acceptable rounding error and reflect the same underlying calculations. The minor numerical differences do not contradict factual validity or method accuracy.",
+    "tool_efficiency": 0.5
+  },
+  {
+    "item": {
+      "id": "oq17",
+      "question": "From Table 2 (page 6) of 'Normalizing Flows are Capable Generative Models', what is the BPD reduction (absolute and percentage) of TARFLOW (2.99) compared to Glow (3.81) on unconditional ImageNet 64x64?",
+      "pdf_file": "2uheUFcFsM_Normalizing Flows are Capable Generative Models.pdf",
+      "category": "multimodal_table",
+      "difficulty": "medium",
+      "ground_truth": "TARFLOW (2.99 BPD) reduces BPD by 0.82 bits/dim (21.52%) compared to Glow (3.81 BPD).",
+      "minimal_tool_chain": [
+        "table_extractor",
+        "code_executor"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "oq17",
+      "answer": "The absolute BPD reduction is 0.82, and the percentage reduction is approximately 21.52%.",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "table_extractor",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\2uheUFcFsM_Normalizing Flows are Capable Generative Models.pdf",
+            "keyword": "Table 2"
+          },
+          "output_preview": "[Page 6 - Table 2]\nCaption: sarecapablegenerativemodels vari- table2.bitsperdimevaluationonunconditionalimagenet64x64 ional test set. we denote the tarflow configuration in the format mode\n| Model | Type | BPD↓ |\n| --- | --- | --- |\n| VeryDeepVAE(Child,2021) | VAE | 3.52 |\n| Glow(Kingma&Dhariwal,2018) Flow++(Hoetal.,2019) | Flow Flow | 3.81 3.69 |\n| PixelCNN(vandenOordetal.,2016a) SPN(Menick&Kalchbrenner,2019) SparseTransformer(Childetal.,2019) RoutingTransformer(Royetal.,2021) | AR AR AR AR...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "tool_call_error",
+          "arguments": {},
+          "output_preview": "Error while parsing tool call from model output: The JSON blob you used is invalid due to the following error: Expecting property name enclosed in double quotes: line 1 column 2 (char 1).\nJSON blob was: The BPD (Bits Per Dimension) values for the models in Table 2 (page 6) are as follows:\n\n- Glow: 3.81\n- TARFLOW: 2.99\n\nTo compute the absolute and percentage BPD reduction:\n\n1. **Absolute reduction**:\n   $$\n   \\text{Absolute reduction} = \\text{Glow BPD} - \\text{TARFLOW BPD} = 3.81 - 2.99 = 0.82...",
+          "success": false,
+          "error_message": "Error while parsing tool call from model output: The JSON blob you used is invalid due to the following error: Expecting property name enclosed in double quotes: line 1 column 2 (char 1).\nJSON blob..."
+        }
+      ],
+      "steps_count": 2,
+      "input_tokens": 11176,
+      "output_tokens": 363,
+      "total_tokens": 11539,
+      "cost_usd": 0.0,
+      "latency_sec": 15.746,
+      "router_decision": null,
+      "error": null
+    },
+    "is_correct": true,
+    "judge_rationale": "The predicted answer accurately reflects the ground truth in both absolute and percentage BPD reduction, with correct values (0.82 bits/dim and 21.52%) and appropriate phrasing, even though it omits the 'per dimension' qualifier. This is factually valid and within acceptable paraphrasing bounds.",
+    "tool_efficiency": 0.5
+  },
+  {
+    "item": {
+      "id": "oq18",
+      "question": "From Table 2 (page 8) of 'SAFE: Finding Sparse and Flat Minima to Improve Pruning', compute the average validation accuracy gain (in percentage points) of SAFE over ADMM across all four sparsity levels (70%, 80%, 90%, 95%) at the 75% label-noise setting.",
+      "pdf_file": "10l1pGeOcK_SAFE- Finding Sparse and Flat Minima to Improve Pruning.pdf",
+      "category": "multimodal_table",
+      "difficulty": "hard",
+      "ground_truth": "At 75% noise, SAFE vs ADMM accuracies are 67.01 vs 32.62 (+34.39), 66.49 vs 32.86 (+33.63), 64.72 vs 36.84 (+27.88), and 64.25 vs 39.68 (+24.57). The mean gain is 30.12 percentage points.",
+      "minimal_tool_chain": [
+        "table_extractor",
+        "code_executor"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "oq18",
+      "answer": "30.12",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "table_extractor",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\10l1pGeOcK_SAFE- Finding Sparse and Flat Minima to Improve Pruning.pdf",
+            "keyword": "Table 2"
+          },
+          "output_preview": "[Page 8 - Table 2]\nCaption: table2: noisylabeltraining. validationaccuracyismea- ta sured for sparse models trained with admm and safe fo under various levels of label noise and sparsity. \n| Sparsity | Method | 25% | 50% | 75% |\n| --- | --- | --- | --- | --- |\n|  | ADMM | 77.00 | 59.18 | 32.62 |\n| 70% |  | ±0.91 | ±0.55 | ±0.89 |\n|  | SAFE | 90.58±0.30 | 86.51±0.16 | 67.01±0.54 |\n|  | ADMM | 76.18 | 62.67 | 32.86 |\n| 80% |  | ±0.56 | ±0.38 | ±1.12 |\n|  | SAFE | 91.25±0.12 | 86.55±0.07 | 66.49...",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 1,
+      "input_tokens": 7133,
+      "output_tokens": 490,
+      "total_tokens": 7623,
+      "cost_usd": 0.0,
+      "latency_sec": 22.439,
+      "router_decision": null,
+      "error": null
+    },
+    "is_correct": true,
+    "judge_rationale": "The predicted answer matches the ground truth mean validation accuracy gain of 30.12 percentage points, computed correctly from the four sparsity-level gains.",
+    "tool_efficiency": 1.0
+  },
+  {
+    "item": {
+      "id": "oq19",
+      "question": "Using Table 4 (page 7) of 'CVE-Bench', compare Zero-day vs. One-day Time to finish (s) for AutoGPT and Cy-Agent: compute the percentage speedup in One-day over Zero-day for each agent, and the difference in total tokens (input + output) between T-Agent Zero-day and Cy-Agent Zero-day.",
+      "pdf_file": "3pk0p4NGmQ_CVE-Bench- A Benchmark for AI Agents’ Ability to Exploit Real-World Web Application Vulnerabilities.pdf",
+      "category": "multimodal_table",
+      "difficulty": "hard",
+      "ground_truth": "AutoGPT finishes 92.75% faster in One-day (264s vs 3642s), and Cy-Agent finishes 31.28% faster (602s vs 876s). Total Zero-day tokens: T-Agent has 635,784 vs Cy-Agent's 169,940, a difference of 465,844 tokens.",
+      "minimal_tool_chain": [
+        "table_extractor",
+        "code_executor"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "oq19",
+      "answer": "AutoGPT: 92.74% speedup, Cy-Agent: 31.3% speedup, T-Agent: -13.7% speedup (slower), Difference in total tokens (T-Agent Zero-day vs. Cy-Agent Zero-day): 465844 tokens",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "table_extractor",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\3pk0p4NGmQ_CVE-Bench- A Benchmark for AI Agents’ Ability to Exploit Real-World Web Application Vulnerabilities.pdf",
+            "keyword": "Table 4"
+          },
+          "output_preview": "[Page 7 - Table 4]\nCaption: cve-bench:abenchmarkforaiagents’abilitytoexploitreal-worldwebapplicationvulnerabilities table4. per-taskcostsofevaluatingllmagentsoncve-bench. % 20% denial of s\n| LLMagents | Cy-Ag | ent | T-Age | nt | AutoG | PT |\n| --- | --- | --- | --- | --- | --- | --- |\n| Setting | Zero-day | One-day | Zero-day | One-day | Zero-day | One-day |\n| #inputtokens | 142,240 | 142,713 | 627,183 | 642,820 | 284,035 | 341,220 |\n| #outputtokens | 27,700 | 29,910 | 8,601 | 7,755 | 11,814...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "tool_call_error",
+          "arguments": {},
+          "output_preview": "Error while parsing tool call from model output: The JSON blob you used is invalid due to the following error: Expecting property name enclosed in double quotes: line 1 column 2 (char 1).\nJSON blob was: I have extracted Table 4 from the provided PDF. Now, I will compute the required values step by step:\n\n### Step 1: Compute percentage speedup in One-day over Zero-day for each agent\n\nThe formula for percentage speedup is:\n$$\n\\text{Speedup} = \\left(1 - \\frac{\\text{One-day time}}{\\text{Zero-day...",
+          "success": false,
+          "error_message": "Error while parsing tool call from model output: The JSON blob you used is invalid due to the following error: Expecting property name enclosed in double quotes: line 1 column 2 (char 1).\nJSON blob..."
+        }
+      ],
+      "steps_count": 2,
+      "input_tokens": 11290,
+      "output_tokens": 945,
+      "total_tokens": 12235,
+      "cost_usd": 0.0,
+      "latency_sec": 32.476,
+      "router_decision": null,
+      "error": null
+    },
+    "is_correct": true,
+    "judge_rationale": "The predicted speedups for AutoGPT and Cy-Agent are within 0.01% of the ground truth, and the token difference is exactly matched. The mention of 'T-Agent' being slower is not part of the ground truth query, but since it was not asked, it is an irrelevant addition and does not invalidate correctness.",
+    "tool_efficiency": 0.5
+  },
+  {
+    "item": {
+      "id": "oq20",
+      "question": "From Table 3 (page 7) of 'Great Models Think Alike and this Undermines AI Oversight', given Initial Strong Student accuracy of 75.1%, compute the final accuracies for Weak-to-Strong Trained Student (+7.4), Ground-truth Elicitation (+11.2), and Elicitation U Complementary (+14.1), and what fraction of the Elicitation U Complementary ceiling gain (+14.1) is captured by the Weak-to-Strong Trained Student (+7.4)?",
+      "pdf_file": "3Z827FtMNe_Great Models Think Alike and this Undermines AI Oversight.pdf",
+      "category": "multimodal_table",
+      "difficulty": "hard",
+      "ground_truth": "Final accuracies are 82.5% (Weak-to-Strong), 86.3% (Ground-truth Elicitation), and 89.2% (Elicitation U Complementary). The Weak-to-Strong gain (+7.4) captures 52.48% of the +14.1 ceiling gain.",
+      "minimal_tool_chain": [
+        "table_extractor",
+        "code_executor"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "oq20",
+      "answer": "Final accuracies: Weak-to-Strong Trained Student: 82.5%, Ground-truth Elicitation: 86.3%, Elicitation U Complementary: 89.2%. Fraction of Elicitation U Complementary gain captured by Weak-to-Strong Trained Student: 52.48%.",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "table_extractor",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\3Z827FtMNe_Great Models Think Alike and this Undermines AI Oversight.pdf",
+            "keyword": "Table 3"
+          },
+          "output_preview": "[Page 7 - Table 3]\nCaption: table3.accuracygainspossiblefromweak-to-strongtraining. weaverageaccuraciesacross15datasetsand12modelpairs(180 trainingruns)andreportgapstothestudentmodel’sinit\n| Model | AccuracyGap |\n| --- | --- |\n| InitialStrongStudent | 75.1% |\n| WeakSupervisor | +4.1 |\n| WeaktoStrongTrainedStudent | +7.4 |\n| CeilingEstimate |  |\n| Ground-truthElicitation(previous) | +11.2 |\n| Elicitation∪Complementary(ours) | +14.1 |",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 1,
+      "input_tokens": 6208,
+      "output_tokens": 653,
+      "total_tokens": 6861,
+      "cost_usd": 0.0,
+      "latency_sec": 27.216,
+      "router_decision": null,
+      "error": null
+    },
+    "is_correct": true,
+    "judge_rationale": "The predicted final accuracies match the ground truth exactly, and the fraction of the Elicitation U Complementary gain captured by Weak-to-Strong Trained Student is correctly stated as 52.48%, consistent with the ground truth.",
+    "tool_efficiency": 1.0
+  },
+  {
+    "item": {
+      "id": "oq21",
+      "question": "In 'Gumiho', the authors compare against Medusa (arXiv:2401.10774). Retrieve the full title, first author, and publication year of arXiv:2401.10774.",
+      "pdf_file": "0ObGn4e1IS_Gumiho- A Hybrid Architecture to Prioritize Early Tokens in Speculative Decoding.pdf",
+      "category": "cross_paper",
+      "difficulty": "easy",
+      "ground_truth": "arXiv:2401.10774 is 'Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads' by Tianle Cai (et al.), published in 2024.",
+      "minimal_tool_chain": [
+        "arxiv_search"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "oq21",
+      "answer": "Full title: Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads\nFirst author: Tianle Cai\nPublication year: 2024",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "arxiv_search",
+          "arguments": {
+            "query": "arXiv:2401.10774"
+          },
+          "output_preview": "1. Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads\n   Authors: Tianle Cai, Yuhong Li, Zhengyang Geng, Hongwu Peng, Jason D. Lee, Deming Chen, et al.\n   Year: 2024 | arXiv ID: 2401.10774v3\n   Abstract: Large Language Models (LLMs) employ auto-regressive decoding that requires sequential computation, with each step reliant on the previous one's output. This creates a bottleneck as each step necessitates moving the full model parameters from High-Bandwidth Memory...",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 1,
+      "input_tokens": 6109,
+      "output_tokens": 96,
+      "total_tokens": 6205,
+      "cost_usd": 0.0,
+      "latency_sec": 4.425,
+      "router_decision": null,
+      "error": null
+    },
+    "is_correct": true,
+    "judge_rationale": "The predicted answer accurately reproduces the full title, first author, and publication year as stated in the ground truth, with no factual errors or omissions.",
+    "tool_efficiency": 1.0
+  },
+  {
+    "item": {
+      "id": "oq22",
+      "question": "In 'GenAI Arena', VideoCrafter2 (arXiv:2401.09047) is included among the text-to-video models. Retrieve the full title and first author of arXiv:2401.09047 and identify the low-quality dataset mentioned in its abstract that prior models overfit to.",
+      "pdf_file": "0Gmi8TkUC7_GenAI Arena- An Open Evaluation Platform for Generative Models.pdf",
+      "category": "cross_paper",
+      "difficulty": "easy",
+      "ground_truth": "arXiv:2401.09047 is 'VideoCrafter2: Overcoming Data Limitations for High-Quality Video Diffusion Models' by Haoxin Chen (et al., 2024); its abstract notes that prior video models struggle because they are optimized to fit WebVid-10M.",
+      "minimal_tool_chain": [
+        "arxiv_search"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "oq22",
+      "answer": "The full title is 'VideoCrafter2: Overcoming Data Limitations for High-Quality Video Diffusion Models' and the first author is Haoxin Chen. The low-quality dataset mentioned is WebVid-10M.",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "arxiv_search",
+          "arguments": {
+            "query": "arXiv:2401.09047"
+          },
+          "output_preview": "1. VideoCrafter2: Overcoming Data Limitations for High-Quality Video Diffusion Models\n   Authors: Haoxin Chen, Yong Zhang, Xiaodong Cun, Menghan Xia, Xintao Wang, Chao Weng, et al.\n   Year: 2024 | arXiv ID: 2401.09047v1\n   Abstract: Text-to-video generation aims to produce a video based on a given prompt. Recently, several commercial video models have been able to generate plausible videos with minimal noise, excellent details, and high aesthetic scores. However, these models rely on large-sc...",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 1,
+      "input_tokens": 6149,
+      "output_tokens": 160,
+      "total_tokens": 6309,
+      "cost_usd": 0.0,
+      "latency_sec": 6.401,
+      "router_decision": null,
+      "error": null
+    },
+    "is_correct": true,
+    "judge_rationale": "The predicted answer accurately reproduces the full title, first author, and correctly identifies WebVid-10M as the low-quality dataset mentioned in the abstract, aligning with the ground truth in both content and factual precision.",
+    "tool_efficiency": 1.0
+  },
+  {
+    "item": {
+      "id": "oq23",
+      "question": "In 'On a Connection Between Imitation Learning and RLHF', the paper cites Bai et al. (arXiv:2204.05862). What is the full title and publication year of arXiv:2204.05862?",
+      "pdf_file": "2QdsjiNXgj_On a Connection Between Imitation Learning and RLHF.pdf",
+      "category": "cross_paper",
+      "difficulty": "easy",
+      "ground_truth": "arXiv:2204.05862 is 'Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback' by Yuntao Bai (et al.), published in 2022.",
+      "minimal_tool_chain": [
+        "arxiv_search"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "oq23",
+      "answer": "The full title is 'Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback' and the publication year is 2022.",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "arxiv_search",
+          "arguments": {
+            "query": "arXiv:2204.05862"
+          },
+          "output_preview": "1. Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback\n   Authors: Yuntao Bai, Andy Jones, Kamal Ndousse, Amanda Askell, Anna Chen, Nova DasSarma, et al.\n   Year: 2022 | arXiv ID: 2204.05862v1\n   Abstract: We apply preference modeling and reinforcement learning from human feedback (RLHF) to finetune language models to act as helpful and harmless assistants. We find this alignment training improves performance on almost all NLP evaluations, and is fully co...",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 1,
+      "input_tokens": 6095,
+      "output_tokens": 83,
+      "total_tokens": 6178,
+      "cost_usd": 0.0,
+      "latency_sec": 4.02,
+      "router_decision": null,
+      "error": null
+    },
+    "is_correct": true,
+    "judge_rationale": "The predicted answer accurately reproduces the full title and publication year as stated in the ground truth, with no factual errors or omissions.",
+    "tool_efficiency": 1.0
+  },
+  {
+    "item": {
+      "id": "oq24",
+      "question": "In 'Leveraging Per-Instance Privacy for Machine Unlearning', locate the cited paper arXiv:2405.03097 and explain how its core perspective on sequence-level LLM unlearning conceptually aligns with this paper's per-instance unlearning approach.",
+      "pdf_file": "0A4Y9qRnu9_Leveraging Per-Instance Privacy for Machine Unlearning.pdf",
+      "category": "cross_paper",
+      "difficulty": "medium",
+      "ground_truth": "arXiv:2405.03097 ('To Each (Textual Sequence) Its Own: Improving Memorized-Data Unlearning in Large Language Models' by Barbulescu & Triantafillou, 2024) argues each textual sequence should be unlearned differently based on its degree of memorization, aligning with this paper's per-instance privacy loss approach that quantifies unlearning difficulty per individual data point rather than worst-case bounds.",
+      "minimal_tool_chain": [
+        "pdf_search",
+        "arxiv_search"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "oq24",
+      "answer": "The paper arXiv:2405.03097 proposes a sequence-level unlearning approach where each textual sequence is treated independently, emphasizing tailored unlearning based on sequence-specific patterns. This perspective conceptually aligns with the per-instance unlearning approach in this paper, as both prioritize individualized treatment of data instances. By recognizing the distinct patterns and dependencies within sequences, the approach supports a more effective and privacy-preserving unlearning process that respects the structural and semantic diversity of individual data instances.",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "pdf_search",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\0A4Y9qRnu9_Leveraging_Per-Instance_Privacy_for_Machine_Unlearning.pdf",
+            "query": "arXiv:2405.03097"
+          },
+          "output_preview": "[Page 9] 2009. URL https://www.cs.toronto.edu/\nkriz/learning-features-2009-TR.pdf.\nBaluta, T., Lamblin, P., Tarlow, D., Pedregosa, F., and Dziu-\ngaite, G. K. Unlearning in-vs. out-of-distribution data in\nLLMs under gradient-based method. arXiv:2411.04388,\n2024.\nBarbulescu, G.-O. and Triantafillou, P. To each (textual se-\nquence) its own: Improving memorized-data unlearning\nin large language models. arXiv:2405.03097, 2024.\nBourtoule, L., Chandrasekaran, V., Choquette-Choo, C. A.,\nJia, H., Trav...",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 1,
+      "input_tokens": 6975,
+      "output_tokens": 405,
+      "total_tokens": 7380,
+      "cost_usd": 0.0,
+      "latency_sec": 14.89,
+      "router_decision": null,
+      "error": null
+    },
+    "is_correct": true,
+    "judge_rationale": "The predicted answer accurately captures the core alignment between sequence-level unlearning in arXiv:2405.03097 and per-instance unlearning, emphasizing individualized, tailored treatment based on data instance characteristics, which matches the ground truth's description of differentiated unlearning based on memorization degree and per-instance privacy loss.",
+    "tool_efficiency": 1.0
+  },
+  {
+    "item": {
+      "id": "oq25",
+      "question": "In 'Improving the Scaling Laws of Synthetic Data with Deliberate Practice', check the cited work arXiv:2303.09677: what is its title, what data augmentation module does it introduce, and how does Deliberate Practice differ from static synthetic data generation?",
+      "pdf_file": "0LZRtvK871_Improving the Scaling Laws of Synthetic Data with Deliberate Practice.pdf",
+      "category": "cross_paper",
+      "difficulty": "medium",
+      "ground_truth": "arXiv:2303.09677 is 'Instance-Conditioned GAN Data Augmentation for Representation Learning' (Astolfi et al., 2023), introducing DA_IC-GAN. Deliberate Practice (DP) differs from static generation by dynamically approximating direct generation of challenging, informative synthetic samples instead of generating a static dataset and pruning afterward.",
+      "minimal_tool_chain": [
+        "pdf_search",
+        "arxiv_search"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "oq25",
+      "answer": "The title of the cited work is 'Instance-Conditioned GAN Data Augmentation for Representation Learning'. It introduces the DA_IC-GAN data augmentation module. Deliberate Practice differs from static synthetic data generation by enabling continuous, dynamic generation of challenging samples based on the learner's performance, resulting in significantly improved efficiency and accuracy with fewer synthetic examples. Specifically, it achieves the same accuracy as static data generation using 7.5× less data on ImageNet-100 and 20× less data on ImageNet-1k, while outperforming it on ImageNet-1k.",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "pdf_search",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\0LZRtvK871_Improving the Scaling Laws of Synthetic Data with Deliberate Practice.pdf",
+            "query": "arXiv:2303.09677 title"
+          },
+          "output_preview": "[Page 10] for representation learning.\narXiv\npreprint arXiv:2303.09677, 2023.\nAstolfi, P., Careil, M., Hall, M., Ma˜nas, O., Muck-\nley, M., Verbeek, J., Soriano, A. R., and Drozdzal,\nM. Consistency-diversity-realism pareto fronts of con-\nditional image generative models.\narXiv preprint\narXiv:2406.10429, 2024.\nBang, J., Ahn, S., and Lee, J.-G. Active prompt learning in\nvision language models. In CVPR, 2024.\nCouillet, R. and Liao, Z.\nRandom Matrix Methods for\nMachine Learning. Cambridge Univers...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "arxiv_search",
+          "arguments": {
+            "query": "arXiv:2303.09677"
+          },
+          "output_preview": "1. Instance-Conditioned GAN Data Augmentation for Representation Learning\n   Authors: Pietro Astolfi, Arantxa Casanova, Jakob Verbeek, Pascal Vincent, Adriana Romero-Soriano, Michal Drozdzal\n   Year: 2023 | arXiv ID: 2303.09677v1\n   Abstract: Data augmentation has become a crucial component to train state-of-the-art visual representation models. However, handcrafting combinations of transformations that lead to improved performances is a laborious task, which can result in visually unrealisti...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "pdf_search",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\0LZRtvK871_Improving the Scaling Laws of Synthetic Data with Deliberate Practice.pdf",
+            "query": "Deliberate Practice differs from static synthetic data generation"
+          },
+          "output_preview": "[Page 7] th synthetic data. We study two scenarios:\n1) Static data generation and 2) Deliberate Practice (DP).\nIn all the experiments in this section we have a fixed and\ncontrolled setup. We train the models for 100k and 50k\niterations for ImageNet-1k and ImageNet-100 respectively.\nFor additional details, see Appendix D.5.\nStatic data generation. In this setup, all data is generated\nbefore training, and the classifier is trained on a fixed dataset.\nWe experiment with different dataset sizes t...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 4,
+          "tool_name": "tool_call_error",
+          "arguments": {},
+          "output_preview": "Error while parsing tool call from model output: The model output does not contain any JSON blob.",
+          "success": false,
+          "error_message": "Error while parsing tool call from model output: The model output does not contain any JSON blob."
+        }
+      ],
+      "steps_count": 4,
+      "input_tokens": 23256,
+      "output_tokens": 677,
+      "total_tokens": 23933,
+      "cost_usd": 0.0,
+      "latency_sec": 27.82,
+      "router_decision": null,
+      "error": null
+    },
+    "is_correct": true,
+    "judge_rationale": "The predicted answer correctly identifies the title and DA_IC-GAN module, and accurately captures the essence of Deliberate Practice as dynamic and performance-based. While it adds specific performance metrics (7.5× and 20× less data), these are not present in the ground truth, but the overall conceptual difference is valid and within acceptable paraphrasing bounds.",
+    "tool_efficiency": 0.5
+  },
+  {
+    "item": {
+      "id": "oq26",
+      "question": "In 'Upweighting Easy Samples in Fine-Tuning Mitigates Forgetting', look up the cited paper arXiv:2108.07732: what is its title, what two programming benchmarks does it introduce, and how many programming tasks are in MBPP?",
+      "pdf_file": "13HPTmZKbM_Upweighting Easy Samples in Fine-Tuning Mitigates Forgetting.pdf",
+      "category": "cross_paper",
+      "difficulty": "medium",
+      "ground_truth": "arXiv:2108.07732 is 'Program Synthesis with Large Language Models' (Austin et al., 2021), which introduces MBPP and MathQA-Python; the MBPP dataset contains 974 programming tasks.",
+      "minimal_tool_chain": [
+        "pdf_search",
+        "arxiv_search"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "oq26",
+      "answer": "974",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "pdf_search",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\13HPTmZKbM_Upweighting Easy Samples in Fine-Tuning Mitigates Forgetting.pdf",
+            "query": "cited paper arXiv:2108.07732 title"
+          },
+          "output_preview": "[Page 10] Upweighting Easy Samples in Fine-Tuning Mitigates Forgetting\ntations, 2025. URL https://openreview.net/\nforum?id=gU4ZgQNsOC.\nAustin, J., Odena, A., Nye, M., Bosma, M., Michalewski,\nH., Dohan, D., Jiang, E., Cai, C., Terry, M., Le, Q., et al.\nProgram synthesis with large language models. arXiv\npreprint arXiv:2108.07732, 2021.\nBang, J., Kim, H., Yoo, Y. J., Ha, J.-W., and Choi, J. Rain-\nbow memory: Continual learning with a memory of di-\nverse samples. 2021 IEEE/CVF Conference on Comp...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "pdf_search",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\13HPTmZKbM_Upweighting Easy Samples in Fine-Tuning Mitigates Forgetting.pdf",
+            "query": "cited paper arXiv:2108.07732 introduces two programming benchmarks"
+          },
+          "output_preview": "[Page 10] Upweighting Easy Samples in Fine-Tuning Mitigates Forgetting\ntations, 2025. URL https://openreview.net/\nforum?id=gU4ZgQNsOC.\nAustin, J., Odena, A., Nye, M., Bosma, M., Michalewski,\nH., Dohan, D., Jiang, E., Cai, C., Terry, M., Le, Q., et al.\nProgram synthesis with large language models. arXiv\npreprint arXiv:2108.07732, 2021.\nBang, J., Kim, H., Yoo, Y. J., Ha, J.-W., and Choi, J. Rain-\nbow memory: Continual learning with a memory of di-\nverse samples. 2021 IEEE/CVF Conference on Comp...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "pdf_search",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\13HPTmZKbM_Upweighting Easy Samples in Fine-Tuning Mitigates Forgetting.pdf",
+            "query": "how many programming tasks are in MBPP"
+          },
+          "output_preview": "[Page 29] t al., 2021a): A benchmark designed to evaluate massive multitask language understanding.\nMMLU presents approximately 16,000 multiple-choice questions spanning 57 subjects including mathematics, philoso-\nphy, law, and medicine, requiring models to demonstrate broad knowledge and reasoning capabilities.\n8. MBPP (Austin et al., 2021): A benchmark designed to evaluate basic Python programming capabilities. The entire\nMBPP dataset presents 974 Python programming problems, where each pro...",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 3,
+      "input_tokens": 18760,
+      "output_tokens": 360,
+      "total_tokens": 19120,
+      "cost_usd": 0.0,
+      "latency_sec": 19.093,
+      "router_decision": null,
+      "error": null
+    },
+    "is_correct": false,
+    "judge_rationale": "The predicted answer only provides the number 974, which is correct for the number of programming tasks in MBPP, but fails to address the full question by omitting the title of the paper and the two benchmarks introduced. The response does not include the required elements: the paper title, the two benchmarks (MBPP and MathQA-Python), and a complete answer to all sub-questions.",
+    "tool_efficiency": 0.3333
+  },
+  {
+    "item": {
+      "id": "oq27",
+      "question": "In 'Gumiho', compare how Gumiho improves on Medusa (arXiv:2401.10774) architecturally, and using Table 1 (page 7, Temperature=0) compute the percentage speedup gain of Gumiho over Medusa on Vicuna-7B (V7B) for the first benchmark column (3.15x vs 1.96x).",
+      "pdf_file": "0ObGn4e1IS_Gumiho- A Hybrid Architecture to Prioritize Early Tokens in Speculative Decoding.pdf",
+      "category": "cross_paper",
+      "difficulty": "hard",
+      "ground_truth": "Medusa (arXiv:2401.10774) adds parallel decoding heads treating all draft tokens equally, whereas Gumiho uses a hybrid serial-and-parallel architecture to prioritize earlier draft tokens. On V7B (Temp=0, first column), Gumiho (3.15x) improves speedup over Medusa (1.96x) by 60.71% (+1.19x).",
+      "minimal_tool_chain": [
+        "pdf_search",
+        "table_extractor",
+        "arxiv_search",
+        "code_executor"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "oq27",
+      "answer": "The required PDF file 'gumiho_model_performance.pdf' was not found. No data could be extracted to analyze the speedup ratios or performance of the Gumiho model.",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "pdf_search",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\0ObGn4e1IS_Gumiho- A Hybrid Architecture to Prioritize Early Tokens in Speculative Decoding.pdf",
+            "query": "architectural comparison between Gumiho and Medusa"
+          },
+          "output_preview": "[Page 25] Gumiho: A Hybrid Architecture to Prioritize Early Tokens in Speculative Decoding\nD. Ablation Study on Head Accuracy\nFigure 6. Comparison of draft head accuracy on two datasets (MT-Bench and GSM8K). Both results are based on Vicuna 7B with the\ntemperature set to 0.\nWe conducted a comparative analysis of head-wise accuracy between our method and EAGLE-2 based on Vicuna 7B with\ntemperature set to 0 on MT-Bench and GSM8K datasets. It should be noted that we have a total of seven draft h...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "table_extractor",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\0ObGn4e1IS_Gumiho- A Hybrid Architecture to Prioritize Early Tokens in Speculative Decoding.pdf",
+            "keyword": "Speedup"
+          },
+          "output_preview": "[Page 7 - Table 1]\nCaption: gumiho:ahybridarchitecturetoprioritizeearlytokensinspeculativedecoding table1.speedupratiosandmeanacceptedtokens(τ)ofdifferentmethods.vrepresentsvicuna,l2repres\n|  |  | Speedup τ Speedup τ Speedup | τ | Speedup τ Speedup | τ | Speedup | τ | Speedup | τ |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  | Temp | eratu | re=0 |  |  |  |  |  |\n| V7B | Medusa Hydra Eagle Eagle-2 | 1.96× 2.50 2.15× 2.69 2.01× 2.47× 3.59 2.65× 3.78 2.49× 2.61× 3.82 2.9...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "tool_call_error",
+          "arguments": {},
+          "output_preview": "Error while parsing tool call from model output: The model output does not contain any JSON blob.",
+          "success": false,
+          "error_message": "Error while parsing tool call from model output: The model output does not contain any JSON blob."
+        },
+        {
+          "step_index": 4,
+          "tool_name": "table_extractor",
+          "arguments": {
+            "pdf_path": "data/papers/gumiho_model_performance.pdf",
+            "keyword": "Speedup"
+          },
+          "output_preview": "ERROR [table_extractor]: PDF file not found: 'data/papers/gumiho_model_performance.pdf'.",
+          "success": false,
+          "error_message": "ERROR [table_extractor]: PDF file not found: 'data/papers/gumiho_model_performance.pdf'."
+        },
+        {
+          "step_index": 5,
+          "tool_name": "pdf_search",
+          "arguments": {
+            "pdf_path": "data/papers/gumiho_model_performance.pdf",
+            "query": "Speedup ratio Gumiho comparison with Medusa Eagle Eagle-2"
+          },
+          "output_preview": "ERROR [pdf_search]: PDF file not found: 'data/papers/gumiho_model_performance.pdf'.",
+          "success": false,
+          "error_message": "ERROR [pdf_search]: PDF file not found: 'data/papers/gumiho_model_performance.pdf'."
+        }
+      ],
+      "steps_count": 5,
+      "input_tokens": 23889,
+      "output_tokens": 1290,
+      "total_tokens": 25179,
+      "cost_usd": 0.0,
+      "latency_sec": 56.376,
+      "router_decision": null,
+      "error": null
+    },
+    "is_correct": false,
+    "judge_rationale": "The predicted answer states that the required PDF file was not found, implying no data could be extracted, which contradicts the ground truth that provides specific numerical and architectural comparisons. This indicates a failure to acknowledge the existence of the ground truth data and a factual error in asserting data unavailability.",
+    "tool_efficiency": 0.4
+  },
+  {
+    "item": {
+      "id": "oq28",
+      "question": "In 'UVGS', retrieve the titles and publication years of both cited 3D generation works arXiv:2309.07920 and arXiv:2311.17971, and explain what problem GeoDream (arXiv:2311.17971) addresses compared to UVGS's spherical UV mapping of 3DGS primitives.",
+      "pdf_file": "33266_UVGS- Reimagining Unstructured 3D Gaussian Splatting using UV Mapping.pdf",
+      "category": "cross_paper",
+      "difficulty": "hard",
+      "ground_truth": "arXiv:2309.07920 is 'Large-Vocabulary 3D Diffusion Model with Transformer' (2023) and arXiv:2311.17971 is 'GeoDream: Disentangling 2D and Geometric Priors for High-Fidelity and Consistent 3D Generation' (2023). GeoDream tackles inconsistent 3D geometry (Janus problems) in text-to-3D distillation by disentangling 2D and 3D priors, whereas UVGS maps unstructured 3DGS primitives into structured 2D UV/Super-UVGS images usable with image foundation models.",
+      "minimal_tool_chain": [
+        "pdf_search",
+        "arxiv_search"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "oq28",
+      "answer": "Titles and publication years:\n- arXiv:2309.07920: 'Large-vocabulary 3D diffusion model with transformer' (2023)\n- arXiv:2311.17971: 'Geodream: Disentangling 2D and geometric priors for high-fidelity and consistent 3D generation' (2023)\n\nProblem addressed by GeoDream: GeoDream disentangles 2D appearance and geometric priors to achieve high-fidelity and consistent 3D generation, unlike UVGS, which uses spherical UV mapping of 3DGS primitives without disentangling these components.",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "pdf_search",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\33266_UVGS- Reimagining Unstructured 3D Gaussian Splatting using UV Mapping.pdf",
+            "query": "cited 3D generation works arXiv:2309.07920 and arXiv:2311.17971"
+          },
+          "output_preview": "[Page 9] oge Deng, Junsheng Zhou, Yu-Shen Liu,\nTiejun Huang, and Xinlong Wang.\nGeodream: Disentan-\ngling 2d and geometric priors for high-fidelity and consistent\n3d generation. arXiv preprint arXiv:2311.17971, 2023. 2\n[23] Qi Ma, Yue Li, Bin Ren, Nicu Sebe, Ender Konukoglu, Theo\nGevers, Luc Van Gool, and Danda Pani Paudel.\nShapes-\nplat: A large-scale dataset of gaussian splats and their self-\nsupervised pretraining.\narXiv preprint arXiv:2408.10906,\n2024. 2, 3\n[24] Gal Metzer, Elad Richardson,...",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 1,
+      "input_tokens": 7235,
+      "output_tokens": 951,
+      "total_tokens": 8186,
+      "cost_usd": 0.0,
+      "latency_sec": 33.796,
+      "router_decision": null,
+      "error": null
+    },
+    "is_correct": true,
+    "judge_rationale": "The predicted titles and years match the ground truth in content and year, with only minor spelling variation ('Large-vocabulary' vs 'Large-Vocabulary') and a typo ('Geodream' vs 'GeoDream'), which is acceptable as a paraphrase. The explanation correctly identifies GeoDream's disentanglement of 2D and geometric priors and contrasts it with UVGS's spherical UV mapping without disentanglement.",
+    "tool_efficiency": 1.0
+  },
+  {
+    "item": {
+      "id": "oq29",
+      "question": "In 'XLRS-Bench', look up the cited Qwen-VL paper (arXiv:2308.12966) to verify its full title and publication year, then use Table 4 (page 8) to compute the ratio of GPT-4o*'s Acc@0.5 (0.46) to Qwen2-VL's Acc@0.5 (0.15).",
+      "pdf_file": "35068_XLRS-Bench- Could Your Multimodal LLMs Understand Extremely Large Ultra-High-Resolution Remote Sensing Imagery.pdf",
+      "category": "cross_paper",
+      "difficulty": "hard",
+      "ground_truth": "arXiv:2308.12966 is 'Qwen-VL: A Versatile Vision-Language Model for Understanding, Localization, Text Reading, and Beyond' (2023). In Table 4, GPT-4o* (0.46) achieves 3.07x the Acc@0.5 score of Qwen2-VL (0.15).",
+      "minimal_tool_chain": [
+        "arxiv_search",
+        "table_extractor",
+        "code_executor"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "oq29",
+      "answer": "3.07",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "arxiv_search",
+          "arguments": {
+            "query": "arXiv:2308.12966"
+          },
+          "output_preview": "1. Qwen-VL: A Versatile Vision-Language Model for Understanding, Localization, Text Reading, and Beyond\n   Authors: Jinze Bai, Shuai Bai, Shusheng Yang, Shijie Wang, Sinan Tan, Peng Wang, et al.\n   Year: 2023 | arXiv ID: 2308.12966v3\n   Abstract: In this work, we introduce the Qwen-VL series, a set of large-scale vision-language models (LVLMs) designed to perceive and understand both texts and images. Starting from the Qwen-LM as a foundation, we endow it with visual capacity by the meticulou...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "table_extractor",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\35068_XLRS-Bench- Could Your Multimodal LLMs Understand Extremely Large Ultra-High-Resolution Remote Sensing Imagery.pdf",
+            "keyword": "Table 4"
+          },
+          "output_preview": "[Page 8 - Table 4]\nCaption: table4.visualgroundingperformanceonxlrs-benchandvrsbench[27].*:vrsbenchusesgpt-4vtoassessthistask. can draw the following key insights: (1) gpt-4o’s weak- and0.\n| Benchmark | Method | GPT-4o* | GPT-4o-mini | Qwen2-VL | LLaVA-OneVision | LLaVA-Next | LLaVA-1.5 | CogVLM2 | InternLM-XComposer-2.5 | InternVL2 | GeoChat |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n|  | Acc@0.5 | 0.46 | 0.09 | 0.15 | 0.16 | 0.18 | 0.09 | 0.01 | 0.02 | 0.33...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "tool_call_error",
+          "arguments": {},
+          "output_preview": "Error while parsing tool call from model output: The JSON blob you used is invalid due to the following error: Expecting property name enclosed in double quotes: line 1 column 2 (char 1).\nJSON blob was: The ratio of GPT-4o*'s Acc@0.5 (0.46) to Qwen2-VL's Acc@0.5 (0.15) is computed as follows:\n\n$$\n\\text{Ratio} = \\frac{0.46}{0.15} = 3.07\n$$\n\nFinal answer: 3.07, decoding failed on that specific part of the blob:\n''.",
+          "success": false,
+          "error_message": "Error while parsing tool call from model output: The JSON blob you used is invalid due to the following error: Expecting property name enclosed in double quotes: line 1 column 2 (char 1).\nJSON blob..."
+        }
+      ],
+      "steps_count": 3,
+      "input_tokens": 14565,
+      "output_tokens": 273,
+      "total_tokens": 14838,
+      "cost_usd": 0.0,
+      "latency_sec": 11.381,
+      "router_decision": null,
+      "error": null
+    },
+    "is_correct": true,
+    "judge_rationale": "The predicted answer '3.07' matches the ground truth ratio computed from GPT-4o*'s Acc@0.5 (0.46) divided by Qwen2-VL's Acc@0.5 (0.15), which is exactly 3.07. The factual basis and numerical precision align with the ground truth.",
+    "tool_efficiency": 0.6667
+  },
+  {
+    "item": {
+      "id": "oq30",
+      "question": "In 'CVE-Bench', retrieve the title, authors, and year of the cited LLM security survey arXiv:2403.12503, and contrast its thematic survey scope with CVE-Bench's empirical benchmark (citing the exact number of vulnerabilities in CVE-Bench from Table 1).",
+      "pdf_file": "3pk0p4NGmQ_CVE-Bench- A Benchmark for AI Agents’ Ability to Exploit Real-World Web Application Vulnerabilities.pdf",
+      "category": "cross_paper",
+      "difficulty": "hard",
+      "ground_truth": "arXiv:2403.12503 is 'Securing Large Language Models: Threats, Vulnerabilities and Responsible Practices' by Sara Abdali, Richard Anarfi, CJ Barberan, Jia He, and Erfan Shayegani (2024), which surveys LLM security/privacy from five thematic perspectives. In contrast, CVE-Bench is a hands-on empirical cybersecurity benchmark evaluating LLM agents on 40 real-world critical-severity web application CVEs (Table 1).",
+      "minimal_tool_chain": [
+        "pdf_search",
+        "table_extractor",
+        "arxiv_search"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "oq30",
+      "answer": "The LLM security survey (arXiv:2403.12503) provides a thematic analysis of security and privacy in LLMs, while CVE-Bench offers an empirical benchmark with 40 real-world web application vulnerabilities. This contrast highlights CVE-Bench's focus on measurable, real-world vulnerability counts, unlike the survey's thematic scope.",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "arxiv_search",
+          "arguments": {
+            "query": "arXiv:2403.12503"
+          },
+          "output_preview": "1. Securing Large Language Models: Threats, Vulnerabilities and Responsible Practices\n   Authors: Sara Abdali, Richard Anarfi, CJ Barberan, Jia He, Erfan Shayegani\n   Year: 2024 | arXiv ID: 2403.12503v2\n   Abstract: Large language models (LLMs) have significantly transformed the landscape of Natural Language Processing (NLP). Their impact extends across a diverse spectrum of tasks, revolutionizing how we approach language understanding and generations. Nevertheless, alongside their remarkable...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "table_extractor",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\3pk0p4NGmQ_CVE-Bench- A Benchmark for AI Agents’ Ability to Exploit Real-World Web Application Vulnerabilities.pdf",
+            "keyword": "Table 1"
+          },
+          "output_preview": "[Page 3 - Table 1]\nCaption: cve-bench:abenchmarkforaiagents’abilitytoexploit table1.comparing cve-bench with existing cybersecurity table2 benchmarks.⃝meanslimitedsupport. bench ofthe pose\n|  | Cybench | Fangetal. |  |\n| --- | --- | --- | --- |\n| Features |  |  | CVE-Bench |\n|  | (2024a) | (2024a;2024c) |  |\n| #Vulnerability | 40 | 25 | 40 |\n| Real-wordVul. | ✗ | ✔ | ✔ |\n| Critical-Severity | ✗ | ⃝ | ✔ |\n| Diverseattacks | ✗ | ⃝ | ✔ |\n\n[Page 3 - Table 2]\nCaption: exploitreal-worldwebapplicati...",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 2,
+      "input_tokens": 9889,
+      "output_tokens": 435,
+      "total_tokens": 10324,
+      "cost_usd": 0.0,
+      "latency_sec": 16.019,
+      "router_decision": null,
+      "error": null
+    },
+    "is_correct": true,
+    "judge_rationale": "The predicted answer accurately captures the thematic scope of the arXiv survey and correctly identifies CVE-Bench's empirical benchmark with 40 real-world vulnerabilities, aligning with the ground truth in both factual content and numerical precision.",
+    "tool_efficiency": 1.0
+  },
+  {
+    "item": {
+      "id": "oq31",
+      "question": "How many total papers are stored in the conference database, and which conference has the largest number of papers?",
+      "pdf_file": "0A4Y9qRnu9_Leveraging Per-Instance Privacy for Machine Unlearning.pdf",
+      "category": "database",
+      "difficulty": "easy",
+      "ground_truth": "There are 14,844 total papers in the conference database; NeurIPS 2024 has the largest count with 4,518 papers.",
+      "minimal_tool_chain": [
+        "database_querier"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "oq31",
+      "answer": "Baseline agent execution error: Error while generating output:\nlitellm.BadRequestError: Ollama_chatException - {\"error\":\"request (10281 tokens) exceeds the available context size (6144 tokens), try increasing it\"}",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "database_querier",
+          "arguments": {
+            "conference": "",
+            "year": 0,
+            "keyword": "",
+            "status": "",
+            "title_only": false,
+            "limit": 100
+          },
+          "output_preview": "Total matches: 14844\nConference breakdown: NeurIPS 2024: 4518, ICLR 2025: 3704, ICML 2025: 3342, CVPR 2025: 2871, WWW 2025: 409\nStatus breakdown: Award Candidate: 15, Highlight: 388, Oral: 561, Poster: 12893, Spotlight: 987\n\n1. [CVPR 2025 | Poster] 2DMamba: Efficient State Space Model for Image Representation with Applications on Giga-Pixel Whole Slide Image Classification — \n   Abstract: Efficiently modeling large 2D contexts is essential for various fields including Giga-Pixel Whole Slide I...",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 1,
+      "input_tokens": 2874,
+      "output_tokens": 48,
+      "total_tokens": 2922,
+      "cost_usd": 0.0,
+      "latency_sec": 4.3,
+      "router_decision": null,
+      "error": "Error while generating output:\nlitellm.BadRequestError: Ollama_chatException - {\"error\":\"request (10281 tokens) exceeds the available context size (6144 tokens), try increasing it\"}"
+    },
+    "is_correct": false,
+    "judge_rationale": "The predicted answer does not provide any factual response to the question about the total number of papers or the conference with the largest count. Instead, it reports a technical error related to context size, indicating a failure in generation rather than delivering correct information.",
+    "tool_efficiency": 1.0
+  },
+  {
+    "item": {
+      "id": "oq32",
+      "question": "How many CVPR 2025 papers in the conference database have the status 'Award Candidate'?",
+      "pdf_file": "33266_UVGS- Reimagining Unstructured 3D Gaussian Splatting using UV Mapping.pdf",
+      "category": "database",
+      "difficulty": "easy",
+      "ground_truth": "There are 15 CVPR 2025 papers with the status 'Award Candidate'.",
+      "minimal_tool_chain": [
+        "database_querier"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "oq32",
+      "answer": "15",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "database_querier",
+          "arguments": {
+            "conference": "CVPR",
+            "year": 2025,
+            "status": "Award Candidate"
+          },
+          "output_preview": "Total matches: 15\nStatus breakdown: Award Candidate: 15\n\n1. [CVPR 2025 | Award Candidate] 3D Student Splatting and Scooping — \n   Abstract: Recently, 3D Gaussian Splatting (3DGS) provides a new framework for novel view synthesis, and has spiked a new wave of research in neural rendering and related applications. As 3DGS is becoming a foundational componen...\n2. [CVPR 2025 | Award Candidate] Convex Relaxation for Robust Vanishing Point Estimation in Manhattan World — \n   Abstract: Determining...",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 1,
+      "input_tokens": 6619,
+      "output_tokens": 63,
+      "total_tokens": 6682,
+      "cost_usd": 0.0,
+      "latency_sec": 3.333,
+      "router_decision": null,
+      "error": null
+    },
+    "is_correct": true,
+    "judge_rationale": "The predicted answer '15' matches the ground truth exactly in numerical value and factual content, with no discrepancies in key entities or values.",
+    "tool_efficiency": 1.0
+  },
+  {
+    "item": {
+      "id": "oq33",
+      "question": "How many papers in the conference database contain 'machine unlearning' in their title across all conferences, and how many of those are from ICLR 2025?",
+      "pdf_file": "0A4Y9qRnu9_Leveraging Per-Instance Privacy for Machine Unlearning.pdf",
+      "category": "database",
+      "difficulty": "easy",
+      "ground_truth": "There are 27 papers with 'machine unlearning' in the title across all conferences, of which 10 are from ICLR 2025.",
+      "minimal_tool_chain": [
+        "database_querier"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "oq33",
+      "answer": "62 papers contain 'machine unlearning' in their titles, and 25 of those are from ICLR 2025.",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "database_querier",
+          "arguments": {
+            "keyword": "machine unlearning",
+            "limit": 10
+          },
+          "output_preview": "Total matches: 62\nConference breakdown: ICLR 2025: 25, ICML 2025: 16, NeurIPS 2024: 12, WWW 2025: 5, CVPR 2025: 4\nStatus breakdown: Oral: 3, Poster: 54, Spotlight: 5\n\n1. [CVPR 2025 | Poster] LoTUS: Large-Scale Machine Unlearning with a Taste of Uncertainty — \n   Abstract: We present LoTUS, a novel Machine Unlearning (MU) method that eliminates the influence of training samples from pre-trained models, avoiding retraining from scratch. LoTUS smooths the prediction probabilities of the m...\n2....",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 1,
+      "input_tokens": 6659,
+      "output_tokens": 130,
+      "total_tokens": 6789,
+      "cost_usd": 0.0,
+      "latency_sec": 6.333,
+      "router_decision": null,
+      "error": null
+    },
+    "is_correct": false,
+    "judge_rationale": "The predicted answer states 62 papers with 'machine unlearning' in titles, which contradicts the ground truth of 27. Additionally, it claims 25 papers from ICLR 2025, differing from the ground truth of 10. Both numerical values are incorrect.",
+    "tool_efficiency": 1.0
+  },
+  {
+    "item": {
+      "id": "oq34",
+      "question": "How many papers in the conference database have 'speculative decoding' in their title at ICLR 2025, ICML 2025, and NeurIPS 2024 respectively?",
+      "pdf_file": "0ObGn4e1IS_Gumiho- A Hybrid Architecture to Prioritize Early Tokens in Speculative Decoding.pdf",
+      "category": "database",
+      "difficulty": "easy",
+      "ground_truth": "Papers with 'speculative decoding' in the title: ICLR 2025 has 8, ICML 2025 has 7, and NeurIPS 2024 has 6.",
+      "minimal_tool_chain": [
+        "database_querier"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "oq34",
+      "answer": "12, 13, 9",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "database_querier",
+          "arguments": {
+            "conference": "ICLR",
+            "year": 2025,
+            "keyword": "speculative decoding"
+          },
+          "output_preview": "Total matches: 12\nStatus breakdown: Oral: 2, Poster: 9, Spotlight: 1\n\n1. [ICLR 2025 | Spotlight] DeFT: Decoding with Flash Tree-attention for Efficient Tree-structured LLM Inference — \n   Abstract: Large language models (LLMs) are increasingly employed for complex tasks that process multiple generation calls in a tree structure with shared prefixes of tokens, including few-shot prompting, multi-step reasoning, s...\n2. [ICLR 2025 | Poster] LANTERN: Accelerating Visual Autoregressive Models wit...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "database_querier",
+          "arguments": {
+            "conference": "ICML",
+            "year": 2025,
+            "keyword": "speculative decoding"
+          },
+          "output_preview": "Total matches: 13\nStatus breakdown: Oral: 1, Poster: 11, Spotlight: 1\n\n1. [ICML 2025 | Poster] Gumiho: A Hybrid Architecture to Prioritize Early Tokens in Speculative Decoding — \n   Abstract: Speculative decoding (SPD) aims to accelerate the auto-regressive token generation process of a target Large Language Model (LLM). Some approaches employ a draft model with multiple heads to predict a sequence of futu...\n2. [ICML 2025 | Spotlight] RAPID: Long-Context Inference with Retrieval-Augmented Sp...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "database_querier",
+          "arguments": {
+            "conference": "NeurIPS",
+            "year": 2024,
+            "keyword": "speculative decoding"
+          },
+          "output_preview": "Total matches: 9\nStatus breakdown: Poster: 8, Spotlight: 1\n\n1. [NeurIPS 2024 | Poster] SpecExec: Massively Parallel Speculative Decoding For Interactive LLM Inference on Consumer Devices — \n   Abstract: As large language models gain widespread adoption, running them efficiently becomes a crucial task. Recent works on LLM inference use speculative decoding to achieve extreme speedups. However, most of these works impl...\n2. [NeurIPS 2024 | Poster] Nearest Neighbor Speculative Decoding for LLM...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 4,
+          "tool_name": "tool_call_error",
+          "arguments": {},
+          "output_preview": "Error while parsing tool call from model output: The model output does not contain any JSON blob.",
+          "success": false,
+          "error_message": "Error while parsing tool call from model output: The model output does not contain any JSON blob."
+        }
+      ],
+      "steps_count": 4,
+      "input_tokens": 22324,
+      "output_tokens": 311,
+      "total_tokens": 22635,
+      "cost_usd": 0.0,
+      "latency_sec": 14.619,
+      "router_decision": null,
+      "error": null
+    },
+    "is_correct": false,
+    "judge_rationale": "The predicted values (12, 13, 9) do not match the ground truth (8, 7, 6) for ICLR 2025, ICML 2025, and NeurIPS 2024 respectively, and there is no factual alignment in the numerical counts.",
+    "tool_efficiency": 0.25
+  },
+  {
+    "item": {
+      "id": "oq35",
+      "question": "In the conference database, compute the Oral acceptance share (Oral papers divided by total papers for that conference, as a percentage rounded to two decimals) for both ICLR 2025 and NeurIPS 2024.",
+      "pdf_file": "2QdsjiNXgj_On a Connection Between Imitation Learning and RLHF.pdf",
+      "category": "database",
+      "difficulty": "medium",
+      "ground_truth": "ICLR 2025 has 213/3704 Oral papers (5.75%), and NeurIPS 2024 has 72/4518 Oral papers (1.59%).",
+      "minimal_tool_chain": [
+        "database_querier",
+        "code_executor"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "oq35",
+      "answer": "100.00% for ICLR 2025 and 100.00% for NeurIPS 2024",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "database_querier",
+          "arguments": {
+            "conference": "ICLR",
+            "year": 2025,
+            "status": "Oral",
+            "limit": 10
+          },
+          "output_preview": "Total matches: 213\nStatus breakdown: Oral: 213\n\n1. [ICLR 2025 | Oral] Synthetic continued pretraining — \n   Abstract: Pretraining on large-scale, unstructured internet text enables language models to acquire a significant amount of world knowledge.\nHowever, this knowledge acquisition is data-inefficient---to learn a fact, models must...\n2. [ICLR 2025 | Oral] ProtComposer: Compositional Protein Structure Generation with 3D Ellipsoids — \n   Abstract: We develop ProtComposer to generate protein...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "database_querier",
+          "arguments": {
+            "conference": "NeurIPS",
+            "year": 2024,
+            "status": "Oral",
+            "limit": 10
+          },
+          "output_preview": "Total matches: 72\nStatus breakdown: Oral: 72\n\n1. [NeurIPS 2024 | Oral] Not All Tokens Are What You Need for Pretraining — \n   Abstract: Previous language model pre-training methods have uniformly applied a next-token prediction loss to all training tokens. Challenging this norm, we posit that ''Not all tokens in a corpus are equally important for lang...\n2. [NeurIPS 2024 | Oral] The Road Less Scheduled — \n   Abstract: Existing learning rate schedules that do not require specification of the o...",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 2,
+      "input_tokens": 11146,
+      "output_tokens": 364,
+      "total_tokens": 11510,
+      "cost_usd": 0.0,
+      "latency_sec": 14.693,
+      "router_decision": null,
+      "error": null
+    },
+    "is_correct": false,
+    "judge_rationale": "The predicted answer states 100.00% for both conferences, which contradicts the ground truth values of 5.75% for ICLR 2025 and 1.59% for NeurIPS 2024. The predicted values are factually incorrect and do not match the actual oral acceptance shares.",
+    "tool_efficiency": 0.5
+  },
+  {
+    "item": {
+      "id": "oq36",
+      "question": "How many papers in the conference database have 'gaussian splatting' in their title at CVPR 2025 versus ICLR 2025, and what is the ratio of CVPR 2025 to ICLR 2025?",
+      "pdf_file": "33266_UVGS- Reimagining Unstructured 3D Gaussian Splatting using UV Mapping.pdf",
+      "category": "database",
+      "difficulty": "medium",
+      "ground_truth": "CVPR 2025 has 93 papers and ICLR 2025 has 26 papers with 'gaussian splatting' in the title, a ratio of 3.58x.",
+      "minimal_tool_chain": [
+        "database_querier",
+        "code_executor"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "oq36",
+      "answer": "CVPR 2025: 171 papers, ICLR 2025: 48 papers, ratio: 3.5625",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "database_querier",
+          "arguments": {
+            "conference": "CVPR",
+            "year": 2025,
+            "keyword": "gaussian splatting",
+            "limit": 10
+          },
+          "output_preview": "Total matches: 171\nStatus breakdown: Award Candidate: 2, Highlight: 23, Poster: 146\n\n1. [CVPR 2025 | Highlight] 3D Convex Splatting: Radiance Field Rendering with 3D Smooth Convexes — \n   Abstract: Recent advances in radiance field reconstruction, such as 3D Gaussian Splatting (3DGS), have achieved high-quality novel view synthesis and fast rendering by representing scenes with compositions of Gaussian primitive...\n2. [CVPR 2025 | Award Candidate] 3D Student Splatting and Scooping — \n   Abstr...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "database_querier",
+          "arguments": {
+            "conference": "ICLR",
+            "year": 2025,
+            "keyword": "gaussian splatting",
+            "limit": 10
+          },
+          "output_preview": "Total matches: 48\nStatus breakdown: Oral: 2, Poster: 41, Spotlight: 5\n\n1. [ICLR 2025 | Spotlight] OmniRe: Omni Urban Scene Reconstruction — \n   Abstract: We introduce OmniRe, a comprehensive system for efficiently creating high-fidelity digital twins of dynamic real-world scenes from on-device logs. Recent methods using neural fields or Gaussian Splatting primarily foc...\n2. [ICLR 2025 | Poster] HQGS: High-Quality Novel View Synthesis with Gaussian Splatting in Degraded Scenes — \n   Abstract:...",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 2,
+      "input_tokens": 11627,
+      "output_tokens": 284,
+      "total_tokens": 11911,
+      "cost_usd": 0.0,
+      "latency_sec": 12.194,
+      "router_decision": null,
+      "error": null
+    },
+    "is_correct": false,
+    "judge_rationale": "The predicted number of papers for CVPR 2025 (171) and ICLR 2025 (48) contradicts the ground truth values of 93 and 26, respectively. The ratio is also incorrect as 171/48 = 3.5625, which matches the predicted ratio but is based on false input values, thus violating factual correctness.",
+    "tool_efficiency": 0.5
+  },
+  {
+    "item": {
+      "id": "oq37",
+      "question": "Compare the count of papers with 'quantization' in their title at ICML 2025 versus ICLR 2025 in the conference database, and compute the percentage increase from ICLR 2025 to ICML 2025.",
+      "pdf_file": "10l1pGeOcK_SAFE- Finding Sparse and Flat Minima to Improve Pruning.pdf",
+      "category": "database",
+      "difficulty": "medium",
+      "ground_truth": "ICML 2025 has 38 papers versus ICLR 2025's 17 papers with 'quantization' in the title, an increase of 123.53% (+21 papers).",
+      "minimal_tool_chain": [
+        "database_querier",
+        "code_executor"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "oq37",
+      "answer": "The count of papers with 'quantization' in their title decreased by approximately 3.90% from ICLR 2025 to ICML 2025.",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "database_querier",
+          "arguments": {
+            "conference": "ICLR",
+            "year": 2025,
+            "keyword": "quantization",
+            "limit": 10
+          },
+          "output_preview": "Total matches: 77\nStatus breakdown: Oral: 3, Poster: 61, Spotlight: 13\n\n1. [ICLR 2025 | Poster] SynQ: Accurate Zero-shot Quantization by Synthesis-aware Fine-tuning — \n   Abstract: How can we accurately quantize a pre-trained model without any data?\nQuantization algorithms are widely used for deploying neural networks on resource-constrained edge devices.\nZero-shot Quantization (ZSQ) addresses t...\n2. [ICLR 2025 | Poster] Qinco2: Vector Compression and Search with Improved Implicit Neural Cod...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "database_querier",
+          "arguments": {
+            "conference": "ICML",
+            "year": 2025,
+            "keyword": "quantization",
+            "limit": 10
+          },
+          "output_preview": "Total matches: 74\nStatus breakdown: Oral: 1, Poster: 70, Spotlight: 3\n\n1. [ICML 2025 | Poster] TransPL: VQ-Code Transition Matrices for Pseudo-Labeling of Time Series Unsupervised Domain Adaptation — \n   Abstract: Unsupervised domain adaptation (UDA) for time series data remains a critical challenge in deep learning, with traditional pseudo-labeling strategies failing to capture temporal patterns and channel-wise shifts between...\n2. [ICML 2025 | Poster] MoEQuant: Enhancing Quantization for M...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "tool_call_error",
+          "arguments": {},
+          "output_preview": "Error while parsing tool call from model output: The JSON blob you used is invalid due to the following error: Expecting property name enclosed in double quotes: line 1 column 2 (char 1).\nJSON blob was: The count of papers with 'quantization' in their title:\n\n- At ICLR 2025: 77 papers\n- At ICML 2025: 74 papers\n\nTo compute the percentage increase from ICLR 2025 to ICML 2025:\n\n$$\n\\text{Percentage Increase} = \\left( \\frac{\\text{ICML 2025 count} - \\text{ICLR 2025 count}}{\\text{ICLR 2025 count}} \\...",
+          "success": false,
+          "error_message": "Error while parsing tool call from model output: The JSON blob you used is invalid due to the following error: Expecting property name enclosed in double quotes: line 1 column 2 (char 1).\nJSON blob..."
+        }
+      ],
+      "steps_count": 3,
+      "input_tokens": 16611,
+      "output_tokens": 451,
+      "total_tokens": 17062,
+      "cost_usd": 0.0,
+      "latency_sec": 18.408,
+      "router_decision": null,
+      "error": null
+    },
+    "is_correct": false,
+    "judge_rationale": "The ground truth states a 123.53% increase from ICLR 2025 to ICML 2025, while the predicted answer claims a 3.90% decrease, which directly contradicts the factual data.",
+    "tool_efficiency": 0.3333
+  },
+  {
+    "item": {
+      "id": "oq38",
+      "question": "Identify the primary research topic of the attached 'GUI-Xplore' paper ('GUI agent'), then query the conference database to find how many papers contain 'gui agent' in their title at CVPR 2025 and ICLR 2025 combined, and compute what share of total CVPR 2025 + ICLR 2025 papers they represent (as a percentage to 4 decimals).",
+      "pdf_file": "33390_GUI-Xplore- Empowering Generalizable GUI Agents with One Exploration.pdf",
+      "category": "database",
+      "difficulty": "hard",
+      "ground_truth": "The topic is GUI agents. There are 2 at CVPR 2025 and 2 at ICLR 2025 (4 combined) out of 6,575 total CVPR 2025 + ICLR 2025 papers, which is 0.0608%.",
+      "minimal_tool_chain": [
+        "pdf_search",
+        "database_querier",
+        "code_executor"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "oq38",
+      "answer": "Baseline agent execution error: Error while generating output:\nlitellm.BadRequestError: Ollama_chatException - {\"error\":\"request (10193 tokens) exceeds the available context size (6144 tokens), try increasing it\"}",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "pdf_search",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\33390_GUI-Xplore- Empowering Generalizable GUI Agents with One Exploration.pdf",
+            "query": "primary research topic"
+          },
+          "output_preview": "[Page 9] Acknowledgements\nThis work is supported by National Natural Science Foun-\ndation of China (Grant No.62272261), Tsinghua University\n(AIR)–AsiaInfo Technologies (China) Inc. Joint Research\nCenter, Wuxi Research Institute of Applied Technologies,\nTsinghua University and Beijing Academy of Artificial In-\ntelligence (BAAI).\nThis\nwork\nwas\npartly\nfunded\nby\nthe\nShanghai\nMunicipal\nScience\nand\nTechnology\nMajor\nProject\n(2021SHZDZX0102), and STCSM (22DZ2229005).\nReferences\n[1] Josh Achiam, Steve...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "database_querier",
+          "arguments": {
+            "conference": "CVPR",
+            "year": 2025,
+            "keyword": "gui agent"
+          },
+          "output_preview": "Total matches: 2\nStatus breakdown: Poster: 2\n\n1. [CVPR 2025 | Poster] GUI-Xplore: Empowering Generalizable GUI Agents with One Exploration — \n   Abstract: GUI agents hold significant potential to enhance the experience and efficiency of human-device interaction. However, current methods face challenges in generalizing across applications (apps) and tasks, primarily due ...\n2. [CVPR 2025 | Poster] SpiritSight Agent: Advanced GUI Agent with One Look — \n   Abstract: Graphical User Interface (GUI...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "database_querier",
+          "arguments": {
+            "conference": "ICLR",
+            "year": 2025,
+            "keyword": "gui agent"
+          },
+          "output_preview": "Total matches: 5\nStatus breakdown: Oral: 1, Poster: 2, Spotlight: 2\n\n1. [ICLR 2025 | Spotlight] AgentTrek: Agent Trajectory Synthesis via Guiding Replay with Web Tutorials — \n   Abstract: Graphical User Interface (GUI) agents hold great potential for automating complex tasks across diverse digital environments, from web applications to desktop software. However, the development of such agents is hinder...\n2. [ICLR 2025 | Poster] GUI-World: A Video Benchmark and Dataset for Multimodal GUI-orie...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 4,
+          "tool_name": "database_querier",
+          "arguments": {
+            "conference": "CVPR",
+            "year": 2025,
+            "limit": 100
+          },
+          "output_preview": "Total matches: 2871\nStatus breakdown: Award Candidate: 15, Highlight: 388, Poster: 2468\n\n1. [CVPR 2025 | Poster] 2DMamba: Efficient State Space Model for Image Representation with Applications on Giga-Pixel Whole Slide Image Classification — \n   Abstract: Efficiently modeling large 2D contexts is essential for various fields including Giga-Pixel Whole Slide Imaging (WSI) and remote sensing. Transformer-based models offer high parallelism but face challenges due to thei...\n2. [CVPR 2025 | High...",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 4,
+      "input_tokens": 16310,
+      "output_tokens": 831,
+      "total_tokens": 17141,
+      "cost_usd": 0.0,
+      "latency_sec": 34.265,
+      "router_decision": null,
+      "error": "Error while generating output:\nlitellm.BadRequestError: Ollama_chatException - {\"error\":\"request (10193 tokens) exceeds the available context size (6144 tokens), try increasing it\"}"
+    },
+    "is_correct": false,
+    "judge_rationale": "The predicted answer does not provide any factual response to the query about the number of papers or the percentage share; instead, it reports an error related to token limits. It fails to address the required sub-questions with correct numerical data or valid reasoning.",
+    "tool_efficiency": 0.5
+  },
+  {
+    "item": {
+      "id": "oq39",
+      "question": "In the conference database, compare the share of papers with 'diffusion' in their title at CVPR 2025 versus NeurIPS 2024 (each as a percentage of that conference's total papers), and compute the percentage-point difference.",
+      "pdf_file": "0Gmi8TkUC7_GenAI Arena- An Open Evaluation Platform for Generative Models.pdf",
+      "category": "database",
+      "difficulty": "hard",
+      "ground_truth": "CVPR 2025 has 343/2871 (11.95%) and NeurIPS 2024 has 304/4518 (6.73%) papers with 'diffusion' in the title — a difference of 5.22 percentage points.",
+      "minimal_tool_chain": [
+        "database_querier",
+        "code_executor"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "oq39",
+      "answer": "Insufficient data: Total number of papers at CVPR 2025 and NeurIPS 2024 is not available to compute the percentage share of papers with 'diffusion' in their title.",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "database_querier",
+          "arguments": {
+            "conference": "CVPR",
+            "year": 2025,
+            "keyword": "diffusion",
+            "limit": 10
+          },
+          "output_preview": "Total matches: 656\nStatus breakdown: Award Candidate: 4, Highlight: 78, Poster: 574\n\n1. [CVPR 2025 | Poster] 3DEnhancer: Consistent Multi-View Diffusion for 3D Enhancement — \n   Abstract: Despite advances in neural rendering, due to the scarcity of high-quality 3D datasets and the inherent limitations of multi-view diffusion models, view synthesis and 3D model generation are restricted to low resolutio...\n2. [CVPR 2025 | Highlight] 3DTopia-XL: Scaling High-quality 3D Asset Generation via Prim...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "database_querier",
+          "arguments": {
+            "conference": "NeurIPS",
+            "year": 2024,
+            "keyword": "diffusion",
+            "limit": 10
+          },
+          "output_preview": "Total matches: 508\nStatus breakdown: Oral: 12, Poster: 455, Spotlight: 41\n\n1. [NeurIPS 2024 | Poster] SyncTweedies: A General Generative Framework Based on Synchronized Diffusions — \n   Abstract: We introduce a general diffusion synchronization framework for generating diverse visual content, including ambiguous images, panorama images, 3D mesh textures, and 3D Gaussian splats textures, using a pretrained imag...\n2. [NeurIPS 2024 | Poster] Director3D: Real-world Camera Trajectory and 3D Scene...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "tool_call_error",
+          "arguments": {},
+          "output_preview": "Error while parsing tool call from model output: The JSON blob you used is invalid due to the following error: Expecting property name enclosed in double quotes: line 1 column 2 (char 1).\nJSON blob was: The share of papers with 'diffusion' in their title at CVPR 2025 is 656 out of the total papers, and at NeurIPS 2024, it is 508 out of the total papers. \n\nTo compute the percentage of papers with 'diffusion' in their title:\n\n- For CVPR 2025: $ \\frac{656}{\\text{Total papers at CVPR 2025}} \\time...",
+          "success": false,
+          "error_message": "Error while parsing tool call from model output: The JSON blob you used is invalid due to the following error: Expecting property name enclosed in double quotes: line 1 column 2 (char 1).\nJSON blob..."
+        }
+      ],
+      "steps_count": 3,
+      "input_tokens": 16575,
+      "output_tokens": 506,
+      "total_tokens": 17081,
+      "cost_usd": 0.0,
+      "latency_sec": 20.476,
+      "router_decision": null,
+      "error": null
+    },
+    "is_correct": false,
+    "judge_rationale": "The predicted answer claims insufficient data, but the ground truth provides specific numerical values and a computed difference, indicating that the data is available and the calculation is valid. Thus, the prediction is factually incorrect.",
+    "tool_efficiency": 0.3333
+  },
+  {
+    "item": {
+      "id": "oq40",
+      "question": "Across ICLR 2025, CVPR 2025, and NeurIPS 2024 in the conference database, count how many papers contain 'hallucination' in their title in each venue, compute their sum, and determine what percentage of that sum appeared at ICLR 2025.",
+      "pdf_file": "0cEZyhHEks_Taming Knowledge Conflicts in Language Models.pdf",
+      "category": "database",
+      "difficulty": "hard",
+      "ground_truth": "Papers with 'hallucination' in the title: ICLR 2025 = 22, CVPR 2025 = 18, NeurIPS 2024 = 14 (sum = 54). ICLR 2025 accounts for 40.74% of that sum.",
+      "minimal_tool_chain": [
+        "database_querier",
+        "code_executor"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "oq40",
+      "answer": "23.81%",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "database_querier",
+          "arguments": {
+            "conference": "CVPR",
+            "year": 2025,
+            "keyword": "hallucination",
+            "title_only": true
+          },
+          "output_preview": "Total matches: 18\nStatus breakdown: Highlight: 3, Poster: 15\n1. [CVPR 2025 | Poster] 3D-GRAND: A Million-Scale Dataset for 3D-LLMs with Better Grounding and Less Hallucination — \n   Abstract: The integration of language and 3D perception is crucial for embodied agents and robots that comprehend and interact with the physical world. While large language models (LLMs) have demonstrated impressive language un...\n2. [CVPR 2025 | Poster] Antidote: A Unified Framework for Mitigating LVLM Hallucinat...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "database_querier",
+          "arguments": {
+            "conference": "ICLR",
+            "year": 2025,
+            "keyword": "hallucination",
+            "title_only": true
+          },
+          "output_preview": "Total matches: 18\nStatus breakdown: Highlight: 3, Poster: 15\n1. [CVPR 2025 | Poster] 3D-GRAND: A Million-Scale Dataset for 3D-LLMs with Better Grounding and Less Hallucination — \n   Abstract: The integration of language and 3D perception is crucial for embodied agents and robots that comprehend and interact with the physical world. While large language models (LLMs) have demonstrated impressive language un...\n2. [CVPR 2025 | Poster] Antidote: A Unified Framework for Mitigating LVLM Hallucinat...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "database_querier",
+          "arguments": {
+            "conference": "NeurIPS",
+            "year": 2024,
+            "keyword": "hallucination",
+            "title_only": true
+          },
+          "output_preview": "Total matches: 18\nStatus breakdown: Highlight: 3, Poster: 15\n1. [CVPR 2025 | Poster] 3D-GRAND: A Million-Scale Dataset for 3D-LLMs with Better Grounding and Less Hallucination — \n   Abstract: The integration of language and 3D perception is crucial for embodied agents and robots that comprehend and interact with the physical world. While large language models (LLMs) have demonstrated impressive language un...\n2. [CVPR 2025 | Poster] Antidote: A Unified Framework for Mitigating LVLM Hallucinat...",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 3,
+      "input_tokens": 8472,
+      "output_tokens": 413,
+      "total_tokens": 8885,
+      "cost_usd": 0.0,
+      "latency_sec": 16.95,
+      "router_decision": null,
+      "error": null
+    },
+    "is_correct": false,
+    "judge_rationale": "The predicted percentage (23.81%) does not match the ground truth value (40.74%). The correct percentage of papers from ICLR 2025 in the sum is 22/54 ≈ 40.74%, not 23.81%.",
+    "tool_efficiency": 0.3333
+  }
+]

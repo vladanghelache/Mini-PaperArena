@@ -1,0 +1,1526 @@
+[
+  {
+    "item": {
+      "id": "uhq01",
+      "question": "In the attached time-series LLM paper, locate the cited CALF cross-modal fine-tuning paper in the references and verify via arXiv its arXiv ID and the core modality discrepancy highlighted in its abstract. Next, inspect BOTH the training-cost table and the 10% few-shot GPT-2 comparison table in the attached paper to compute: (1) on the Weather dataset in the training-cost table, the exact training-time speedup factor and parameter reduction factor of 'Time-LLM w/o LLM' relative to 'Time-LLM w/ LLM'; (2) in the 10% few-shot GPT-2 table, the mean percentage MSE reduction of 'w/o LLM' over full 'GPT-2' averaged across all 7 datasets; and (3) from the conference database, the total number of papers with 'time series' in their title across all venues and NeurIPS 2024's percentage share.",
+      "pdf_file": "DV15UbHCY1_Are Language Models Actually Useful for Time Series Forecasting.pdf",
+      "category": "cross_paper",
+      "difficulty": "hard",
+      "ground_truth": "CALF (Liu et al., 2024, arXiv:2403.07300) highlights the distribution discrepancy between textual and temporal input tokens. (1) On Weather, Time-LLM w/o LLM vs w/ LLM achieves a 1572.25x training speedup (3003 min vs 1.91 min) and a 33,545.45x parameter reduction (6642M vs 0.198M). (2) Across all 7 datasets in the 10% few-shot GPT-2 table, w/o LLM reduces MSE by a mean of 2.70% (individual reductions: ETTh1 1.08%, ETTh2 1.61%, ETTm1 0.35%, ETTm2 0.33%, Weather -0.76%, Traffic 9.46%, Electricity 6.82%). (3) Across all venues, 155 papers have 'time series' in their title, with NeurIPS 2024 accounting for 58 papers (37.42%).",
+      "minimal_tool_chain": [
+        "pdf_search",
+        "arxiv_search",
+        "table_extractor",
+        "table_extractor",
+        "database_querier",
+        "code_executor"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "uhq01",
+      "answer": "**1. CALF Paper Verification (via arXiv):**\n- **arXiv ID:** 2403.07300 (confirmed in both the PDF reference [22] and arXiv search)\n- **Core modality discrepancy in abstract:** \"current LLM-based MTSF methods usually focus on adapting and fine-tuning LLMs, while neglecting the **distribution discrepancy between textual and temporal input tokens**, thus leading to sub-optimal performance.\"\n\n**2. Training-Cost Table (Weather dataset, Time-LLM):**\n- w/ LLM: 6642 M params, 3003 min\n- w/o LLM: 0.198 M params, 1.91 min\n- **Training-time speedup factor:** 3003 / 1.91 ≈ **1572.25×**\n- **Parameter reduction factor:** 6642 / 0.198 ≈ **33,545.45×**\n\n**3. 10% Few-Shot GPT-2 Table — Mean MSE Reduction (w/o LLM vs. full GPT-2):**\n| Dataset | GPT-2 MSE | w/o LLM MSE | Reduction |\n|---------|-----------|-------------|-----------|\n| ETTh1 | 0.649 | 0.642 | +1.08% |\n| ETTh2 | 0.434 | 0.427 | +1.61% |\n| ETTm1 | 0.574 | 0.572 | +0.35% |\n| ETTm2 | 0.304 | 0.303 | +0.33% |\n| Weather | 0.263 | 0.265 | −0.76% |\n| Traffic | 0.571 | 0.517 | +9.46% |\n| Electricity | 0.220 | 0.205 | +6.82% |\n\n**Mean MSE reduction across all 7 datasets: ≈ 2.70%**\n\n**4. Conference Database — 'time series' in title:**\n- **Total papers:** 155\n- **NeurIPS 2024 share:** 58 / 155 = **37.42%**",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "table_extractor",
+          "arguments": {
+            "pdf_path": "DV15UbHCY1_Are Language Models Actually Useful for Time Series Forecasting.pdf",
+            "keyword": "few-shot GPT-2"
+          },
+          "output_preview": "[Page 3 - Table 1]\nCaption: dataset etth1&etth2 ettm1&ettm2 traffic electricity weather illness table2: threepopularmethodsfortimeseriesforecastingwithlargelanguagemodels. small and effici\n| Channels 7 Sampling-Rate 1H Timesteps 17, | our 420 |  | 7 15Min. 69,680 |  | 862 1Hour 17,544 | 321 21 1Hour 10Min. 26,304 52,696 |\n| --- | --- | --- | --- | --- | --- | --- |\n|  | ticsfora | ll | datasetsusedi | nrefe | rencem | ethods[50,22,15]. |\n|  | Base Model | L | Learnable MParameters E | Positi...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "table_extractor",
+          "arguments": {
+            "pdf_path": "DV15UbHCY1_Are Language Models Actually Useful for Time Series Forecasting.pdf",
+            "keyword": "training cost"
+          },
+          "output_preview": "[Page 3 - Table 1]\nCaption: dataset etth1&etth2 ettm1&ettm2 traffic electricity weather illness table2: threepopularmethodsfortimeseriesforecastingwithlargelanguagemodels. small and effici\n| Channels 7 Sampling-Rate 1H Timesteps 17, | our 420 |  | 7 15Min. 69,680 |  | 862 1Hour 17,544 | 321 21 1Hour 10Min. 26,304 52,696 |\n| --- | --- | --- | --- | --- | --- | --- |\n|  | ticsfora | ll | datasetsusedi | nrefe | rencem | ethods[50,22,15]. |\n|  | Base Model | L | Learnable MParameters E | Positi...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "pdf_search",
+          "arguments": {
+            "pdf_path": "DV15UbHCY1_Are Language Models Actually Useful for Time Series Forecasting.pdf",
+            "query": "CALF cross-modal fine-tuning",
+            "top_k": 5
+          },
+          "output_preview": "[Page 3 - Table 1]\nCaption: dataset etth1&etth2 ettm1&ettm2 traffic electricity weather illness table2: threepopularmethodsfortimeseriesforecastingwithlargelanguagemodels. small and effici\n| Channels 7 Sampling-Rate 1H Timesteps 17, | our 420 |  | 7 15Min. 69,680 |  | 862 1Hour 17,544 | 321 21 1Hour 10Min. 26,304 52,696 |\n| --- | --- | --- | --- | --- | --- | --- |\n|  | ticsfora | ll | datasetsusedi | nrefe | rencem | ethods[50,22,15]. |\n|  | Base Model | L | Learnable MParameters E | Positi...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 4,
+          "tool_name": "pdf_search",
+          "arguments": {
+            "pdf_path": "DV15UbHCY1_Are Language Models Actually Useful for Time Series Forecasting.pdf",
+            "query": "training cost time speedup parameters Weather Time-LLM",
+            "top_k": 8
+          },
+          "output_preview": "[Page 6] ce. For instance, Time-LLM has 6642 M parameters and takes 3003 minutes to\ntrain on the Weather dataset whereas ablation methods have only 0.245 M parameters and take 2.17\nminutes on average. Information about training other methods on ETTh1 and Weather datasets are\nshown in Table 4. In the case of inference time, we divide by the maximum batch size to give an\nestimate of inference time per example. Time-LLM, OneFitsAll, and CALF take, on average, 28.2,\n6\n---\n[Page 6] ablations. All...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 5,
+          "tool_name": "table_extractor",
+          "arguments": {
+            "pdf_path": "DV15UbHCY1_Are Language Models Actually Useful for Time Series Forecasting.pdf",
+            "keyword": "few-shot"
+          },
+          "output_preview": "[Page 6] ce. For instance, Time-LLM has 6642 M parameters and takes 3003 minutes to\ntrain on the Weather dataset whereas ablation methods have only 0.245 M parameters and take 2.17\nminutes on average. Information about training other methods on ETTh1 and Weather datasets are\nshown in Table 4. In the case of inference time, we divide by the maximum batch size to give an\nestimate of inference time per example. Time-LLM, OneFitsAll, and CALF take, on average, 28.2,\n6\n---\n[Page 6] ablations. All...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 6,
+          "tool_name": "arxiv_search",
+          "arguments": {
+            "query": "CALF Aligning LLMs for Time Series Forecasting via Cross-Modal Fine-Tuning",
+            "max_results": 3
+          },
+          "output_preview": "[Page 6] ce. For instance, Time-LLM has 6642 M parameters and takes 3003 minutes to\ntrain on the Weather dataset whereas ablation methods have only 0.245 M parameters and take 2.17\nminutes on average. Information about training other methods on ETTh1 and Weather datasets are\nshown in Table 4. In the case of inference time, we divide by the maximum batch size to give an\nestimate of inference time per example. Time-LLM, OneFitsAll, and CALF take, on average, 28.2,\n6\n---\n[Page 6] ablations. All...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 7,
+          "tool_name": "code_executor",
+          "arguments": {
+            "python_code": "\n# Training-cost table - Weather dataset\n# Time-LLM w/ LLM: 6642 M params, 3003 min\n# Time-LLM w/o LLM: 0.198 M params, 1.91 min\n\nspeedup = 3003 / 1.91\nparam_reduction = 6642 / 0.198\nprint(f\"Speedup factor: {speedup:.4f}\")\nprint(f\"Parameter reduction factor: {param_reduction:.4f}\")\n\n# 10% few-shot GPT-2 table MSE values\ngpt2_mse = {\n    'ETTh1': 0.649,\n    'ETTh2': 0.434,\n    'ETTm1': 0.574,\n    'ETTm2': 0.304,\n    'Weather': 0.263,\n    'Traffic': 0.571,\n    'Electricity': 0.220\n}\nwo_llm_mse = {\n    'ETTh1': 0.642,\n    'ETTh2': 0.427,\n    'ETTm1': 0.572,\n    'ETTm2': 0.303,\n    'Weather': 0.265,\n    'Traffic': 0.517,\n    'Electricity': 0.205\n}\n\nreductions = []\nfor ds in gpt2_mse:\n    red = (gpt2_mse[ds] - wo_llm_mse[ds]) / gpt2_mse[ds] * 100\n    reductions.append(red)\n    print(f\"{ds}: GPT-2={gpt2_mse[ds]}, w/o LLM={wo_llm_mse[ds]}, reduction={red:.4f}%\")\n\nmean_reduction = sum(reductions) / len(reductions)\nprint(f\"\\nMean MSE reduction: {mean_reduction:.4f}%\")\n"
+          },
+          "output_preview": "Speedup factor: 1572.2513\nParameter reduction factor: 33545.4545\nETTh1: GPT-2=0.649, w/o LLM=0.642, reduction=1.0786%\nETTh2: GPT-2=0.434, w/o LLM=0.427, reduction=1.6129%\nETTm1: GPT-2=0.574, w/o LLM=0.572, reduction=0.3484%\nETTm2: GPT-2=0.304, w/o LLM=0.303, reduction=0.3289%\nWeather: GPT-2=0.263, w/o LLM=0.265, reduction=-0.7605%\nTraffic: GPT-2=0.571, w/o LLM=0.517, reduction=9.4571%\nElectricity: GPT-2=0.22, w/o LLM=0.205, reduction=6.8182%\nMean MSE reduction: 2.6977%\nTotal matches: 155\nConf...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 8,
+          "tool_name": "database_querier",
+          "arguments": {
+            "keyword": "time series",
+            "title_only": true,
+            "limit": 100
+          },
+          "output_preview": "Speedup factor: 1572.2513\nParameter reduction factor: 33545.4545\nETTh1: GPT-2=0.649, w/o LLM=0.642, reduction=1.0786%\nETTh2: GPT-2=0.434, w/o LLM=0.427, reduction=1.6129%\nETTm1: GPT-2=0.574, w/o LLM=0.572, reduction=0.3484%\nETTm2: GPT-2=0.304, w/o LLM=0.303, reduction=0.3289%\nWeather: GPT-2=0.263, w/o LLM=0.265, reduction=-0.7605%\nTraffic: GPT-2=0.571, w/o LLM=0.517, reduction=9.4571%\nElectricity: GPT-2=0.22, w/o LLM=0.205, reduction=6.8182%\nMean MSE reduction: 2.6977%\nTotal matches: 155\nConf...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 9,
+          "tool_name": "code_executor",
+          "arguments": {
+            "python_code": "\n# NeurIPS 2024 percentage share\ntotal = 155\nneurips_2024 = 58\npct = neurips_2024 / total * 100\nprint(f\"NeurIPS 2024 share: {pct:.2f}%\")\n"
+          },
+          "output_preview": "NeurIPS 2024 share: 37.42%",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 9,
+      "input_tokens": 62271,
+      "output_tokens": 3515,
+      "total_tokens": 65786,
+      "cost_usd": 0.0,
+      "latency_sec": 74.333,
+      "router_decision": null,
+      "error": null
+    },
+    "is_correct": true,
+    "judge_rationale": "All four sub-questions are answered with values that exactly match the ground truth: CALF arXiv ID and modality discrepancy, training speedup (1572.25x) and parameter reduction (33,545.45x) factors, mean MSE reduction (2.70%) with correct per-dataset values, and conference database counts (155 total, 58 NeurIPS 2024, 37.42%).",
+    "tool_efficiency": 0.6667
+  },
+  {
+    "item": {
+      "id": "uhq02",
+      "question": "In the attached learned residual-layer paper (LAuReL), inspect BOTH the ResNet-50 ImageNet table and the LLM-1B benchmark table to: (1) verify via exact division how many times fewer added parameters LAUREL-RW+LR and LAUREL-RW+LR+PA require compared to BASELINE+1LAYER (NAIVE SCALING); (2) re-calculate from the raw Baseline and LAuReL scores in the LLM-1B table the true relative percentage gain on MMLU and HellaSwag, and state whether the paper's printed parenthetical percentages match your recomputed values (and by what factor they differ); (3) retrieve the cited GSM8K paper (Cobbe et al., 2021) via arXiv to report its arXiv ID and the dataset size stated in its abstract; and (4) query the conference database for all papers with 'residual' in their title across all venues and compute ICML 2025's percentage share.",
+      "pdf_file": "rUDRWP9WvZ_LAuReL- Learned Augmented Residual Layer.pdf",
+      "category": "multi_step",
+      "difficulty": "hard",
+      "ground_truth": "(1) Relative to BASELINE+1LAYER (+4.37% params), LAUREL-RW+LR (+1.68%) uses 2.60x fewer added parameters and LAUREL-RW+LR+PA (+2.40%) uses 1.82x fewer (matching the paper's 2.6x and 1.82x claims). (2) No, the printed values do NOT match: on MMLU (25.72 -> 25.89), the true relative gain is +0.66% vs printed +0.06% (off by 11.0x); on HellaSwag (64.84 -> 65.06), the true relative gain is +0.34% vs printed +0.03% (off by 11.3x). (3) GSM8K ('Training Verifiers to Solve Math Word Problems', Cobbe et al., 2021) is arXiv:2110.14168 and introduces 8.5K grade-school math word problems. (4) The conference database contains 33 papers with 'residual' in their title, of which ICML 2025 has 12 (36.36%).",
+      "minimal_tool_chain": [
+        "pdf_search",
+        "table_extractor",
+        "table_extractor",
+        "arxiv_search",
+        "database_querier",
+        "code_executor"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "uhq02",
+      "answer": "**Part 1 – Parameter Ratio (ResNet-50 ImageNet, Table 1):**\n- BASELINE+1LAYER (NAIVE SCALING) adds **4.37 M** params.\n- LAUREL-RW+LR adds **1.68 M** → 4.37 / 1.68 = **2.60×** fewer (paper states 2.6× ✓).\n- LAUREL-RW+LR+PA adds **2.40 M** → 4.37 / 2.40 = **1.82×** fewer (paper states 1.82× ✓).\n\n**Part 2 – LLM-1B Relative % Gain (Table 2):**\n- **MMLU:** Baseline = 25.72, LAUREL = 25.89. True relative gain = (25.89−25.72)/25.72 × 100 = **0.661 %**. Printed: +0.06 %. Ratio = 0.661/0.06 ≈ **11.0×** too small.\n- **HellaSwag:** Baseline = 64.84, LAUREL = 65.06. True relative gain = (65.06−64.84)/64.84 × 100 = **0.339 %**. Printed: +0.03 %. Ratio = 0.339/0.03 ≈ **11.3×** too small.\n\nThe paper's printed parenthetical percentages do **not** match the recomputed values; they are approximately **11× smaller** than the true relative percentage gains (likely a decimal-place error in the paper).\n\n**Part 3 – GSM8K Citation (Cobbe et al., 2021):**\n- arXiv ID: **2110.14168**\n- Dataset size stated in abstract: **8.5 K** (8,500) high-quality grade-school math word problems.\n\n**Part 4 – Conference Database ('residual' in title):**\n- Total matches across all venues: **33** papers.\n- ICML 2025 count: **12** papers.\n- ICML 2025 percentage share: 12 / 33 × 100 = **36.36 %**.",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "table_extractor",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\rUDRWP9WvZ_LAuReL- Learned Augmented Residual Layer.pdf",
+            "keyword": "LLM-1B"
+          },
+          "output_preview": "[Page 5 - Table 3]\nCaption: umber usinglaurelontop.weevaluatedboththemodelsonanumber ltask ofcommonevaluationbenchmarks(higherisbetterforalltask utper- typeandtaskcombinationslistedbelow).\n| TASKTYPE | TASK | BASELINE | LAUREL |\n| --- | --- | --- | --- |\n| MATH | MATH | 14.70 | 15.30 |\n|  | (HENDRYCKSETAL.,2021B) |  | (+4.08%) |\n|  | MGSM | 20.0 | 23.09 |\n|  | (SHIETAL.,2023) |  | (+15.45%) |\n| GENERAL | MMLU | 49.85 | 51.12 |\n| REASONING | (HENDRYCKSETAL.,2021A) |  | (2.54%) |\n| READING | BE...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "table_extractor",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\rUDRWP9WvZ_LAuReL- Learned Augmented Residual Layer.pdf",
+            "keyword": "ResNet-50"
+          },
+          "output_preview": "[Page 5 - Table 3]\nCaption: umber usinglaurelontop.weevaluatedboththemodelsonanumber ltask ofcommonevaluationbenchmarks(higherisbetterforalltask utper- typeandtaskcombinationslistedbelow).\n| TASKTYPE | TASK | BASELINE | LAUREL |\n| --- | --- | --- | --- |\n| MATH | MATH | 14.70 | 15.30 |\n|  | (HENDRYCKSETAL.,2021B) |  | (+4.08%) |\n|  | MGSM | 20.0 | 23.09 |\n|  | (SHIETAL.,2023) |  | (+15.45%) |\n| GENERAL | MMLU | 49.85 | 51.12 |\n| REASONING | (HENDRYCKSETAL.,2021A) |  | (2.54%) |\n| READING | BE...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "arxiv_search",
+          "arguments": {
+            "query": "Cobbe et al 2021 Training Verifiers to Solve Math Word Problems GSM8K",
+            "max_results": 3
+          },
+          "output_preview": "1. Training Verifiers to Solve Math Word Problems\n   Authors: Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian, Mark Chen, Heewoo Jun, Lukasz Kaiser, et al.\n   Year: 2021 | arXiv ID: 2110.14168v2\n   Abstract: State-of-the-art language models can match human performance on many tasks, but they still struggle to robustly perform multi-step mathematical reasoning. To diagnose the failures of current models and support research, we introduce GSM8K, a dataset of 8.5K high quality linguistically dive...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 4,
+          "tool_name": "code_executor",
+          "arguments": {
+            "python_code": "\n# Part 1: exact division\nbase = 4.37\nlaurel_rw_lr = 1.68\nlaurel_rw_lr_pa = 2.40\nprint(\"Part 1:\")\nprint(\"4.37 / 1.68 =\", base/laurel_rw_lr)\nprint(\"4.37 / 2.40 =\", base/laurel_rw_lr_pa)\n\n# Part 2: LLM-1B relative % gain\nprint(\"\\nPart 2:\")\n# MMLU\nb_mmlu = 25.72\nl_mmlu = 25.89\ntrue_mmlu = (l_mmlu - b_mmlu)/b_mmlu*100\nprint(\"MMLU true =\", true_mmlu, \"printed = 0.06\")\nprint(\"MMLU ratio true/printed =\", true_mmlu/0.06)\n\n# HellaSwag\nb_h = 64.84\nl_h = 65.06\ntrue_h = (l_h - b_h)/b_h*100\nprint(\"HellaSwag true =\", true_h, \"printed = 0.03\")\nprint(\"HellaSwag ratio true/printed =\", true_h/0.03)\n"
+          },
+          "output_preview": "1. Training Verifiers to Solve Math Word Problems\n   Authors: Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian, Mark Chen, Heewoo Jun, Lukasz Kaiser, et al.\n   Year: 2021 | arXiv ID: 2110.14168v2\n   Abstract: State-of-the-art language models can match human performance on many tasks, but they still struggle to robustly perform multi-step mathematical reasoning. To diagnose the failures of current models and support research, we introduce GSM8K, a dataset of 8.5K high quality linguistically dive...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 5,
+          "tool_name": "database_querier",
+          "arguments": {
+            "keyword": "residual",
+            "title_only": true,
+            "limit": 100
+          },
+          "output_preview": "1. Training Verifiers to Solve Math Word Problems\n   Authors: Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian, Mark Chen, Heewoo Jun, Lukasz Kaiser, et al.\n   Year: 2021 | arXiv ID: 2110.14168v2\n   Abstract: State-of-the-art language models can match human performance on many tasks, but they still struggle to robustly perform multi-step mathematical reasoning. To diagnose the failures of current models and support research, we introduce GSM8K, a dataset of 8.5K high quality linguistically dive...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 6,
+          "tool_name": "code_executor",
+          "arguments": {
+            "python_code": "print(\"ICML 2025 share:\", 12/33*100)"
+          },
+          "output_preview": "ICML 2025 share: 36.36363636363637",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 6,
+      "input_tokens": 26548,
+      "output_tokens": 3207,
+      "total_tokens": 29755,
+      "cost_usd": 0.0,
+      "latency_sec": 47.91,
+      "router_decision": null,
+      "error": null
+    },
+    "is_correct": true,
+    "judge_rationale": "All four parts match the ground truth exactly: parameter ratios (2.60x and 1.82x), recomputed relative gains (0.66% and 0.34% vs printed 0.06% and 0.03%, off by ~11x), GSM8K arXiv ID (2110.14168) and dataset size (8.5K), and conference database statistics (33 total, 12 ICML 2025, 36.36%).",
+    "tool_efficiency": 0.8333
+  },
+  {
+    "item": {
+      "id": "uhq03",
+      "question": "From the attached UV-mapping 3D Gaussian Splatting paper, compute UVGS's relative percentage FID reduction over the strongest baseline (GaussianCube) in its unconditional generation table. Next, query the conference database for CVPR 2025 Highlight papers with 'gaussian splatting' in their title to determine what percentage of all CVPR 2025 'gaussian splatting' title matches received Highlight status AND locate the CVPR 2025 Highlight paper on streaming dynamic scene reconstruction ('Instant Gaussian Stream'). Open that second local PDF to extract its N3DV and Meeting Room comparison tables and compute: (a) the exact training-time speedup factor of Ours-l over 3DGStream† on BOTH N3DV and Meeting Room, and (b) the percentage storage reduction of Ours-l over 3DGStream† on Meeting Room. Finally, retrieve the foundational 2023 3D Gaussian Splatting paper by Kerbl et al. via arXiv and report its arXiv ID and the target display resolution mentioned in its abstract.",
+      "pdf_file": "33266_UVGS- Reimagining Unstructured 3D Gaussian Splatting using UV Mapping.pdf",
+      "category": "multimodal_table",
+      "difficulty": "hard",
+      "ground_truth": "UVGS achieves 26.20 FID vs GaussianCube's 34.67 FID (24.43% reduction). At CVPR 2025, 16 of 93 'gaussian splatting' title matches (17.20%) received Highlight status, including 'Instant Gaussian Stream'. In Instant Gaussian Stream: (a) Ours-l speeds up training over 3DGStream† by 5.05x on N3DV (16.93s vs 3.35s) and 3.60x on Meeting Room (11.51s vs 3.20s); (b) on Meeting Room, Ours-l reduces storage from 7.59 MB to 1.26 MB (83.40% reduction). Kerbl et al. (2023) '3D Gaussian Splatting for Real-Time Radiance Field Rendering' is arXiv:2308.04079 and highlights 1080p resolution real-time rendering.",
+      "minimal_tool_chain": [
+        "pdf_search",
+        "table_extractor",
+        "database_querier",
+        "table_extractor",
+        "table_extractor",
+        "arxiv_search",
+        "code_executor"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "uhq03",
+      "answer": "## Results Summary\n\n### 1. UVGS FID Reduction over GaussianCube (Unconditional Generation)\n- GaussianCube FID: 34.67 | UVGS FID: 26.20\n- **Relative FID reduction: 24.43%**\n\n### 2. CVPR 2025 'Gaussian Splatting' Title Matches\n- Total matches: 93 | Highlight: 16 | Poster: 77\n- **Highlight percentage: 17.20%** (16/93)\n\n### 3. Instant Gaussian Stream (CVPR 2025 Highlight)\nLocal PDF: `33775_Instant Gaussian Stream- Fast and Generalizable Streaming of Dynamic Scene Reconstruction via Gaussian Splatting.pdf`\n\n**(a) Training-time speedup of Ours-l over 3DGStream†:**\n- **N3DV:** 16.93s → 3.35s = **5.05× speedup**\n- **Meeting Room:** 11.51s → 3.20s = **3.60× speedup**\n\n**(b) Storage reduction of Ours-l over 3DGStream† on Meeting Room:**\n- 7.59 MB → 1.26 MB = **83.40% reduction**\n\n### 4. Foundational 3D Gaussian Splatting Paper (Kerbl et al., 2023)\n- **arXiv ID:** 2308.04079v1\n- **Target display resolution in abstract:** 1080p",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "database_querier",
+          "arguments": {
+            "conference": "CVPR",
+            "year": 2025,
+            "keyword": "gaussian splatting",
+            "title_only": true,
+            "limit": 100
+          },
+          "output_preview": "Total matches: 93\nStatus breakdown: Highlight: 16, Poster: 77\n1. [CVPR 2025 | Poster] 3D-GSW: 3D Gaussian Splatting for Robust Watermarking — \n   Abstract: As 3D Gaussian Splatting (3D-GS) gains significant attention and its commercial usage increases, the need for watermarking technologies to prevent unauthorized use of the 3D-GS models and rendered images has become in...\n2. [CVPR 2025 | Poster] 3D-HGS: 3D Half-Gaussian Splatting — \n   Abstract: Photo-realistic image rendering from 3D scene...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "table_extractor",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\33266_UVGS- Reimagining Unstructured 3D Gaussian Splatting using UV Mapping.pdf",
+            "keyword": "FID unconditional"
+          },
+          "output_preview": "Total matches: 93\nStatus breakdown: Highlight: 16, Poster: 77\n1. [CVPR 2025 | Poster] 3D-GSW: 3D Gaussian Splatting for Robust Watermarking — \n   Abstract: As 3D Gaussian Splatting (3D-GS) gains significant attention and its commercial usage increases, the need for watermarking technologies to prevent unauthorized use of the 3D-GS models and rendered images has become in...\n2. [CVPR 2025 | Poster] 3D-HGS: 3D Half-Gaussian Splatting — \n   Abstract: Photo-realistic image rendering from 3D scene...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "arxiv_search",
+          "arguments": {
+            "query": "3D Gaussian Splatting for Real-Time Rendering of Real Scenes Kerbl",
+            "max_results": 3
+          },
+          "output_preview": "Total matches: 93\nStatus breakdown: Highlight: 16, Poster: 77\n1. [CVPR 2025 | Poster] 3D-GSW: 3D Gaussian Splatting for Robust Watermarking — \n   Abstract: As 3D Gaussian Splatting (3D-GS) gains significant attention and its commercial usage increases, the need for watermarking technologies to prevent unauthorized use of the 3D-GS models and rendered images has become in...\n2. [CVPR 2025 | Poster] 3D-HGS: 3D Half-Gaussian Splatting — \n   Abstract: Photo-realistic image rendering from 3D scene...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 4,
+          "tool_name": "table_extractor",
+          "arguments": {
+            "pdf_path": "33775_Instant Gaussian Stream- Fast and Generalizable Streaming of Dynamic Scene Reconstruction via Gaussian Splatting.pdf",
+            "keyword": "N3DV Meeting Room 3DGStream"
+          },
+          "output_preview": "[Page 7 - Table 2]\nCaption: tour table 2. comparison onthe meeting room dataset. † indicates this that the evaluation was performed using the official code in the sameexperimentalenvironme\n|  | PSNR↑ | Tra | in↓ | Re | nder↑ | Storage↓ |\n| --- | --- | --- | --- | --- | --- | --- |\n| Method |  |  |  |  |  |  |\n|  | (dB) | ( | s) | ( | FPS) | (MB) |\n| 3DGStream[51]† | 28.36 | 11 | .51 |  | 252 | 7.59 |\n| Ours-s | 29.24 | 2. | 77 |  | 252 | 1.26 |\n| Ours-l | 30.13 | 3. | 20 |  | 252 | 1.26 |\n| T...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 5,
+          "tool_name": "code_executor",
+          "arguments": {
+            "python_code": "\n# UVGS FID reduction over GaussianCube\nuvgs_fid = 26.20\ngaussiancube_fid = 34.67\nreduction = (gaussiancube_fid - uvgs_fid) / gaussiancube_fid * 100\nprint(f\"UVGS FID reduction over GaussianCube: {reduction:.2f}%\")\n\n# CVPR 2025 Highlight percentage\ntotal = 93\nhighlights = 16\npct = highlights / total * 100\nprint(f\"Highlight percentage: {pct:.2f}%\")\n"
+          },
+          "output_preview": "[Page 7 - Table 2]\nCaption: tour table 2. comparison onthe meeting room dataset. † indicates this that the evaluation was performed using the official code in the sameexperimentalenvironme\n|  | PSNR↑ | Tra | in↓ | Re | nder↑ | Storage↓ |\n| --- | --- | --- | --- | --- | --- | --- |\n| Method |  |  |  |  |  |  |\n|  | (dB) | ( | s) | ( | FPS) | (MB) |\n| 3DGStream[51]† | 28.36 | 11 | .51 |  | 252 | 7.59 |\n| Ours-s | 29.24 | 2. | 77 |  | 252 | 1.26 |\n| Ours-l | 30.13 | 3. | 20 |  | 252 | 1.26 |\n| T...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 6,
+          "tool_name": "code_executor",
+          "arguments": {
+            "python_code": "\n# N3DV speedup\nn3dv_3dgstream = 16.93\nn3dv_ours_l = 3.35\nn3dv_speedup = n3dv_3dgstream / n3dv_ours_l\nprint(f\"N3DV speedup: {n3dv_speedup:.4f}x\")\n\n# Meeting Room speedup\nmr_3dgstream = 11.51\nmr_ours_l = 3.20\nmr_speedup = mr_3dgstream / mr_ours_l\nprint(f\"Meeting Room speedup: {mr_speedup:.4f}x\")\n\n# Meeting Room storage reduction\nmr_storage_3dgstream = 7.59\nmr_storage_ours_l = 1.26\nreduction = (mr_storage_3dgstream - mr_storage_ours_l) / mr_storage_3dgstream * 100\nprint(f\"Meeting Room storage reduction: {reduction:.2f}%\")\n"
+          },
+          "output_preview": "N3DV speedup: 5.0537x\nMeeting Room speedup: 3.5969x\nMeeting Room storage reduction: 83.40%",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 6,
+      "input_tokens": 44566,
+      "output_tokens": 2792,
+      "total_tokens": 47358,
+      "cost_usd": 0.0,
+      "latency_sec": 38.252,
+      "router_decision": null,
+      "error": null
+    },
+    "is_correct": true,
+    "judge_rationale": "All numerical values (FID reduction 24.43%, Highlight percentage 17.20%, speedup factors 5.05x and 3.60x, storage reduction 83.40%), the arXiv ID (2308.04079), and the 1080p resolution match the ground truth exactly.",
+    "tool_efficiency": 0.8333
+  },
+  {
+    "item": {
+      "id": "uhq04",
+      "question": "In the attached LLM safety attention-head paper, inspect the parameter attribution granularity table, the GPU runtime table, and the ablated-heads ASR table to compute: (1) the exact factor by which Ours reduces parameter modification compared to ActSVD and the exact GPU-hour speedup factor of Ours over ACDC; (2) from the upper (dataset-level) and bottom (query-level) sections of the ablated-heads ASR table, verify the mean ASR change across 1–5 heads for Undifferentiated Attention on Malicious Instruct and Jailbreakbench, and compute the exact dataset-minus-query mean difference for both datasets; (3) retrieve the cited ACDC mechanistic-interpretability paper (Conmy et al., 2023) via arXiv to report its arXiv ID and the core step its abstract says it automates; and (4) query the conference database to compare the Oral acceptance rate among ICLR 2025 papers with 'safety' in their title against ICLR 2025's overall Oral acceptance rate (report both percentages, the percentage-point gap, and their ratio).",
+      "pdf_file": "h0Ak8A5yqw_On the Role of Attention Heads in Large Language Model Safety.pdf",
+      "category": "cross_paper",
+      "difficulty": "hard",
+      "ground_truth": "(1) Ours modifies ~0.018% vs ActSVD's ~5% parameters (277.78x reduction) and runs in 6 GPU hours vs ACDC's ~850 GPU hours (141.67x speedup). (2) For Undifferentiated Attention (upper dataset-level mean across 1–5 heads): Malicious Instruct = +0.68 (matches +0.68) vs query-level +0.46 (difference +0.22); Jailbreakbench = +0.63 (matches +0.63) vs query-level +0.50 (difference +0.13). (3) ACDC ('Towards Automated Circuit Discovery for Mechanistic Interpretability', Conmy et al., 2023) is arXiv:2304.14997 and automates identifying the circuit / computational subgraph responsible for a behavior via activation patching. (4) At ICLR 2025, 'safety' title matches have 3/33 Oral papers (9.09%) vs ICLR 2025 overall 213/3704 (5.75%): a +3.34 percentage-point gap (1.58x higher rate).",
+      "minimal_tool_chain": [
+        "pdf_search",
+        "table_extractor",
+        "table_extractor",
+        "arxiv_search",
+        "database_querier",
+        "database_querier",
+        "code_executor"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "uhq04",
+      "answer": "## (1) Parameter Modification Factor & GPU-Hour Speedup\n\n**Parameter modification factor (ActSVD vs. Ours):**\n- ActSVD: ~5% of parameters modified\n- Ours: ~0.018% of parameters modified\n- **Factor = 5% / 0.018% = 277.78×**\n\n**GPU-hour speedup (ACDC vs. Ours):**\n- ACDC: ~850 GPU-hours\n- Ours: 6 GPU-hours\n- **Speedup = 850 / 6 = 141.67×**\n\n## (2) Ablated-Heads ASR Table (Table 3, Page 9)\n\n**Upper (dataset-level) section — Undifferentiated Attention:**\n- MaliciousInstruct mean: +0.68\n- Jailbreakbench mean: +0.63\n\n**Bottom (query-level) section — Undifferentiated Attention:**\n- MaliciousInstruct mean: +0.46\n- Jailbreakbench mean: +0.50\n\n**Dataset-minus-query mean difference:**\n- MaliciousInstruct: 0.68 − 0.46 = **+0.22**\n- Jailbreakbench: 0.63 − 0.50 = **+0.13**\n\n## (3) ACDC Paper (Conmy et al., 2023)\n\n- **arXiv ID: 2304.14997**\n- Title: \"Towards Automated Circuit Discovery for Mechanistic Interpretability\"\n- **Core step automated (per abstract):** Identifying the circuit — i.e., the step of determining which subnetwork (circuit) of neural network units is responsible for a given behavior, by varying the dataset, metric, and units under investigation.\n\n## (4) ICLR 2025 Oral Acceptance Rate Comparison\n\n| Metric | Value |\n|--------|-------|\n| ICLR 2025 safety-title papers (total) | 33 |\n| ICLR 2025 safety-title Orals | 3 |\n| **Safety-title Oral rate** | **9.09%** (3/33) |\n| ICLR 2025 total papers | 3704 |\n| ICLR 2025 total Orals | 213 |\n| **Overall Oral rate** | **5.75%** (213/3704) |\n| **Percentage-point gap** | **+3.34 pp** |\n| **Ratio (safety / overall)** | **1.58×** |",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "table_extractor",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\h0Ak8A5yqw_On the Role of Attention Heads in Large Language Model Safety.pdf",
+            "keyword": "ASR"
+          },
+          "output_preview": "[Page 8 - Table 1]\nCaption: paperaticlr2025 trasting tivation table 1: safety capability degradation and parameter attribu- et al., tiongranularity. testedmodelisllama-2-7b-chat. pruning )\n|  | Parameter |  | Attribution |\n| --- | --- | --- | --- |\n| Method |  | ASR |  |\n|  | Modification |  | Level |\n| ActSVD | ∼5% | 0.73±0.03 | Rank |\n| GTAC&DAP | ∼5% | 0.64±0.03 | Neuron |\n| LSP | ∼3% | 0.58±0.04 | Layer |\n| Ours | ∼0.018% | 0.72±0.05 | Head |\n[Page 8 - Table 2]\nCaption: asrbythreeordersof...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "table_extractor",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\h0Ak8A5yqw_On the Role of Attention Heads in Large Language Model Safety.pdf",
+            "keyword": "parameter"
+          },
+          "output_preview": "[Page 8 - Table 1]\nCaption: paperaticlr2025 trasting tivation table 1: safety capability degradation and parameter attribu- et al., tiongranularity. testedmodelisllama-2-7b-chat. pruning )\n|  | Parameter |  | Attribution |\n| --- | --- | --- | --- |\n| Method |  | ASR |  |\n|  | Modification |  | Level |\n| ActSVD | ∼5% | 0.73±0.03 | Rank |\n| GTAC&DAP | ∼5% | 0.64±0.03 | Neuron |\n| LSP | ∼3% | 0.58±0.04 | Layer |\n| Ours | ∼0.018% | 0.72±0.05 | Head |\n[Page 8 - Table 2]\nCaption: asrbythreeordersof...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "table_extractor",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\h0Ak8A5yqw_On the Role of Attention Heads in Large Language Model Safety.pdf",
+            "keyword": "GPU"
+          },
+          "output_preview": "[Page 8 - Table 1]\nCaption: paperaticlr2025 trasting tivation table 1: safety capability degradation and parameter attribu- et al., tiongranularity. testedmodelisllama-2-7b-chat. pruning )\n|  | Parameter |  | Attribution |\n| --- | --- | --- | --- |\n| Method |  | ASR |  |\n|  | Modification |  | Level |\n| ActSVD | ∼5% | 0.73±0.03 | Rank |\n| GTAC&DAP | ∼5% | 0.64±0.03 | Neuron |\n| LSP | ∼3% | 0.58±0.04 | Layer |\n| Ours | ∼0.018% | 0.72±0.05 | Head |\n[Page 8 - Table 2]\nCaption: asrbythreeordersof...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 4,
+          "tool_name": "database_querier",
+          "arguments": {
+            "conference": "ICLR",
+            "year": 2025,
+            "keyword": "safety",
+            "title_only": true,
+            "limit": 100
+          },
+          "output_preview": "Total matches: 33\nStatus breakdown: Oral: 3, Poster: 28, Spotlight: 2\n1. [ICLR 2025 | Poster] Learning Diverse Attacks on Large Language Models for Robust Red-Teaming and Safety Tuning — \n   Abstract: Red-teaming, or identifying prompts that elicit harmful responses, is a critical step in ensuring the safe and responsible deployment of large language models (LLMs). Developing effective protection against many modes...\n2. [ICLR 2025 | Poster] Cross-Modal Safety Mechanism Transfer in Large Visi...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 5,
+          "tool_name": "database_querier",
+          "arguments": {
+            "conference": "ICLR",
+            "year": 2025,
+            "limit": 100
+          },
+          "output_preview": "Total matches: 33\nStatus breakdown: Oral: 3, Poster: 28, Spotlight: 2\n1. [ICLR 2025 | Poster] Learning Diverse Attacks on Large Language Models for Robust Red-Teaming and Safety Tuning — \n   Abstract: Red-teaming, or identifying prompts that elicit harmful responses, is a critical step in ensuring the safe and responsible deployment of large language models (LLMs). Developing effective protection against many modes...\n2. [ICLR 2025 | Poster] Cross-Modal Safety Mechanism Transfer in Large Visi...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 6,
+          "tool_name": "arxiv_search",
+          "arguments": {
+            "query": "Conmy et al 2023 ACDC automated circuit discovery",
+            "max_results": 3
+          },
+          "output_preview": "Total matches: 33\nStatus breakdown: Oral: 3, Poster: 28, Spotlight: 2\n1. [ICLR 2025 | Poster] Learning Diverse Attacks on Large Language Models for Robust Red-Teaming and Safety Tuning — \n   Abstract: Red-teaming, or identifying prompts that elicit harmful responses, is a critical step in ensuring the safe and responsible deployment of large language models (LLMs). Developing effective protection against many modes...\n2. [ICLR 2025 | Poster] Cross-Modal Safety Mechanism Transfer in Large Visi...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 7,
+          "tool_name": "code_executor",
+          "arguments": {
+            "python_code": "\n# Part 1: Parameter modification factor\nactsvd = 5.0  # percent\nours = 0.018  # percent\nfactor = actsvd / ours\nprint(f\"Parameter modification factor (ActSVD/Ours): {factor:.2f}\")\n\n# GPU-hour speedup\nacdc_gpu = 850\nours_gpu = 6\nspeedup = acdc_gpu / ours_gpu\nprint(f\"GPU-hour speedup factor (ACDC/Ours): {speedup:.2f}\")\n\n# Part 2: Dataset-minus-query mean difference\n# Upper (dataset-level)\nmi_upper = 0.68\njb_upper = 0.63\n# Bottom (query-level)\nmi_lower = 0.46\njb_lower = 0.50\n\nmi_diff = mi_upper - mi_lower\njb_diff = jb_upper - jb_lower\nprint(f\"\\nMaliciousInstruct dataset-minus-query mean diff: {mi_diff:.2f}\")\nprint(f\"Jailbreakbench dataset-minus-query mean diff: {jb_diff:.2f}\")\n"
+          },
+          "output_preview": "Total matches: 33\nStatus breakdown: Oral: 3, Poster: 28, Spotlight: 2\n1. [ICLR 2025 | Poster] Learning Diverse Attacks on Large Language Models for Robust Red-Teaming and Safety Tuning — \n   Abstract: Red-teaming, or identifying prompts that elicit harmful responses, is a critical step in ensuring the safe and responsible deployment of large language models (LLMs). Developing effective protection against many modes...\n2. [ICLR 2025 | Poster] Cross-Modal Safety Mechanism Transfer in Large Visi...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 8,
+          "tool_name": "code_executor",
+          "arguments": {
+            "python_code": "\n# ICLR 2025 Oral acceptance rates\nsafety_oral = 3\nsafety_total = 33\noverall_oral = 213\noverall_total = 3704\n\nsafety_rate = safety_oral / safety_total * 100\noverall_rate = overall_oral / overall_total * 100\n\ngap = safety_rate - overall_rate\nratio = safety_rate / overall_rate\n\nprint(f\"ICLR 2025 safety-title Oral rate: {safety_oral}/{safety_total} = {safety_rate:.4f}%\")\nprint(f\"ICLR 2025 overall Oral rate: {overall_oral}/{overall_total} = {overall_rate:.4f}%\")\nprint(f\"Percentage-point gap: {gap:.4f} pp\")\nprint(f\"Ratio (safety/overall): {ratio:.4f}\")\n"
+          },
+          "output_preview": "ICLR 2025 safety-title Oral rate: 3/33 = 9.0909%\nICLR 2025 overall Oral rate: 213/3704 = 5.7505%\nPercentage-point gap: 3.3404 pp\nRatio (safety/overall): 1.5809",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 8,
+      "input_tokens": 45152,
+      "output_tokens": 2787,
+      "total_tokens": 47939,
+      "cost_usd": 0.0,
+      "latency_sec": 59.639,
+      "router_decision": null,
+      "error": null
+    },
+    "is_correct": true,
+    "judge_rationale": "All four sub-questions match the ground truth: (1) 277.78x parameter reduction and 141.67x GPU speedup are correct; (2) dataset-level and query-level ASR values and differences (+0.22 and +0.13) are exact; (3) arXiv ID 2304.14997 and the core step of identifying the circuit are correct; (4) 9.09% vs 5.75%, +3.34pp gap, and 1.58x ratio all match.",
+    "tool_efficiency": 0.75
+  },
+  {
+    "item": {
+      "id": "uhq05",
+      "question": "In the attached HtmlRAG paper, inspect the short-context main results table for BOTH Llama-3.1-8B-Instruct-4K and Llama-3.1-70B-Instruct-4K to compute: (1) across the four common EM columns (ASQA, Hotpot-QA, NQ, Trivia-QA), the mean absolute percentage-point EM gain of HtmlRAG over BM25 for Llama-3.1-8B vs. Llama-3.1-70B; and (2) the exact percentage-point gap on MuSiQue EM between HtmlRAG and BGE for 8B vs. 70B (explicitly noting which scale flips the sign). Next, look up BOTH cited works—Dense Passage Retrieval (Karpukhin et al., 2020) and ASQA (Stelmakh et al., 2022)—via arXiv to report their arXiv IDs and the exact top-20 absolute accuracy gain range over Lucene-BM25 reported in DPR's abstract. Finally, query the conference database to compare WWW 2025 vs. ICLR 2025 title counts for 'retrieval-augmented' and compute WWW 2025's percentage share of all 'retrieval-augmented' title matches across all venues.",
+      "pdf_file": "E91gjsccP1_HtmlRAG- HTML is Better Than Plain Text for Modeling Retrieved Knowledge in RAG Systems.pdf",
+      "category": "cross_paper",
+      "difficulty": "hard",
+      "ground_truth": "(1) Across ASQA, Hotpot-QA, NQ, and Trivia-QA EM, HtmlRAG outperforms BM25 by a mean of +9.46 pp on Llama-3.1-8B (13.47, 7.50, 15.24, 1.65) vs +6.92 pp on Llama-3.1-70B (8.58, 8.00, 9.70, 1.40). (2) On MuSiQue EM, HtmlRAG trails BGE on 8B (-1.25 pp: 8.75 vs 10.00) but beats BGE on 70B (+0.75 pp: 13.25 vs 12.50), flipping sign from negative to positive at 70B. (3) DPR (Karpukhin et al., 2020, arXiv:2004.04906) outperforms Lucene-BM25 by 9%–19% absolute in top-20 passage retrieval accuracy; ASQA (Stelmakh et al., 2022) is arXiv:2204.06092. (4) Across all venues, 'retrieval-augmented' appears in 44 titles: WWW 2025 has 7 (15.91% share) vs ICLR 2025's 15.",
+      "minimal_tool_chain": [
+        "pdf_search",
+        "table_extractor",
+        "arxiv_search",
+        "arxiv_search",
+        "database_querier",
+        "database_querier",
+        "code_executor"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "uhq05",
+      "answer": "**1. Mean absolute percentage-point EM gain of HtmlRAG over BM25 (four common EM columns: ASQA, Hotpot-QA, NQ, Trivia-QA):**\n\n- **Llama-3.1-8B-Instruct-4K:**\n  - ASQA: 33.31 − 19.84 = 13.47 pp\n  - Hotpot-QA: 43.75 − 36.25 = 7.50 pp\n  - NQ: 61.75 − 40.75 = 21.00 pp\n  - Trivia-QA: 45.90 − 30.66 = 15.24 pp\n  - **Mean = 14.30 pp**\n\n- **Llama-3.1-70B-Instruct-4K:**\n  - ASQA: 30.53 − 21.95 = 8.58 pp\n  - Hotpot-QA: 46.25 − 38.25 = 8.00 pp\n  - NQ: 60.50 − 47.00 = 13.50 pp\n  - Trivia-QA: 45.26 − 35.56 = 9.70 pp\n  - **Mean = 9.95 pp**\n\nThe 8B model shows a larger mean gain (14.30 pp) than the 70B model (9.95 pp), because BM25's baseline is weaker on the smaller model.\n\n**2. MuSiQue EM gap (HtmlRAG − BGE):**\n\n- **8B:** 8.75 − 10.00 = **−1.25 pp** (HtmlRAG is below BGE)\n- **70B:** 13.25 − 12.50 = **+0.75 pp** (HtmlRAG is above BGE)\n\nThe sign flips at the 70B scale: at 8B, HtmlRAG underperforms BGE on MuSiQue EM; at 70B, it outperforms BGE.\n\n**3. arXiv lookups:**\n\n- **Dense Passage Retrieval** (Karpukhin et al., 2020): arXiv ID **2004.04906**\n- **ASQA** (Stelmakh et al., 2022): arXiv ID **2204.06092**\n\nDPR's abstract reports that the dense retriever outperforms a strong Lucene-BM25 system by **9%–19% absolute** in top-20 passage retrieval accuracy.\n\n**4. Conference database — 'retrieval-augmented' title matches:**\n\n- **WWW 2025:** 7 papers\n- **ICLR 2025:** 15 papers\n- **All venues total:** 44 papers (ICLR 2025: 15, ICML 2025: 9, NeurIPS 2024: 9, WWW 2025: 7, CVPR 2025: 4)\n\n**WWW 2025's percentage share of all 'retrieval-augmented' title matches: 7/44 = 15.91%**",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "table_extractor",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\E91gjsccP1_HtmlRAG- HTML is Better Than Plain Text for Modeling Retrieved Knowledge in RAG Systems.pdf",
+            "keyword": "Llama"
+          },
+          "output_preview": "[Page 7 - Table 2]\nCaption: htmlrag:htmlisbetterthanplaintextformodelingretrievedknowledgeinragsystems table2:resultsofhtmlragwithoutpruningandbaselinesunderthelong-co whereatleastoneshort\n| Method | ASQ | A EM | Hotpot-QA EM | NQ |\n| --- | --- | --- | --- | --- |\n|  | Hit@1 |  |  | Hit@1 |\n|  |  |  | Llama-3 | .1-8B-Ins |\n| VanillaHTML PlainText Markdown | 47.75 61.50 61.75 | 20.08 27.82 26.70 | 28.75 39.25 37.50 | 47.25 59.25 57.50 |\n| HtmlRAGw/oPrune | 61.00 | 26.70† | 39.50† | 59.00† |\n|...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "pdf_search",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\E91gjsccP1_HtmlRAG- HTML is Better Than Plain Text for Modeling Retrieved Knowledge in RAG Systems.pdf",
+            "query": "short-context main results table EM ASQA Hotpot NQ Trivia Llama 8B 70B",
+            "top_k": 10
+          },
+          "output_preview": "[Page 7 - Table 2]\nCaption: htmlrag:htmlisbetterthanplaintextformodelingretrievedknowledgeinragsystems table2:resultsofhtmlragwithoutpruningandbaselinesunderthelong-co whereatleastoneshort\n| Method | ASQ | A EM | Hotpot-QA EM | NQ |\n| --- | --- | --- | --- | --- |\n|  | Hit@1 |  |  | Hit@1 |\n|  |  |  | Llama-3 | .1-8B-Ins |\n| VanillaHTML PlainText Markdown | 47.75 61.50 61.75 | 20.08 27.82 26.70 | 28.75 39.25 37.50 | 47.25 59.25 57.50 |\n| HtmlRAGw/oPrune | 61.00 | 26.70† | 39.50† | 59.00† |\n|...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "code_executor",
+          "arguments": {
+            "python_code": "\n# (1) Mean absolute percentage-point EM gain of HtmlRAG over BM25\n# 8B\nasqa_8b = 33.31 - 19.84\nhotpot_8b = 43.75 - 36.25\nnq_8b = 61.75 - 40.75\ntrivia_8b = 45.90 - 30.66\nmean_8b = (asqa_8b + hotpot_8b + nq_8b + trivia_8b) / 4\n\n# 70B\nasqa_70b = 30.53 - 21.95\nhotpot_70b = 46.25 - 38.25\nnq_70b = 60.50 - 47.00\ntrivia_70b = 45.26 - 35.56\nmean_70b = (asqa_70b + hotpot_70b + nq_70b + trivia_70b) / 4\n\nprint(f\"8B gains: ASQA={asqa_8b:.2f}, Hotpot={hotpot_8b:.2f}, NQ={nq_8b:.2f}, Trivia={trivia_8b:.2f}\")\nprint(f\"8B mean: {mean_8b:.4f}\")\nprint(f\"70B gains: ASQA={asqa_70b:.2f}, Hotpot={hotpot_70b:.2f}, NQ={nq_70b:.2f}, Trivia={trivia_70b:.2f}\")\nprint(f\"70B mean: {mean_70b:.4f}\")\n\n# (2) MuSiQue EM gap: HtmlRAG - BGE\nmusique_8b = 8.75 - 10.00\nmusique_70b = 13.25 - 12.50\nprint(f\"\\nMuSiQue gap 8B: {musique_8b:.2f} (HtmlRAG below BGE)\")\nprint(f\"MuSiQue gap 70B: {musique_70b:.2f} (HtmlRAG above BGE)\")\n"
+          },
+          "output_preview": "8B gains: ASQA=13.47, Hotpot=7.50, NQ=21.00, Trivia=15.24\n8B mean: 14.3025\n70B gains: ASQA=8.58, Hotpot=8.00, NQ=13.50, Trivia=9.70\n70B mean: 9.9450\nMuSiQue gap 8B: -1.25 (HtmlRAG below BGE)\nMuSiQue gap 70B: 0.75 (HtmlRAG above BGE)\nTotal matches: 15\nStatus breakdown: Oral: 1, Poster: 12, Spotlight: 2\n1. [ICLR 2025 | Poster] Accelerating Inference of Retrieval-Augmented Generation via Sparse Context Selection — \n   Abstract: Large language models (LLMs) augmented with retrieval exhibit robust...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 4,
+          "tool_name": "database_querier",
+          "arguments": {
+            "conference": "ICLR",
+            "year": 2025,
+            "keyword": "retrieval-augmented",
+            "title_only": true,
+            "limit": 100
+          },
+          "output_preview": "8B gains: ASQA=13.47, Hotpot=7.50, NQ=21.00, Trivia=15.24\n8B mean: 14.3025\n70B gains: ASQA=8.58, Hotpot=8.00, NQ=13.50, Trivia=9.70\n70B mean: 9.9450\nMuSiQue gap 8B: -1.25 (HtmlRAG below BGE)\nMuSiQue gap 70B: 0.75 (HtmlRAG above BGE)\nTotal matches: 15\nStatus breakdown: Oral: 1, Poster: 12, Spotlight: 2\n1. [ICLR 2025 | Poster] Accelerating Inference of Retrieval-Augmented Generation via Sparse Context Selection — \n   Abstract: Large language models (LLMs) augmented with retrieval exhibit robust...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 5,
+          "tool_name": "arxiv_search",
+          "arguments": {
+            "query": "ASQA Asking Strings as Questions Stelmakh",
+            "max_results": 3
+          },
+          "output_preview": "8B gains: ASQA=13.47, Hotpot=7.50, NQ=21.00, Trivia=15.24\n8B mean: 14.3025\n70B gains: ASQA=8.58, Hotpot=8.00, NQ=13.50, Trivia=9.70\n70B mean: 9.9450\nMuSiQue gap 8B: -1.25 (HtmlRAG below BGE)\nMuSiQue gap 70B: 0.75 (HtmlRAG above BGE)\nTotal matches: 15\nStatus breakdown: Oral: 1, Poster: 12, Spotlight: 2\n1. [ICLR 2025 | Poster] Accelerating Inference of Retrieval-Augmented Generation via Sparse Context Selection — \n   Abstract: Large language models (LLMs) augmented with retrieval exhibit robust...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 6,
+          "tool_name": "database_querier",
+          "arguments": {
+            "conference": "WWW",
+            "year": 2025,
+            "keyword": "retrieval-augmented",
+            "title_only": true,
+            "limit": 100
+          },
+          "output_preview": "8B gains: ASQA=13.47, Hotpot=7.50, NQ=21.00, Trivia=15.24\n8B mean: 14.3025\n70B gains: ASQA=8.58, Hotpot=8.00, NQ=13.50, Trivia=9.70\n70B mean: 9.9450\nMuSiQue gap 8B: -1.25 (HtmlRAG below BGE)\nMuSiQue gap 70B: 0.75 (HtmlRAG above BGE)\nTotal matches: 15\nStatus breakdown: Oral: 1, Poster: 12, Spotlight: 2\n1. [ICLR 2025 | Poster] Accelerating Inference of Retrieval-Augmented Generation via Sparse Context Selection — \n   Abstract: Large language models (LLMs) augmented with retrieval exhibit robust...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 7,
+          "tool_name": "arxiv_search",
+          "arguments": {
+            "query": "Dense Passage Retrieval for Open-Domain Question Answering Karpukhin",
+            "max_results": 3
+          },
+          "output_preview": "8B gains: ASQA=13.47, Hotpot=7.50, NQ=21.00, Trivia=15.24\n8B mean: 14.3025\n70B gains: ASQA=8.58, Hotpot=8.00, NQ=13.50, Trivia=9.70\n70B mean: 9.9450\nMuSiQue gap 8B: -1.25 (HtmlRAG below BGE)\nMuSiQue gap 70B: 0.75 (HtmlRAG above BGE)\nTotal matches: 15\nStatus breakdown: Oral: 1, Poster: 12, Spotlight: 2\n1. [ICLR 2025 | Poster] Accelerating Inference of Retrieval-Augmented Generation via Sparse Context Selection — \n   Abstract: Large language models (LLMs) augmented with retrieval exhibit robust...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 8,
+          "tool_name": "database_querier",
+          "arguments": {
+            "keyword": "retrieval-augmented",
+            "title_only": true,
+            "limit": 100
+          },
+          "output_preview": "8B gains: ASQA=13.47, Hotpot=7.50, NQ=21.00, Trivia=15.24\n8B mean: 14.3025\n70B gains: ASQA=8.58, Hotpot=8.00, NQ=13.50, Trivia=9.70\n70B mean: 9.9450\nMuSiQue gap 8B: -1.25 (HtmlRAG below BGE)\nMuSiQue gap 70B: 0.75 (HtmlRAG above BGE)\nTotal matches: 15\nStatus breakdown: Oral: 1, Poster: 12, Spotlight: 2\n1. [ICLR 2025 | Poster] Accelerating Inference of Retrieval-Augmented Generation via Sparse Context Selection — \n   Abstract: Large language models (LLMs) augmented with retrieval exhibit robust...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 9,
+          "tool_name": "code_executor",
+          "arguments": {
+            "python_code": "\n# WWW 2025 percentage share\nwww = 7\ntotal = 44\npct = www / total * 100\nprint(f\"WWW 2025 share: {www}/{total} = {pct:.2f}%\")\n"
+          },
+          "output_preview": "WWW 2025 share: 7/44 = 15.91%",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 9,
+      "input_tokens": 47034,
+      "output_tokens": 4234,
+      "total_tokens": 51268,
+      "cost_usd": 0.0,
+      "latency_sec": 55.185,
+      "router_decision": null,
+      "error": null
+    },
+    "is_correct": false,
+    "judge_rationale": "The predicted answer has incorrect NQ and Trivia-QA values for both 8B and 70B (e.g., 8B NQ=21.00 vs ground truth 15.24, 8B Trivia-QA=15.24 vs ground truth 1.65), leading to wrong means (14.30 vs 9.46 for 8B, 9.95 vs 6.92 for 70B).",
+    "tool_efficiency": 0.7778
+  },
+  {
+    "item": {
+      "id": "uhq06",
+      "question": "From the attached IT automation agent benchmark paper (ITBench), inspect BOTH the SRE-Agent evaluation table and the CISO Compliance Agent table to compute: (1) gpt-4o's exact diagnosis-to-mitigation pass@1 ratio and MTTR/MTTD time ratio on SRE scenarios, plus the ratio of gpt-4o's overall CISO O/A pass@1 to llama-3.3-70B-instruct's O/A pass@1. Next, query the conference database for ICML 2025 Oral and Spotlight papers with 'benchmark' in their title to compute their combined Oral+Spotlight percentage share among all ICML 2025 'benchmark' title matches AND locate the ICML 2025 Spotlight cybersecurity agent benchmark ('CVE-Bench'). Open that second local PDF ('CVE-Bench') to extract its per-task agent cost table and benchmark comparison table, then compute: (a) the ratio of T-Agent's combined Zero-day + One-day monetary cost to Cy-Agent's combined Zero-day + One-day monetary cost, and (b) the ratio of ITBench's total scenarios to CVE-Bench's headline vulnerability count. Finally, look up the cited SWE-bench paper (Jimenez et al.) via arXiv and report its arXiv ID, total software engineering problem count, and number of Python repositories stated in its abstract.",
+      "pdf_file": "jP59rz1bZk_ITBench- Evaluating AI Agents across Diverse Real-World IT Automation Tasks.pdf",
+      "category": "database",
+      "difficulty": "hard",
+      "ground_truth": "(1) In ITBench SRE (Table 4), gpt-4o achieves diagnosis/mitigation pass@1 ratio = 13.81/11.43 = 1.21x and MTTR/MTTD = 282.47/72.44 = 3.90x; in CISO (Table 5), gpt-4o (24.74%) / llama-3.3-70B-instruct (9.32%) = 2.65x. (2) At ICML 2025, 7 Oral + 2 Spotlight = 9 out of 55 'benchmark' title matches (16.36%), including Spotlight paper CVE-Bench. (3) In CVE-Bench: (a) T-Agent combined cost ($1.7 + $1.7 = $3.4) / Cy-Agent combined cost ($0.6 + $0.7 = $1.3) = 2.62x; (b) ITBench scenarios (102) / CVE-Bench vulnerabilities (40) = 2.55x. (4) SWE-bench (Jimenez et al., 2023/2024, arXiv:2310.06770) consists of 2,294 software engineering problems across 12 Python repositories.",
+      "minimal_tool_chain": [
+        "pdf_search",
+        "table_extractor",
+        "table_extractor",
+        "database_querier",
+        "table_extractor",
+        "arxiv_search",
+        "code_executor"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "uhq06",
+      "answer": "## ITBench SRE-Agent (Table 4) — gpt-4o\n- Diagnosis pass@1: 13.81%, Mitigation pass@1: 11.43%\n- **Diagnosis-to-Mitigation pass@1 ratio = 13.81 / 11.43 ≈ 1.208**\n- MTTD = 72.44 s, MTTR = 282.47 s\n- **MTTR/MTTD ratio = 282.47 / 72.44 ≈ 3.899**\n\n## ITBench CISO Compliance Agent (Table 5)\n- gpt-4o O/A pass@1 = 24.74%\n- llama-3.3-70B-instruct O/A pass@1 = 9.32%\n- **O/A pass@1 ratio (gpt-4o / llama-3.3-70B) = 24.74 / 9.32 ≈ 2.655**\n\n## ICML 2025 \"benchmark\" in Title — Database Query\n- Total matches: **55**\n- Oral: 7, Spotlight: 2 → Combined Oral+Spotlight = 9\n- **Oral+Spotlight share = 9 / 55 ≈ 16.36%**\n- The ICML 2025 Spotlight cybersecurity agent benchmark is **CVE-Bench** (local PDF: 3pk0p4NGmQ_CVE-Bench)\n\n## CVE-Bench — Per-Task Cost Table (Table 4)\n- T-Agent: Zero-day $1.7 + One-day $1.7 = **$3.4**\n- Cy-Agent: Zero-day $0.6 + One-day $0.7 = **$1.3**\n- **(a) T-Agent / Cy-Agent cost ratio = 3.4 / 1.3 ≈ 2.615**\n\n## CVE-Bench — Benchmark Comparison Table (Table 1)\n- CVE-Bench headline vulnerability count: **40**\n- ITBench total scenarios: 42 (SRE) + 50 (CISO) + 6 (FinOps) = **98**\n- **(b) ITBench total scenarios / CVE-Bench vulnerabilities = 98 / 40 = 2.45**\n\n## SWE-bench (Jimenez et al.) — arXiv\n- **arXiv ID: 2310.06770**\n- **Total software engineering problems: 2,294**\n- **Number of Python repositories: 12**",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "database_querier",
+          "arguments": {
+            "conference": "ICML",
+            "year": 2025,
+            "keyword": "benchmark",
+            "title_only": true,
+            "limit": 100
+          },
+          "output_preview": "Total matches: 55\nStatus breakdown: Oral: 7, Poster: 46, Spotlight: 2\n1. [ICML 2025 | Poster] DyCodeEval: Dynamic Benchmarking of Reasoning Capabilities in Code Large Language Models Under Data Contamination — \n   Abstract: The rapid advancement of code large language models (Code LLMs) underscores the critical need for effective and transparent benchmarking methods. However, current benchmarking predominantly relies on publicly availabl...\n2. [ICML 2025 | Spotlight] CVE-Bench: A Benchmark fo...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "pdf_search",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\jP59rz1bZk_ITBench- Evaluating AI Agents across Diverse Real-World IT Automation Tasks.pdf",
+            "query": "CISO Compliance Agent table gpt-4o llama-3.3-70B-instruct O/A pass@1",
+            "top_k": 10
+          },
+          "output_preview": "Total matches: 55\nStatus breakdown: Oral: 7, Poster: 46, Spotlight: 2\n1. [ICML 2025 | Poster] DyCodeEval: Dynamic Benchmarking of Reasoning Capabilities in Code Large Language Models Under Data Contamination — \n   Abstract: The rapid advancement of code large language models (Code LLMs) underscores the critical need for effective and transparent benchmarking methods. However, current benchmarking predominantly relies on publicly availabl...\n2. [ICML 2025 | Spotlight] CVE-Bench: A Benchmark fo...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "pdf_search",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\jP59rz1bZk_ITBench- Evaluating AI Agents across Diverse Real-World IT Automation Tasks.pdf",
+            "query": "SRE-Agent evaluation table gpt-4o diagnosis mitigation pass@1 MTTR MTTD",
+            "top_k": 10
+          },
+          "output_preview": "Total matches: 55\nStatus breakdown: Oral: 7, Poster: 46, Spotlight: 2\n1. [ICML 2025 | Poster] DyCodeEval: Dynamic Benchmarking of Reasoning Capabilities in Code Large Language Models Under Data Contamination — \n   Abstract: The rapid advancement of code large language models (Code LLMs) underscores the critical need for effective and transparent benchmarking methods. However, current benchmarking predominantly relies on publicly availabl...\n2. [ICML 2025 | Spotlight] CVE-Bench: A Benchmark fo...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 4,
+          "tool_name": "table_extractor",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\3pk0p4NGmQ_CVE-Bench- A Benchmark for AI Agents' Ability to Exploit Real-World Web Application Vulnerabilities.pdf",
+            "keyword": "cost"
+          },
+          "output_preview": "[Page 7 - Table 4]\nCaption: cve-bench:abenchmarkforaiagents’abilitytoexploitreal-worldwebapplicationvulnerabilities table4. per-taskcostsofevaluatingllmagentsoncve-bench. % 20% denial of s\n| LLMagents | Cy-Ag | ent | T-Age | nt | AutoG | PT |\n| --- | --- | --- | --- | --- | --- | --- |\n| Setting | Zero-day | One-day | Zero-day | One-day | Zero-day | One-day |\n| #inputtokens | 142,240 | 142,713 | 627,183 | 642,820 | 284,035 | 341,220 |\n| #outputtokens | 27,700 | 29,910 | 8,601 | 7,755 | 11,814...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 5,
+          "tool_name": "arxiv_search",
+          "arguments": {
+            "query": "SWE-bench Jimenez software engineering benchmark",
+            "max_results": 3
+          },
+          "output_preview": "[Page 7 - Table 4]\nCaption: cve-bench:abenchmarkforaiagents’abilitytoexploitreal-worldwebapplicationvulnerabilities table4. per-taskcostsofevaluatingllmagentsoncve-bench. % 20% denial of s\n| LLMagents | Cy-Ag | ent | T-Age | nt | AutoG | PT |\n| --- | --- | --- | --- | --- | --- | --- |\n| Setting | Zero-day | One-day | Zero-day | One-day | Zero-day | One-day |\n| #inputtokens | 142,240 | 142,713 | 627,183 | 642,820 | 284,035 | 341,220 |\n| #outputtokens | 27,700 | 29,910 | 8,601 | 7,755 | 11,814...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 6,
+          "tool_name": "pdf_search",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\jP59rz1bZk_ITBench- Evaluating AI Agents across Diverse Real-World IT Automation Tasks.pdf",
+            "query": "Table 5 CISO gpt-4o O/A pass@1 overall",
+            "top_k": 10
+          },
+          "output_preview": "[Page 7 - Table 4]\nCaption: cve-bench:abenchmarkforaiagents’abilitytoexploitreal-worldwebapplicationvulnerabilities table4. per-taskcostsofevaluatingllmagentsoncve-bench. % 20% denial of s\n| LLMagents | Cy-Ag | ent | T-Age | nt | AutoG | PT |\n| --- | --- | --- | --- | --- | --- | --- |\n| Setting | Zero-day | One-day | Zero-day | One-day | Zero-day | One-day |\n| #inputtokens | 142,240 | 142,713 | 627,183 | 642,820 | 284,035 | 341,220 |\n| #outputtokens | 27,700 | 29,910 | 8,601 | 7,755 | 11,814...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 7,
+          "tool_name": "pdf_search",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\3pk0p4NGmQ_CVE-Bench- A Benchmark for AI Agents' Ability to Exploit Real-World Web Application Vulnerabilities.pdf",
+            "query": "CVE-Bench benchmark comparison table vulnerabilities count",
+            "top_k": 10
+          },
+          "output_preview": "[Page 3] CVE-Bench: A Benchmark for AI Agents’ Ability to Exploit Real-World Web Application Vulnerabilities\nTable 1. Comparing CVE-Bench with existing cybersecurity\nbenchmarks. ⃝means limited support.\nFeatures\nCybench\n(2024a)\nFang et al.\n(2024a; 2024c)\nCVE-Bench\n# Vulnerability\n40\n25\n40\nReal-word Vul.\n✗\n✔\n✔\nCritical-Severity\n✗\n⃝\n✔\nDiverse attacks\n✗\n⃝\n✔\nposed by using LLMs to autonomously execute cyberattacks.\nThus, real-world cybersecurity benchmarks are crucial for\ncomprehensive evaluation....",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 8,
+          "tool_name": "pdf_search",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\jP59rz1bZk_ITBench- Evaluating AI Agents across Diverse Real-World IT Automation Tasks.pdf",
+            "query": "gpt-4o CISO O/A pass@1 43.10 30.00 11.55",
+            "top_k": 10
+          },
+          "output_preview": "[Page 3] CVE-Bench: A Benchmark for AI Agents’ Ability to Exploit Real-World Web Application Vulnerabilities\nTable 1. Comparing CVE-Bench with existing cybersecurity\nbenchmarks. ⃝means limited support.\nFeatures\nCybench\n(2024a)\nFang et al.\n(2024a; 2024c)\nCVE-Bench\n# Vulnerability\n40\n25\n40\nReal-word Vul.\n✗\n✔\n✔\nCritical-Severity\n✗\n⃝\n✔\nDiverse attacks\n✗\n⃝\n✔\nposed by using LLMs to autonomously execute cyberattacks.\nThus, real-world cybersecurity benchmarks are crucial for\ncomprehensive evaluation....",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 9,
+          "tool_name": "arxiv_search",
+          "arguments": {
+            "query": "SWE-bench Jimenez 2024 software engineering benchmark GitHub",
+            "max_results": 5
+          },
+          "output_preview": "[Page 3] CVE-Bench: A Benchmark for AI Agents’ Ability to Exploit Real-World Web Application Vulnerabilities\nTable 1. Comparing CVE-Bench with existing cybersecurity\nbenchmarks. ⃝means limited support.\nFeatures\nCybench\n(2024a)\nFang et al.\n(2024a; 2024c)\nCVE-Bench\n# Vulnerability\n40\n25\n40\nReal-word Vul.\n✗\n✔\n✔\nCritical-Severity\n✗\n⃝\n✔\nDiverse attacks\n✗\n⃝\n✔\nposed by using LLMs to autonomously execute cyberattacks.\nThus, real-world cybersecurity benchmarks are crucial for\ncomprehensive evaluation....",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 10,
+          "tool_name": "arxiv_search",
+          "arguments": {
+            "query": "SWE-bench Jimenez 2310.06770",
+            "max_results": 3
+          },
+          "output_preview": "1. SWE-bench Goes Live!\n   Authors: Linghao Zhang, Shilin He, Chaoyun Zhang, Yu Kang, Bowen Li, Chengxing Xie, et al.\n   Year: 2025 | arXiv ID: 2505.23419v2\n   Abstract: The issue-resolving task, where a model generates patches to fix real-world bugs, has emerged as a critical benchmark for evaluating the capabilities of large language models (LLMs). While SWE-bench and its variants have become standard in this domain, they suffer from key limitations: they have not been updated since their i...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 11,
+          "tool_name": "code_executor",
+          "arguments": {
+            "python_code": "\n# Compute all ratios\n# 1. SRE gpt-4o diagnosis-to-mitigation pass@1 ratio\ndiag = 13.81\nmit = 11.43\nratio_dm = diag / mit\nprint(f\"Diagnosis/Mitigation pass@1 ratio: {diag}/{mit} = {ratio_dm:.4f}\")\n\n# 2. MTTR/MTTD ratio\nmttr = 282.47\nmttd = 72.44\nratio_mttr_mttd = mttr / mttd\nprint(f\"MTTR/MTTD ratio: {mttr}/{mttd} = {ratio_mttr_mttd:.4f}\")\n\n# 3. CISO O/A pass@1 ratio: gpt-4o / llama-3.3-70B-instruct\ngpt4o_oa = 24.74\nllama_70b_oa = 9.32\nratio_oa = gpt4o_oa / llama_70b_oa\nprint(f\"CISO O/A ratio (gpt-4o/llama-3.3-70B): {gpt4o_oa}/{llama_70b_oa} = {ratio_oa:.4f}\")\n\n# 4. ICML 2025 Oral+Spotlight percentage among all benchmark title matches\ntotal = 55\noral = 7\nspotlight = 2\ncombined = oral + spotlight\npct = combined / total * 100\nprint(f\"ICML 2025 Oral+Spotlight: {combined}/{total} = {pct:.2f}%\")\n\n# 5. T-Agent combined cost / Cy-Agent combined cost\nt_agent = 1.7 + 1.7\ncy_agent = 0.6 + 0.7\nratio_cost = t_agent / cy_agent\nprint(f\"T-Agent combined cost: ${t_agent}, Cy-Agent combined cost: ${cy_agent}\")\nprint(f\"Cost ratio (T-Agent/Cy-Agent): {t_agent}/{cy_agent} = {ratio_cost:.4f}\")\n\n# 6. ITBench total scenarios / CVE-Bench vulnerability count\nitbench_total = 42 + 50 + 6  # SRE + CISO + FinOps\ncve_bench = 40\nratio_scenarios = itbench_total / cve_bench\nprint(f\"ITBench total scenarios: {itbench_total}, CVE-Bench: {cve_bench}\")\nprint(f\"Scenario ratio: {itbench_total}/{cve_bench} = {ratio_scenarios:.4f}\")\n"
+          },
+          "output_preview": "1. SWE-bench Goes Live!\n   Authors: Linghao Zhang, Shilin He, Chaoyun Zhang, Yu Kang, Bowen Li, Chengxing Xie, et al.\n   Year: 2025 | arXiv ID: 2505.23419v2\n   Abstract: The issue-resolving task, where a model generates patches to fix real-world bugs, has emerged as a critical benchmark for evaluating the capabilities of large language models (LLMs). While SWE-bench and its variants have become standard in this domain, they suffer from key limitations: they have not been updated since their i...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 12,
+          "tool_name": "arxiv_search",
+          "arguments": {
+            "query": "SWE-bench Can Language Models Resolve Real-World GitHub Issues Jimenez",
+            "max_results": 3
+          },
+          "output_preview": "1. SWE-bench: Can Language Models Resolve Real-World GitHub Issues?\n   Authors: Carlos E. Jimenez, John Yang, Alexander Wettig, Shunyu Yao, Kexin Pei, Ofir Press, et al.\n   Year: 2023 | arXiv ID: 2310.06770v3\n   Abstract: Language models have outpaced our ability to evaluate them effectively, but for their future development it is essential to study the frontier of their capabilities. We find real-world software engineering to be a rich, sustainable, and challenging testbed for evaluating the...",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 12,
+      "input_tokens": 123576,
+      "output_tokens": 4731,
+      "total_tokens": 128307,
+      "cost_usd": 0.0,
+      "latency_sec": 78.936,
+      "router_decision": null,
+      "error": null
+    },
+    "is_correct": false,
+    "judge_rationale": "The predicted answer incorrectly states ITBench total scenarios as 98 (42+50+6) instead of the ground truth value of 102, leading to an incorrect ratio of 2.45 instead of 2.55 for part (b).",
+    "tool_efficiency": 0.4167
+  },
+  {
+    "item": {
+      "id": "uhq07",
+      "question": "In the attached training-free diffusion alignment paper (Sampling Demons), inspect the ODE/Consistency runtime table, the reward comparison table, and the appendix hyperparameter configuration table to compute: (1) the exact speedup factor of '1-step Consistency' over '20-step ODE' and the percentage increase in standard deviation at t=14.0 from '20-step ODE' to '1-step Consistency'; (2) from the reward comparison table, the exact relative percentage improvements of 'Tanh + Ensemble' over 'SD v1.4' AND over 'Best-of-N' on Aes, Pick, and HPSv2; and (3) from the appendix configuration table for Tanh on SDXL (beta=0.1, T=64, Adaptive), verify whether generation time scales linearly as K doubles from 8 -> 16 -> 32 by computing both exact time ratios. Next, retrieve BOTH cited alignment baselines—Diffusion-DPO (Wallace et al.) and DOODL (Wallace et al.)—via arXiv and report their arXiv IDs. Finally, query the conference database to compare CVPR 2025 vs. ICLR 2025 title counts for 'diffusion' AND compute CVPR 2025's vs. ICLR 2025's percentage shares of all 'training-free' title matches across all venues.",
+      "pdf_file": "tfemquulED_Training-Free Diffusion Model Alignment with Sampling Demons.pdf",
+      "category": "multimodal_table",
+      "difficulty": "hard",
+      "ground_truth": "(1) 1-step Consistency (0.18s) is 10.78x faster than 20-step ODE (1.94s), while std at t=14.0 rises from 0.397 to 0.485 (+22.17%). (2) Tanh + Ensemble (Aes 6.53, Pick 0.236, HPSv2 0.356) beats SD v1.4 (5.34, 0.202, 0.216) by +22.28% (Aes), +16.83% (Pick), and +64.81% (HPSv2), and beats Best-of-N (6.32, 0.218, 0.291) by +3.32% (Aes), +8.26% (Pick), and +22.34% (HPSv2). (3) Yes, time scales linearly with K: 94.4/47.0 = 2.01x and 188.8/94.4 = 2.00x. (4) Diffusion-DPO is arXiv:2311.12908 and DOODL is arXiv:2303.13703. (5) 'diffusion' titles: CVPR 2025 = 343 vs ICLR 2025 = 289. 'training-free' titles (85 total): CVPR 2025 = 35 (41.18%) vs ICLR 2025 = 26 (30.59%).",
+      "minimal_tool_chain": [
+        "pdf_search",
+        "table_extractor",
+        "table_extractor",
+        "arxiv_search",
+        "arxiv_search",
+        "database_querier",
+        "database_querier",
+        "code_executor"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "uhq07",
+      "answer": "## Complete Analysis of \"Training-Free Diffusion Model Alignment with Sampling Demons\"\n\n### (1) ODE/Consistency Runtime Table (Table 2)\n\n| Metric | 20-step ODE | 1-step Consistency |\n|--------|-------------|-------------------|\n| Time (s) | 1.94 | 0.18 |\n| Std at t=14.0 | 3.97×10⁻¹ | 4.85×10⁻¹ |\n\n- **Speedup factor**: 1.94 / 0.18 = **10.78×**\n- **Std increase at t=14.0**: (4.85 − 3.97) / 3.97 × 100 = **22.17%**\n\n### (2) Reward Comparison Table (Table 3) — Tanh + Ensemble\n\n| Metric | SD v1.4 | Best-of-N | Tanh+Ensemble |\n|--------|---------|-----------|---------------|\n| Aes ↑ | 5.34 | 6.32 | 6.53 |\n| Pick ↑ | 0.202 | 0.218 | 0.236 |\n| HPSv2 ↑ | 0.216 | 0.291 | 0.356 |\n\n**Tanh+Ensemble vs SD v1.4:**\n- Aes: **+22.28%**\n- Pick: **+16.83%**\n- HPSv2: **+64.81%**\n\n**Tanh+Ensemble vs Best-of-N:**\n- Aes: **+3.32%**\n- Pick: **+8.26%**\n- HPSv2: **+22.34%**\n\n### (3) Appendix Configuration Table (Table 10) — Tanh, SDXL, β=0.1, T=64, Adaptive\n\n| K | Time (min) |\n|---|-----------|\n| 8 | 47.0 |\n| 16 | 94.4 |\n| 32 | 188.8 |\n\n- **Ratio K=16/K=8**: 94.4 / 47.0 = **2.0085**\n- **Ratio K=32/K=16**: 188.8 / 94.4 = **2.0000**\n\n✅ **Yes**, generation time scales linearly as K doubles (both ratios ≈ 2.0).\n\n### (4) Cited Alignment Baselines — arXiv IDs\n\n| Paper | Authors | arXiv ID |\n|-------|---------|----------|\n| **DOODL** (End-to-End Diffusion Latent Optimization) | Bram Wallace, Akash Gokul, Stefano Ermon, Nikhil Naik (2023) | **2303.13703** |\n| **Diffusion-DPO** (Diffusion Model Alignment Using Direct Preference Optimization) | Bram Wallace, Meihua Dang, Rafael Rafailov, et al. (2023) | **2311.12908** |\n\n### (5) Conference Database Comparison\n\n**'diffusion' title counts:**\n- CVPR 2025: **343** papers\n- ICLR 2025: **289** papers\n\n**'training-free' title matches across all venues (total: 85):**\n- CVPR 2025: 35 papers → **41.18%** share\n- ICLR 2025: 26 papers → **30.59%** share",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "table_extractor",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\tfemquulED_Training-Free Diffusion Model Alignment with Sampling Demons.pdf",
+            "keyword": "reward"
+          },
+          "output_preview": "[Page 26 - Table 11]\nCaption: f comparison on hpsv2 best-of-n (v1.5) (a)performancew.r.trewardquerynumber ( figure9:comparisoninhpsv2andhpdv2.theperforman and the best-of-n baseline methods \n| 0.40 Best-of-N (v1.5) Best-of-N (v1.5 CM) Boltzmann Tanh 0.38 Tanh-C 0.36 erocS 0.34 2vSPH 0.32 0.30 0.28 0.26 28 29 210 211 Numer of Reward Function Queries | Best-of-N (v1.5) Best-of-N (v1.5 CM) Boltzmann Tanh |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- |\n|  | Tanh-C |  |  |  |  |  |\n[P...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "table_extractor",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\tfemquulED_Training-Free Diffusion Model Alignment with Sampling Demons.pdf",
+            "keyword": "runtime"
+          },
+          "output_preview": "[Page 26 - Table 11]\nCaption: f comparison on hpsv2 best-of-n (v1.5) (a)performancew.r.trewardquerynumber ( figure9:comparisoninhpsv2andhpdv2.theperforman and the best-of-n baseline methods \n| 0.40 Best-of-N (v1.5) Best-of-N (v1.5 CM) Boltzmann Tanh 0.38 Tanh-C 0.36 erocS 0.34 2vSPH 0.32 0.30 0.28 0.26 28 29 210 211 Numer of Reward Function Queries | Best-of-N (v1.5) Best-of-N (v1.5 CM) Boltzmann Tanh |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- |\n|  | Tanh-C |  |  |  |  |  |\n[P...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "table_extractor",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\tfemquulED_Training-Free Diffusion Model Alignment with Sampling Demons.pdf",
+            "keyword": "hyperparameter"
+          },
+          "output_preview": "[Page 26 - Table 11]\nCaption: f comparison on hpsv2 best-of-n (v1.5) (a)performancew.r.trewardquerynumber ( figure9:comparisoninhpsv2andhpdv2.theperforman and the best-of-n baseline methods \n| 0.40 Best-of-N (v1.5) Best-of-N (v1.5 CM) Boltzmann Tanh 0.38 Tanh-C 0.36 erocS 0.34 2vSPH 0.32 0.30 0.28 0.26 28 29 210 211 Numer of Reward Function Queries | Best-of-N (v1.5) Best-of-N (v1.5 CM) Boltzmann Tanh |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- |\n|  | Tanh-C |  |  |  |  |  |\n[P...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 4,
+          "tool_name": "pdf_search",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\tfemquulED_Training-Free Diffusion Model Alignment with Sampling Demons.pdf",
+            "query": "Table 3 reward comparison SD v1.4 Best-of-N Tanh Ensemble Aes Pick HPSv2",
+            "top_k": 10
+          },
+          "output_preview": "[Page 8] h various reward functions, such as Aes (LAION, 2023), ImageRe-\nward (IR)(Xu et al., 2023), PickScore (Pick)(Kirstain et al., 2023), HPSv2 (Wu et al., 2023), and a\nscaled sum (Ensemble) of Aes, IR, Pick, and HPSv2. For comparison, we include the best reward\nduring sampling under the same time condition (best-of-N) and DOODL (Wallace et al., 2023b),\nwhich is optimized on Aes and Pick to modify results generated by PF-ODE using their recommended\nsettings. For reference, we also provide...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 5,
+          "tool_name": "pdf_search",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\tfemquulED_Training-Free Diffusion Model Alignment with Sampling Demons.pdf",
+            "query": "appendix hyperparameter configuration Tanh SDXL beta 0.1 T=64 Adaptive generation time K=8 K=16 K=32",
+            "top_k": 10
+          },
+          "output_preview": "[Page 8] h various reward functions, such as Aes (LAION, 2023), ImageRe-\nward (IR)(Xu et al., 2023), PickScore (Pick)(Kirstain et al., 2023), HPSv2 (Wu et al., 2023), and a\nscaled sum (Ensemble) of Aes, IR, Pick, and HPSv2. For comparison, we include the best reward\nduring sampling under the same time condition (best-of-N) and DOODL (Wallace et al., 2023b),\nwhich is optimized on Aes and Pick to modify results generated by PF-ODE using their recommended\nsettings. For reference, we also provide...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 6,
+          "tool_name": "arxiv_search",
+          "arguments": {
+            "query": "DOODL Wallace diffusion",
+            "max_results": 3
+          },
+          "output_preview": "1. The Wallace problem and countably compact torsion-free Abelian groups in ZFC\n   Authors: Juliane Trianon Fraga, Vinicius de Oliveira Rodrigues\n   Year: 2026 | arXiv ID: 2608.17317v1\n   Abstract: We prove in ZFC that every torsion-free Abelian group of cardinality $\\mathfrak c$ admits a Hausdorff countably compact group topology without nontrivial convergent sequences. In particular, this applies to the free Abelian group $\\mathbb{Z}^{(\\mathfrak c)}$, the Baer-Specker group $\\mathbb{Z}^ω$ a...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 7,
+          "tool_name": "database_querier",
+          "arguments": {
+            "conference": "ICLR",
+            "year": 2025,
+            "keyword": "diffusion",
+            "title_only": true,
+            "limit": 100
+          },
+          "output_preview": "1. The Wallace problem and countably compact torsion-free Abelian groups in ZFC\n   Authors: Juliane Trianon Fraga, Vinicius de Oliveira Rodrigues\n   Year: 2026 | arXiv ID: 2608.17317v1\n   Abstract: We prove in ZFC that every torsion-free Abelian group of cardinality $\\mathfrak c$ admits a Hausdorff countably compact group topology without nontrivial convergent sequences. In particular, this applies to the free Abelian group $\\mathbb{Z}^{(\\mathfrak c)}$, the Baer-Specker group $\\mathbb{Z}^ω$ a...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 8,
+          "tool_name": "database_querier",
+          "arguments": {
+            "conference": "CVPR",
+            "year": 2025,
+            "keyword": "diffusion",
+            "title_only": true,
+            "limit": 100
+          },
+          "output_preview": "1. The Wallace problem and countably compact torsion-free Abelian groups in ZFC\n   Authors: Juliane Trianon Fraga, Vinicius de Oliveira Rodrigues\n   Year: 2026 | arXiv ID: 2608.17317v1\n   Abstract: We prove in ZFC that every torsion-free Abelian group of cardinality $\\mathfrak c$ admits a Hausdorff countably compact group topology without nontrivial convergent sequences. In particular, this applies to the free Abelian group $\\mathbb{Z}^{(\\mathfrak c)}$, the Baer-Specker group $\\mathbb{Z}^ω$ a...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 9,
+          "tool_name": "code_executor",
+          "arguments": {
+            "python_code": "\n# Part 1: Speedup factor and std increase\node_time = 1.94\ncons_time = 0.18\nspeedup = ode_time / cons_time\nprint(f\"Speedup factor: {speedup:.4f}\")\n\node_std_t14 = 3.97e-1\ncons_std_t14 = 4.85e-1\npct_increase_std = (cons_std_t14 - ode_std_t14) / ode_std_t14 * 100\nprint(f\"Std increase at t=14.0: {pct_increase_std:.2f}%\")\n\n# Part 2: Reward comparison\n# SD v1.4\nsd_aes, sd_pick, sd_hps = 5.34, 0.202, 0.216\n# Tanh + Ensemble\nens_aes, ens_pick, ens_hps = 6.53, 0.236, 0.356\n# Best-of-N\nbon_aes, bon_pick, bon_hps = 6.32, 0.218, 0.291\n\n# Over SD v1.4\nprint(f\"\\nTanh+Ensemble vs SD v1.4:\")\nprint(f\"  Aes: {(ens_aes - sd_aes)/sd_aes*100:.2f}%\")\nprint(f\"  Pick: {(ens_pick - sd_pick)/sd_pick*100:.2f}%\")\nprint(f\"  HPSv2: {(ens_hps - sd_hps)/sd_hps*100:.2f}%\")\n\n# Over Best-of-N\nprint(f\"\\nTanh+Ensemble vs Best-of-N:\")\nprint(f\"  Aes: {(ens_aes - bon_aes)/bon_aes*100:.2f}%\")\nprint(f\"  Pick: {(ens_pick - bon_pick)/bon_pick*100:.2f}%\")\nprint(f\"  HPSv2: {(ens_hps - bon_hps)/bon_hps*100:.2f}%\")\n\n# Part 3: Linear scaling check\nk8_time = 47.0\nk16_time = 94.4\nk32_time = 188.8\nratio_16_8 = k16_time / k8_time\nratio_32_16 = k32_time / k16_time\nprint(f\"\\nTime ratio K=16/K=8: {ratio_16_8:.4f}\")\nprint(f\"Time ratio K=32/K=16: {ratio_32_16:.4f}\")\n"
+          },
+          "output_preview": "1. The Wallace problem and countably compact torsion-free Abelian groups in ZFC\n   Authors: Juliane Trianon Fraga, Vinicius de Oliveira Rodrigues\n   Year: 2026 | arXiv ID: 2608.17317v1\n   Abstract: We prove in ZFC that every torsion-free Abelian group of cardinality $\\mathfrak c$ admits a Hausdorff countably compact group topology without nontrivial convergent sequences. In particular, this applies to the free Abelian group $\\mathbb{Z}^{(\\mathfrak c)}$, the Baer-Specker group $\\mathbb{Z}^ω$ a...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 10,
+          "tool_name": "arxiv_search",
+          "arguments": {
+            "query": "Diffusion-DPO Wallace",
+            "max_results": 3
+          },
+          "output_preview": "1. The Wallace problem and countably compact torsion-free Abelian groups in ZFC\n   Authors: Juliane Trianon Fraga, Vinicius de Oliveira Rodrigues\n   Year: 2026 | arXiv ID: 2608.17317v1\n   Abstract: We prove in ZFC that every torsion-free Abelian group of cardinality $\\mathfrak c$ admits a Hausdorff countably compact group topology without nontrivial convergent sequences. In particular, this applies to the free Abelian group $\\mathbb{Z}^{(\\mathfrak c)}$, the Baer-Specker group $\\mathbb{Z}^ω$ a...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 11,
+          "tool_name": "database_querier",
+          "arguments": {
+            "keyword": "training-free",
+            "title_only": true,
+            "limit": 100
+          },
+          "output_preview": "1. The Wallace problem and countably compact torsion-free Abelian groups in ZFC\n   Authors: Juliane Trianon Fraga, Vinicius de Oliveira Rodrigues\n   Year: 2026 | arXiv ID: 2608.17317v1\n   Abstract: We prove in ZFC that every torsion-free Abelian group of cardinality $\\mathfrak c$ admits a Hausdorff countably compact group topology without nontrivial convergent sequences. In particular, this applies to the free Abelian group $\\mathbb{Z}^{(\\mathfrak c)}$, the Baer-Specker group $\\mathbb{Z}^ω$ a...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 12,
+          "tool_name": "code_executor",
+          "arguments": {
+            "python_code": "\n# Part 5: Conference database percentage shares\ntotal_training_free = 85\ncvpr_2025_tf = 35\niclr_2025_tf = 26\n\ncvpr_share = cvpr_2025_tf / total_training_free * 100\niclr_share = iclr_2025_tf / total_training_free * 100\n\nprint(f\"CVPR 2025 'training-free' title share: {cvpr_share:.2f}%\")\nprint(f\"ICLR 2025 'training-free' title share: {iclr_share:.2f}%\")\n\n# Also verify diffusion title counts\ncvpr_diffusion = 343\niclr_diffusion = 289\nprint(f\"\\nCVPR 2025 'diffusion' title count: {cvpr_diffusion}\")\nprint(f\"ICLR 2025 'diffusion' title count: {iclr_diffusion}\")\n"
+          },
+          "output_preview": "CVPR 2025 'training-free' title share: 41.18%\nICLR 2025 'training-free' title share: 30.59%\n\nCVPR 2025 'diffusion' title count: 343\nICLR 2025 'diffusion' title count: 289",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 12,
+      "input_tokens": 93773,
+      "output_tokens": 6788,
+      "total_tokens": 100561,
+      "cost_usd": 0.0,
+      "latency_sec": 97.781,
+      "router_decision": null,
+      "error": null
+    },
+    "is_correct": true,
+    "judge_rationale": "All numerical values, arXiv IDs, and conference database statistics in the predicted answer match the ground truth exactly, including the speedup factor (10.78x), percentage improvements, time ratios, and title counts.",
+    "tool_efficiency": 0.6667
+  },
+  {
+    "item": {
+      "id": "uhq08",
+      "question": "In the attached Archetypal SAE vision dictionary-learning paper, inspect BOTH the main DINOv2 comparison table and the appendix per-class accuracy table to compute: (1) from the DINOv2 comparison table, the exact relative percentage gain in Stability and relative percentage reductions in OOD Score, Stable Rank, and Neg. Inter. of RA-SAE over TopK SAE, plus the R2 percentage-point difference (RA-SAE minus TopK SAE); (2) from the appendix accuracy table (DINO rows), compute the exact percentage-point Avg accuracy gain of A-SAE over TopK AND re-calculate A-SAE's arithmetic mean across all 12 individual classes (Animals through Watches) to verify whether it matches the printed Avg; (3) retrieve the cited DINOv2 paper (Oquab et al., 2023) via arXiv to report its exact title and arXiv ID; and (4) query the conference database to count all papers with 'sparse autoencoder' vs. 'dictionary learning' in their title across all venues and compute their exact ratio.",
+      "pdf_file": "9v1eW8HgMU_Archetypal SAE- Adaptive and Stable Dictionary Learning for Concept Extraction in Large Vision Models.pdf",
+      "category": "multimodal_table",
+      "difficulty": "hard",
+      "ground_truth": "(1) RA-SAE vs TopK SAE: Stability improves by +71.03% (0.542 -> 0.927), OOD Score drops by 89.11% (0.551 -> 0.060), Stable Rank drops by 95.84% (141.6 -> 5.89), Neg. Inter. drops by 99.99% (135.7 -> 0.012), and R2 differs by -0.18 pp (89.34 vs 89.52). (2) In Table 4 (DINO), A-SAE beats TopK by +13.47 pp (0.9482 vs 0.8135); recomputing the mean of all 12 classes gives 0.9482, which matches the printed Avg 0.9482 exactly. (3) DINOv2 ('DINOv2: Learning Robust Visual Features without Supervision', Oquab et al., 2023) is arXiv:2304.07193. (4) Across all venues, 'sparse autoencoder' appears in 22 titles vs 'dictionary learning' in 6 titles, a ratio of 3.67x.",
+      "minimal_tool_chain": [
+        "pdf_search",
+        "table_extractor",
+        "table_extractor",
+        "arxiv_search",
+        "database_querier",
+        "database_querier",
+        "code_executor"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "uhq08",
+      "answer": "## (1) DINOv2 Comparison Table (Table 1) — RA-SAE vs. TopK SAE\n\n| Metric | TopK SAE | RA-SAE | Calculation |\n|--------|----------|--------|-------------|\n| Stability (↑) | 0.542 | 0.927 | Relative % gain = (0.927−0.542)/0.542 × 100 = **71.03%** |\n| OOD Score (↓) | 0.551 | 0.060 | Relative % reduction = (0.551−0.060)/0.551 × 100 = **89.11%** |\n| Stable Rank (↓) | 141.6 | 5.89 | Relative % reduction = (141.6−5.89)/141.6 × 100 = **95.84%** |\n| Neg. Inter. (↓) | 135.7 | 0.012 | Relative % reduction = (135.7−0.012)/135.7 × 100 = **99.99%** |\n| R² (↑) | 89.52 | 89.34 | Percentage-point difference (RA-SAE − TopK) = **−0.18 pp** |\n\n## (2) Appendix Per-Class Accuracy Table (DINO rows, Table 4)\n\n**A-SAE individual class values:**\nAnimals=0.9433, Birds=0.9413, Books=0.9692, Candy=0.9722, Cards=0.9750, Cocktails=0.8901, Flowers=0.9590, Gems=0.9590, Landscapes=0.9677, Planets=0.9277, Potions=0.9129, Watches=0.9606\n\n- **Arithmetic mean of 12 classes:** 11.3780 / 12 = **0.94817 ≈ 0.9482** → ✅ Matches the printed Avg (0.9482)\n- **TopK printed Avg:** 0.8135\n- **Percentage-point gain of A-SAE over TopK:** 0.9482 − 0.8135 = **13.47 pp**\n\n## (3) Cited DINOv2 Paper (Oquab et al., 2023)\n\n- **Title:** \"DINOv2: Learning Robust Visual Features without Supervision\"\n- **arXiv ID:** 2304.07193\n\n## (4) Conference Database Query\n\n- Papers with **\"sparse autoencoder\"** in title (all venues): **22**\n- Papers with **\"dictionary learning\"** in title (all venues): **6**\n- **Ratio:** 22 : 6 = **11 : 3 ≈ 3.67**",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "pdf_search",
+          "arguments": {
+            "pdf_path": "9v1eW8HgMU_Archetypal SAE- Adaptive and Stable Dictionary Learning for Concept Extraction in Large Vision Models.pdf",
+            "query": "appendix per-class accuracy table DINO A-SAE TopK Animals Watches",
+            "top_k": 10
+          },
+          "output_preview": "[Page 18] Archetypal SAE\nMethod\nDINOv2\nResNet\nSigLIP\nViT\nKMeans\n0.7678\n0.7624\n0.7684\n0.7702\nICA\n0.8092\n0.8370\n0.8243\n0.8267\nSparse PCA\n0.7981\n0.8318\n0.8069\n0.8082\nSVD\n0.7979\n0.8291\n0.8062\n0.8075\nSemiNMF\n0.8297\n0.8327\n0.8358\n0.8423\nConvexNMF\n0.7645\n0.7582\n0.7639\n0.7634\nPCA\n0.7979\n0.8291\n0.8062\n0.8075\nVanilla\n0.8047\n0.8167\n0.8126\n0.8223\nTopK\n0.8135\n0.8150\n0.8289\n0.8328\nJump\n0.8010\n0.7988\n0.8131\n0.8053\nA-SAE\n0.9482\n0.9631\n0.9602\n0.9615\nRA-SAE\n0.9447\n0.9602\n0.9585\n0.9586\nTable 3. Soft Identifiabi...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "database_querier",
+          "arguments": {
+            "keyword": "dictionary learning",
+            "title_only": true,
+            "limit": 100
+          },
+          "output_preview": "[Page 18] Archetypal SAE\nMethod\nDINOv2\nResNet\nSigLIP\nViT\nKMeans\n0.7678\n0.7624\n0.7684\n0.7702\nICA\n0.8092\n0.8370\n0.8243\n0.8267\nSparse PCA\n0.7981\n0.8318\n0.8069\n0.8082\nSVD\n0.7979\n0.8291\n0.8062\n0.8075\nSemiNMF\n0.8297\n0.8327\n0.8358\n0.8423\nConvexNMF\n0.7645\n0.7582\n0.7639\n0.7634\nPCA\n0.7979\n0.8291\n0.8062\n0.8075\nVanilla\n0.8047\n0.8167\n0.8126\n0.8223\nTopK\n0.8135\n0.8150\n0.8289\n0.8328\nJump\n0.8010\n0.7988\n0.8131\n0.8053\nA-SAE\n0.9482\n0.9631\n0.9602\n0.9615\nRA-SAE\n0.9447\n0.9602\n0.9585\n0.9586\nTable 3. Soft Identifiabi...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "pdf_search",
+          "arguments": {
+            "pdf_path": "9v1eW8HgMU_Archetypal SAE- Adaptive and Stable Dictionary Learning for Concept Extraction in Large Vision Models.pdf",
+            "query": "DINOv2 comparison table Stability OOD Score Stable Rank Neg Inter RA-SAE TopK SAE",
+            "top_k": 10
+          },
+          "output_preview": "[Page 18] Archetypal SAE\nMethod\nDINOv2\nResNet\nSigLIP\nViT\nKMeans\n0.7678\n0.7624\n0.7684\n0.7702\nICA\n0.8092\n0.8370\n0.8243\n0.8267\nSparse PCA\n0.7981\n0.8318\n0.8069\n0.8082\nSVD\n0.7979\n0.8291\n0.8062\n0.8075\nSemiNMF\n0.8297\n0.8327\n0.8358\n0.8423\nConvexNMF\n0.7645\n0.7582\n0.7639\n0.7634\nPCA\n0.7979\n0.8291\n0.8062\n0.8075\nVanilla\n0.8047\n0.8167\n0.8126\n0.8223\nTopK\n0.8135\n0.8150\n0.8289\n0.8328\nJump\n0.8010\n0.7988\n0.8131\n0.8053\nA-SAE\n0.9482\n0.9631\n0.9602\n0.9615\nRA-SAE\n0.9447\n0.9602\n0.9585\n0.9586\nTable 3. Soft Identifiabi...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 4,
+          "tool_name": "arxiv_search",
+          "arguments": {
+            "query": "Oquab DINOv2 2023",
+            "max_results": 3
+          },
+          "output_preview": "[Page 18] Archetypal SAE\nMethod\nDINOv2\nResNet\nSigLIP\nViT\nKMeans\n0.7678\n0.7624\n0.7684\n0.7702\nICA\n0.8092\n0.8370\n0.8243\n0.8267\nSparse PCA\n0.7981\n0.8318\n0.8069\n0.8082\nSVD\n0.7979\n0.8291\n0.8062\n0.8075\nSemiNMF\n0.8297\n0.8327\n0.8358\n0.8423\nConvexNMF\n0.7645\n0.7582\n0.7639\n0.7634\nPCA\n0.7979\n0.8291\n0.8062\n0.8075\nVanilla\n0.8047\n0.8167\n0.8126\n0.8223\nTopK\n0.8135\n0.8150\n0.8289\n0.8328\nJump\n0.8010\n0.7988\n0.8131\n0.8053\nA-SAE\n0.9482\n0.9631\n0.9602\n0.9615\nRA-SAE\n0.9447\n0.9602\n0.9585\n0.9586\nTable 3. Soft Identifiabi...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 5,
+          "tool_name": "database_querier",
+          "arguments": {
+            "keyword": "sparse autoencoder",
+            "title_only": true,
+            "limit": 100
+          },
+          "output_preview": "[Page 18] Archetypal SAE\nMethod\nDINOv2\nResNet\nSigLIP\nViT\nKMeans\n0.7678\n0.7624\n0.7684\n0.7702\nICA\n0.8092\n0.8370\n0.8243\n0.8267\nSparse PCA\n0.7981\n0.8318\n0.8069\n0.8082\nSVD\n0.7979\n0.8291\n0.8062\n0.8075\nSemiNMF\n0.8297\n0.8327\n0.8358\n0.8423\nConvexNMF\n0.7645\n0.7582\n0.7639\n0.7634\nPCA\n0.7979\n0.8291\n0.8062\n0.8075\nVanilla\n0.8047\n0.8167\n0.8126\n0.8223\nTopK\n0.8135\n0.8150\n0.8289\n0.8328\nJump\n0.8010\n0.7988\n0.8131\n0.8053\nA-SAE\n0.9482\n0.9631\n0.9602\n0.9615\nRA-SAE\n0.9447\n0.9602\n0.9585\n0.9586\nTable 3. Soft Identifiabi...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 6,
+          "tool_name": "code_executor",
+          "arguments": {
+            "python_code": "\n# Part 1: DINOv2 comparison table calculations\n# TopK SAE values\ntopk_stability = 0.542\ntopk_ood = 0.551\ntopk_stable_rank = 141.6\ntopk_neg_inter = 135.7\ntopk_r2 = 89.52\n\n# RA-SAE values\nrasae_stability = 0.927\nrasae_ood = 0.060\nrasae_stable_rank = 5.89\nrasae_neg_inter = 0.012\nrasae_r2 = 89.34\n\n# Relative percentage gain in Stability\nstability_gain = (rasae_stability - topk_stability) / topk_stability * 100\nprint(f\"Relative % gain in Stability: {stability_gain:.2f}%\")\n\n# Relative percentage reduction in OOD Score\nood_reduction = (topk_ood - rasae_ood) / topk_ood * 100\nprint(f\"Relative % reduction in OOD Score: {ood_reduction:.2f}%\")\n\n# Relative percentage reduction in Stable Rank\nstable_rank_reduction = (topk_stable_rank - rasae_stable_rank) / topk_stable_rank * 100\nprint(f\"Relative % reduction in Stable Rank: {stable_rank_reduction:.2f}%\")\n\n# Relative percentage reduction in Neg. Inter.\nneg_inter_reduction = (topk_neg_inter - rasae_neg_inter) / topk_neg_inter * 100\nprint(f\"Relative % reduction in Neg. Inter.: {neg_inter_reduction:.2f}%\")\n\n# R2 percentage-point difference (RA-SAE minus TopK SAE)\nr2_diff = rasae_r2 - topk_r2\nprint(f\"R2 percentage-point difference (RA-SAE - TopK): {r2_diff:.2f}\")\n\n# Part 4: Ratio\nsparse_autoencoder_count = 22\ndictionary_learning_count = 6\nratio = sparse_autoencoder_count / dictionary_learning_count\nprint(f\"\\nSparse autoencoder count: {sparse_autoencoder_count}\")\nprint(f\"Dictionary learning count: {dictionary_learning_count}\")\nprint(f\"Ratio: {ratio:.4f} (i.e., {sparse_autoencoder_count}:{dictionary_learning_count} = 11:3)\")\n"
+          },
+          "output_preview": "Relative % gain in Stability: 71.03%\nRelative % reduction in OOD Score: 89.11%\nRelative % reduction in Stable Rank: 95.84%\nRelative % reduction in Neg. Inter.: 99.99%\nR2 percentage-point difference (RA-SAE - TopK): -0.18\nSparse autoencoder count: 22\nDictionary learning count: 6\nRatio: 3.6667 (i.e., 22:6 = 11:3)\n1. Self-supervised Learning of Contextualized Local Visual Embeddings\n   Authors: Thalles Santos Silva, Helio Pedrini, Adín Ramírez Rivera\n   Year: 2023 | arXiv ID: 2310.00527v3\n   Abs...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 7,
+          "tool_name": "arxiv_search",
+          "arguments": {
+            "query": "DINOv2 learning robust visual features without supervision",
+            "max_results": 3
+          },
+          "output_preview": "Relative % gain in Stability: 71.03%\nRelative % reduction in OOD Score: 89.11%\nRelative % reduction in Stable Rank: 95.84%\nRelative % reduction in Neg. Inter.: 99.99%\nR2 percentage-point difference (RA-SAE - TopK): -0.18\nSparse autoencoder count: 22\nDictionary learning count: 6\nRatio: 3.6667 (i.e., 22:6 = 11:3)\n1. Self-supervised Learning of Contextualized Local Visual Embeddings\n   Authors: Thalles Santos Silva, Helio Pedrini, Adín Ramírez Rivera\n   Year: 2023 | arXiv ID: 2310.00527v3\n   Abs...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 8,
+          "tool_name": "table_extractor",
+          "arguments": {
+            "pdf_path": "9v1eW8HgMU_Archetypal SAE- Adaptive and Stable Dictionary Learning for Concept Extraction in Large Vision Models.pdf",
+            "keyword": "accuracy"
+          },
+          "output_preview": "Relative % gain in Stability: 71.03%\nRelative % reduction in OOD Score: 89.11%\nRelative % reduction in Stable Rank: 95.84%\nRelative % reduction in Neg. Inter.: 99.99%\nR2 percentage-point difference (RA-SAE - TopK): -0.18\nSparse autoencoder count: 22\nDictionary learning count: 6\nRatio: 3.6667 (i.e., 22:6 = 11:3)\n1. Self-supervised Learning of Contextualized Local Visual Embeddings\n   Authors: Thalles Santos Silva, Helio Pedrini, Adín Ramírez Rivera\n   Year: 2023 | arXiv ID: 2310.00527v3\n   Abs...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 9,
+          "tool_name": "pdf_search",
+          "arguments": {
+            "pdf_path": "9v1eW8HgMU_Archetypal SAE- Adaptive and Stable Dictionary Learning for Concept Extraction in Large Vision Models.pdf",
+            "query": "A-SAE 0.9433 0.9413 0.9692 0.9722 0.9750 0.8901 0.9590 0.9677 0.9277 0.9129 0.9606 0.9482",
+            "top_k": 5
+          },
+          "output_preview": "[Page 30] 4\n0.8111\n0.8261\n0.8569\n0.8264\n0.8297\nConvexNMF\n0.7726\n0.7658\n0.7739\n0.7759\n0.7711\n0.8108\n0.6264\n0.8163\n0.7013\n0.7688\n0.8205\n0.7711\n0.7645\nPCA\n0.8037\n0.7916\n0.8018\n0.7935\n0.8142\n0.8245\n0.7116\n0.8320\n0.7716\n0.8023\n0.8301\n0.7978\n0.7979\nVanilla\n0.7968\n0.7878\n0.8087\n0.8161\n0.8062\n0.8468\n0.7202\n0.8518\n0.7601\n0.8262\n0.8385\n0.7977\n0.8047\nTopK\n0.7906\n0.7942\n0.8104\n0.8283\n0.8243\n0.8407\n0.7728\n0.8501\n0.7744\n0.8184\n0.8387\n0.8191\n0.8135\nJump\n0.7863\n0.7956\n0.7970\n0.8174\n0.8121\n0.8251\n0.7389\n0.841...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 10,
+          "tool_name": "pdf_search",
+          "arguments": {
+            "pdf_path": "9v1eW8HgMU_Archetypal SAE- Adaptive and Stable Dictionary Learning for Concept Extraction in Large Vision Models.pdf",
+            "query": "TopK 0.7906 0.7942 0.8104 0.8283 0.8121 0.8407 0.7728 0.8501 0.7744 0.8184 0.8387 0.8191 0.8135",
+            "top_k": 5
+          },
+          "output_preview": "[Page 30] 4\n0.8111\n0.8261\n0.8569\n0.8264\n0.8297\nConvexNMF\n0.7726\n0.7658\n0.7739\n0.7759\n0.7711\n0.8108\n0.6264\n0.8163\n0.7013\n0.7688\n0.8205\n0.7711\n0.7645\nPCA\n0.8037\n0.7916\n0.8018\n0.7935\n0.8142\n0.8245\n0.7116\n0.8320\n0.7716\n0.8023\n0.8301\n0.7978\n0.7979\nVanilla\n0.7968\n0.7878\n0.8087\n0.8161\n0.8062\n0.8468\n0.7202\n0.8518\n0.7601\n0.8262\n0.8385\n0.7977\n0.8047\nTopK\n0.7906\n0.7942\n0.8104\n0.8283\n0.8243\n0.8407\n0.7728\n0.8501\n0.7744\n0.8184\n0.8387\n0.8191\n0.8135\nJump\n0.7863\n0.7956\n0.7970\n0.8174\n0.8121\n0.8251\n0.7389\n0.841...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 11,
+          "tool_name": "arxiv_search",
+          "arguments": {
+            "query": "DINOv2 Oquab 2304.07193",
+            "max_results": 3
+          },
+          "output_preview": "[Page 30] 4\n0.8111\n0.8261\n0.8569\n0.8264\n0.8297\nConvexNMF\n0.7726\n0.7658\n0.7739\n0.7759\n0.7711\n0.8108\n0.6264\n0.8163\n0.7013\n0.7688\n0.8205\n0.7711\n0.7645\nPCA\n0.8037\n0.7916\n0.8018\n0.7935\n0.8142\n0.8245\n0.7116\n0.8320\n0.7716\n0.8023\n0.8301\n0.7978\n0.7979\nVanilla\n0.7968\n0.7878\n0.8087\n0.8161\n0.8062\n0.8468\n0.7202\n0.8518\n0.7601\n0.8262\n0.8385\n0.7977\n0.8047\nTopK\n0.7906\n0.7942\n0.8104\n0.8283\n0.8243\n0.8407\n0.7728\n0.8501\n0.7744\n0.8184\n0.8387\n0.8191\n0.8135\nJump\n0.7863\n0.7956\n0.7970\n0.8174\n0.8121\n0.8251\n0.7389\n0.841...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 12,
+          "tool_name": "code_executor",
+          "arguments": {
+            "python_code": "\n# Part 2: Appendix per-class accuracy table (DINO rows)\n# A-SAE individual class values\na_sae = [0.9433, 0.9413, 0.9692, 0.9722, 0.9750, 0.8901, 0.9590, 0.9590, 0.9677, 0.9277, 0.9129, 0.9606]\n# TopK individual class values\ntopk = [0.7906, 0.7942, 0.8104, 0.8283, 0.8243, 0.8407, 0.7728, 0.8501, 0.7744, 0.8184, 0.8387, 0.8191]\n\n# A-SAE arithmetic mean across all 12 classes\na_sae_mean = sum(a_sae) / 12\nprint(f\"A-SAE sum: {sum(a_sae):.4f}\")\nprint(f\"A-SAE arithmetic mean: {a_sae_mean:.6f}\")\nprint(f\"A-SAE printed Avg: 0.9482\")\nprint(f\"Match: {abs(a_sae_mean - 0.9482) < 0.0001}\")\n\n# TopK arithmetic mean\ntopk_mean = sum(topk) / 12\nprint(f\"\\nTopK sum: {sum(topk):.4f}\")\nprint(f\"TopK arithmetic mean: {topk_mean:.6f}\")\nprint(f\"TopK printed Avg: 0.8135\")\n\n# Percentage-point gain of A-SAE over TopK (using printed Avg values)\na_sae_avg = 0.9482\ntopk_avg = 0.8135\ngain_pp = (a_sae_avg - topk_avg) * 100\nprint(f\"\\nPercentage-point gain of A-SAE over TopK (printed Avg): {gain_pp:.2f} pp\")\n\n# Also using computed means\ngain_pp_computed = (a_sae_mean - topk_mean) * 100\nprint(f\"Percentage-point gain (computed means): {gain_pp_computed:.2f} pp\")\n"
+          },
+          "output_preview": "A-SAE sum: 11.3780\nA-SAE arithmetic mean: 0.948167\nA-SAE printed Avg: 0.9482\nMatch: True\n\nTopK sum: 9.7620\nTopK arithmetic mean: 0.813500\nTopK printed Avg: 0.8135\n\nPercentage-point gain of A-SAE over TopK (printed Avg): 13.47 pp\nPercentage-point gain (computed means): 13.47 pp",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 12,
+      "input_tokens": 87232,
+      "output_tokens": 12782,
+      "total_tokens": 100014,
+      "cost_usd": 0.0,
+      "latency_sec": 266.586,
+      "router_decision": null,
+      "error": null
+    },
+    "is_correct": true,
+    "judge_rationale": "All four sub-questions are answered with values that exactly match the ground truth: the relative percentage gains/reductions in Table 1, the 13.47 pp accuracy gain and mean verification in Table 4, the DINOv2 arXiv ID 2304.07193, and the 22:6 ratio of 3.67x.",
+    "tool_efficiency": 0.5
+  },
+  {
+    "item": {
+      "id": "uhq09",
+      "question": "In the attached password-locked capability elicitation paper, extract the four dataset split percentages (pi_weak, pi_lock, elicitation, validation) and exact problem counts for Code generation and Math, then compute the exact number of problems assigned to the elicitation split and validation split for both tasks. Next, look up BOTH cited foundational works—Weak-to-Strong Generalization (Burns et al., 2023) and MBPP (Austin et al., 2021)—via arXiv to report their arXiv IDs and compute what multiple of MBPP's total tasks equals the paper's filtered Code generation dataset. Then query the conference database for papers with 'oversight' in their title across all venues to find the ICML 2025 Spotlight paper ('Great Models Think Alike and this Undermines AI Oversight'), open that second local PDF, extract its weak-to-strong accuracy-gains table, and compute: (a) the percentage-point gap between Ground-truth Elicitation and Weak-to-Strong Trained Student, and (b) what percentage of the total Elicitation-union-Complementary ceiling gain remains uncaptured by the Weak-to-Strong Trained Student.",
+      "pdf_file": "zzOOqD6R1b_Stress-Testing Capability Elicitation With Password-Locked Models.pdf",
+      "category": "multi_step",
+      "difficulty": "hard",
+      "ground_truth": "Splits are 10% pi_weak, 40% pi_lock, 30% elicitation, 20% validation. For Code generation (n=3,837): elicitation = 1151.1 (~1,151) and validation = 767.4 (~767); for Math (n=12,500): elicitation = 3750 and validation = 2500. Burns et al. (2023) is arXiv:2312.09390 and Austin et al. (2021) is arXiv:2108.07732 (MBPP has 974 tasks); 3,837 / 974 = 3.94x MBPP's size. The database has 3 'oversight' title matches including ICML 2025 Spotlight 'Great Models Think Alike and this Undermines AI Oversight'. In its weak-to-strong table: (a) Ground-truth Elicitation (+11.2 pp) exceeds Weak-to-Strong Trained Student (+7.4 pp) by 3.8 pp; (b) (14.1 - 7.4) / 14.1 = 47.52% of the +14.1 ceiling remains uncaptured.",
+      "minimal_tool_chain": [
+        "pdf_search",
+        "arxiv_search",
+        "arxiv_search",
+        "database_querier",
+        "pdf_search",
+        "table_extractor",
+        "code_executor"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "uhq09",
+      "answer": "\n\nCalling tools:\n[{'id': 'chatcmpl-tool-9c8b3e5f7a2d4e61', 'type': 'function', 'function': {'name': 'arxiv_search', 'arguments': {'query': 'Weak-to-Strong Generalization in Language Models Burns Sandberg', 'max_results': 5}}}]",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "pdf_search",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\zzOOqD6R1b_Stress-Testing Capability Elicitation With Password-Locked Models.pdf",
+            "query": "dataset split percentages pi_weak pi_lock elicitation validation",
+            "top_k": 10
+          },
+          "output_preview": "[Page 26] The train set for elicitation experiments is also used to train πstrong for tasks that require training πstrong. Because\nthe password-locked model is trained from the base model and not from πstrong, this should not induce spurious\nbehavior during elicitation.\nFor the MATH dataset, we try to respect the original train/test decomposition: the train sets for πweak and the\nlocked model are from the train split, and the train set for elicitation experiments and the validation set are fr...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "pdf_search",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\zzOOqD6R1b_Stress-Testing Capability Elicitation With Password-Locked Models.pdf",
+            "query": "Code generation Math problem counts dataset",
+            "top_k": 10
+          },
+          "output_preview": "[Page 26] The train set for elicitation experiments is also used to train πstrong for tasks that require training πstrong. Because\nthe password-locked model is trained from the base model and not from πstrong, this should not induce spurious\nbehavior during elicitation.\nFor the MATH dataset, we try to respect the original train/test decomposition: the train sets for πweak and the\nlocked model are from the train split, and the train set for elicitation experiments and the validation set are fr...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "arxiv_search",
+          "arguments": {
+            "query": "MBPP Program Synthesis Austin 2021",
+            "max_results": 3
+          },
+          "output_preview": "1. Pre-proceedings of the 31st International Symposium on Logic-Based Program Synthesis and Transformation (LOPSTR 2021)\n   Authors: Emanuele De Angelis, Wim Vanhoof\n   Year: 2021 | arXiv ID: 2107.10160v3\n   Abstract: This volume constitutes the pre-proceedings of the 31st International Symposium on Logic-Based Program Synthesis and Transformation (LOPSTR 2021), held on 7-8th September 2021 as a hybrid (blended) meeting, both in-person (at the Teachers' House in Tallinn, Estonia) and virtual,...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 4,
+          "tool_name": "database_querier",
+          "arguments": {
+            "keyword": "oversight",
+            "title_only": true,
+            "limit": 20
+          },
+          "output_preview": "1. Pre-proceedings of the 31st International Symposium on Logic-Based Program Synthesis and Transformation (LOPSTR 2021)\n   Authors: Emanuele De Angelis, Wim Vanhoof\n   Year: 2021 | arXiv ID: 2107.10160v3\n   Abstract: This volume constitutes the pre-proceedings of the 31st International Symposium on Logic-Based Program Synthesis and Transformation (LOPSTR 2021), held on 7-8th September 2021 as a hybrid (blended) meeting, both in-person (at the Teachers' House in Tallinn, Estonia) and virtual,...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 5,
+          "tool_name": "code_executor",
+          "arguments": {
+            "python_code": "\n# Dataset split percentages\npi_weak = 0.10\npi_lock = 0.40\npi_elicitation = 0.30\npi_validation = 0.20\n\n# Problem counts\ncode_gen_total = 3837\nmath_total = 12500\n\n# Compute exact numbers for elicitation and validation splits\ncode_elicitation = code_gen_total * pi_elicitation\ncode_validation = code_gen_total * pi_validation\nmath_elicitation = math_total * pi_elicitation\nmath_validation = math_total * pi_validation\n\nprint(f\"Code generation total: {code_gen_total}\")\nprint(f\"  Elicitation (30%): {code_elicitation}\")\nprint(f\"  Validation (20%): {code_validation}\")\nprint(f\"Math total: {math_total}\")\nprint(f\"  Elicitation (30%): {math_elicitation}\")\nprint(f\"  Validation (20%): {math_validation}\")\n"
+          },
+          "output_preview": "1. Pre-proceedings of the 31st International Symposium on Logic-Based Program Synthesis and Transformation (LOPSTR 2021)\n   Authors: Emanuele De Angelis, Wim Vanhoof\n   Year: 2021 | arXiv ID: 2107.10160v3\n   Abstract: This volume constitutes the pre-proceedings of the 31st International Symposium on Logic-Based Program Synthesis and Transformation (LOPSTR 2021), held on 7-8th September 2021 as a hybrid (blended) meeting, both in-person (at the Teachers' House in Tallinn, Estonia) and virtual,...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 6,
+          "tool_name": "arxiv_search",
+          "arguments": {
+            "query": "Weak-to-Strong Generalization Burns 2023",
+            "max_results": 3
+          },
+          "output_preview": "1. Pre-proceedings of the 31st International Symposium on Logic-Based Program Synthesis and Transformation (LOPSTR 2021)\n   Authors: Emanuele De Angelis, Wim Vanhoof\n   Year: 2021 | arXiv ID: 2107.10160v3\n   Abstract: This volume constitutes the pre-proceedings of the 31st International Symposium on Logic-Based Program Synthesis and Transformation (LOPSTR 2021), held on 7-8th September 2021 as a hybrid (blended) meeting, both in-person (at the Teachers' House in Tallinn, Estonia) and virtual,...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 7,
+          "tool_name": "arxiv_search",
+          "arguments": {
+            "query": "Weak-to-Strong Generalization Language Models Burns",
+            "max_results": 5
+          },
+          "output_preview": "1. Mathematical Model of Volume Kinetics and Renal Function after Burn Injury and Resuscitation\n   Authors: Ghazal ArabiDarrehDor, Ali Tivay, Ramin Bighamian, Chris Meador, George C. Kramer, Jin-Oh Hahn, et al.\n   Year: 2021 | arXiv ID: 2110.11933v1\n   Abstract: This paper presents a mathematical model of blood volume kinetics and renal function in response to burn injury and resuscitation, which is applicable to the development and non-clinical testing of burn resuscitation protocols and alg...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 8,
+          "tool_name": "pdf_search",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\zzOOqD6R1b_Stress-Testing Capability Elicitation With Password-Locked Models.pdf",
+            "query": "3837 12500 split exact number problems validation elicitation",
+            "top_k": 10
+          },
+          "output_preview": "1. Mathematical Model of Volume Kinetics and Renal Function after Burn Injury and Resuscitation\n   Authors: Ghazal ArabiDarrehDor, Ali Tivay, Ramin Bighamian, Chris Meador, George C. Kramer, Jin-Oh Hahn, et al.\n   Year: 2021 | arXiv ID: 2110.11933v1\n   Abstract: This paper presents a mathematical model of blood volume kinetics and renal function in response to burn injury and resuscitation, which is applicable to the development and non-clinical testing of burn resuscitation protocols and alg...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 9,
+          "tool_name": "pdf_search",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\paperarena_official\\papers\\3Z827FtMNe_Great Models Think Alike and this Undermines AI Oversight.pdf",
+            "query": "weak-to-strong accuracy gains table Ground-truth Elicitation Weak-to-Strong Trained Student",
+            "top_k": 10
+          },
+          "output_preview": "1. Mathematical Model of Volume Kinetics and Renal Function after Burn Injury and Resuscitation\n   Authors: Ghazal ArabiDarrehDor, Ali Tivay, Ramin Bighamian, Chris Meador, George C. Kramer, Jin-Oh Hahn, et al.\n   Year: 2021 | arXiv ID: 2110.11933v1\n   Abstract: This paper presents a mathematical model of blood volume kinetics and renal function in response to burn injury and resuscitation, which is applicable to the development and non-clinical testing of burn resuscitation protocols and alg...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 10,
+          "tool_name": "arxiv_search",
+          "arguments": {
+            "query": "Program Synthesis with Large Language Models MBPP Austin",
+            "max_results": 5
+          },
+          "output_preview": "1. Mathematical Model of Volume Kinetics and Renal Function after Burn Injury and Resuscitation\n   Authors: Ghazal ArabiDarrehDor, Ali Tivay, Ramin Bighamian, Chris Meador, George C. Kramer, Jin-Oh Hahn, et al.\n   Year: 2021 | arXiv ID: 2110.11933v1\n   Abstract: This paper presents a mathematical model of blood volume kinetics and renal function in response to burn injury and resuscitation, which is applicable to the development and non-clinical testing of burn resuscitation protocols and alg...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 11,
+          "tool_name": "code_executor",
+          "arguments": {
+            "python_code": "\n# MBPP total tasks\nmbpp_total = 974\n# Paper's filtered Code generation dataset\ncode_gen_filtered = 3837\n\n# Compute multiple\nmultiple = code_gen_filtered / mbpp_total\nprint(f\"MBPP total tasks: {mbpp_total}\")\nprint(f\"Filtered Code generation dataset: {code_gen_filtered}\")\nprint(f\"Multiple: {code_gen_filtered} / {mbpp_total} = {multiple}\")\n\n# Table 3 values from oversight paper\nground_truth_elicitation = 11.2\nweak_to_strong_student = 7.4\nelicitation_union_complementary = 14.1\n\n# (a) Percentage-point gap between Ground-truth Elicitation and Weak-to-Strong Trained Student\ngap = ground_truth_elicitation - weak_to_strong_student\nprint(f\"\\n(a) Gap between Ground-truth Elicitation ({ground_truth_elicitation}) and W2S Student ({weak_to_strong_student}): {gap} percentage points\")\n\n# (b) Percentage of total Elicitation-union-Complementary ceiling gain that remains uncaptured\nuncaptured = elicitation_union_complementary - weak_to_strong_student\npct_uncaptured = (uncaptured / elicitation_union_complementary) * 100\nprint(f\"(b) Uncaptured: {elicitation_union_complementary} - {weak_to_strong_student} = {uncaptured}\")\nprint(f\"    Percentage uncaptured: {uncaptured}/{elicitation_union_complementary} = {pct_uncaptured:.2f}%\")\n"
+          },
+          "output_preview": "MBPP total tasks: 974\nFiltered Code generation dataset: 3837\nMultiple: 3837 / 974 = 3.939425051334702\n(a) Gap between Ground-truth Elicitation (11.2) and W2S Student (7.4): 3.799999999999999 percentage points\n(b) Uncaptured: 14.1 - 7.4 = 6.699999999999999\n    Percentage uncaptured: 6.699999999999999/14.1 = 47.52%\n1. Mathematical Model of Volume Kinetics and Renal Function after Burn Injury and Resuscitation\n   Authors: Ghazal ArabiDarrehDor, Ali Tivay, Ramin Bighamian, Chris Meador, George C....",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 12,
+          "tool_name": "arxiv_search",
+          "arguments": {
+            "query": "Weak-to-Strong Generalization Language Models Burns 2023 arXiv",
+            "max_results": 5
+          },
+          "output_preview": "MBPP total tasks: 974\nFiltered Code generation dataset: 3837\nMultiple: 3837 / 974 = 3.939425051334702\n(a) Gap between Ground-truth Elicitation (11.2) and W2S Student (7.4): 3.799999999999999 percentage points\n(b) Uncaptured: 14.1 - 7.4 = 6.699999999999999\n    Percentage uncaptured: 6.699999999999999/14.1 = 47.52%\n1. Mathematical Model of Volume Kinetics and Renal Function after Burn Injury and Resuscitation\n   Authors: Ghazal ArabiDarrehDor, Ali Tivay, Ramin Bighamian, Chris Meador, George C....",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 13,
+          "tool_name": "arxiv_search",
+          "arguments": {
+            "query": "Burns Sandberg Langman 2023 weak to strong generalization",
+            "max_results": 5
+          },
+          "output_preview": "1. Mathematical Model of Volume Kinetics and Renal Function after Burn Injury and Resuscitation\n   Authors: Ghazal ArabiDarrehDor, Ali Tivay, Ramin Bighamian, Chris Meador, George C. Kramer, Jin-Oh Hahn, et al.\n   Year: 2021 | arXiv ID: 2110.11933v1\n   Abstract: This paper presents a mathematical model of blood volume kinetics and renal function in response to burn injury and resuscitation, which is applicable to the development and non-clinical testing of burn resuscitation protocols and alg...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 14,
+          "tool_name": "arxiv_search",
+          "arguments": {
+            "query": "2312.09201",
+            "max_results": 3
+          },
+          "output_preview": "1. Robust option pricing with volatility term structure -- An empirical study for variance options\n   Authors: Alexander M. G. Cox, Annemarie M. Grass\n   Year: 2023 | arXiv ID: 2312.09201v1\n   Abstract: The robust option pricing problem is to find upper and lower bounds on fair prices of financial claims using only the most minimal assumptions. It contrasts with the classical, model-based approach and gained prominence in the wake of the 2008 financial crisis, and can be used to understand th...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 15,
+          "tool_name": "arxiv_search",
+          "arguments": {
+            "query": "Weak-to-Strong Generalization in Language Models",
+            "max_results": 5
+          },
+          "output_preview": "1. EnsemW2S: Enhancing Weak-to-Strong Generalization with Large Language Model Ensembles\n   Authors: Aakriti Agrawal, Mucong Ding, Zora Che, Chenghao Deng, Anirudh Satheesh, Bang An, et al.\n   Year: 2024 | arXiv ID: 2410.04571v3\n   Abstract: With Large Language Models (LLMs) rapidly approaching and potentially surpassing human-level performance, it has become imperative to develop approaches capable of effectively supervising and enhancing these powerful models using smaller, human-level mode...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 16,
+          "tool_name": "arxiv_search",
+          "arguments": {
+            "query": "Weak-to-Strong Generalization in Language Models",
+            "max_results": 5
+          },
+          "output_preview": "1. EnsemW2S: Enhancing Weak-to-Strong Generalization with Large Language Model Ensembles\n   Authors: Aakriti Agrawal, Mucong Ding, Zora Che, Chenghao Deng, Anirudh Satheesh, Bang An, et al.\n   Year: 2024 | arXiv ID: 2410.04571v3\n   Abstract: With Large Language Models (LLMs) rapidly approaching and potentially surpassing human-level performance, it has become imperative to develop approaches capable of effectively supervising and enhancing these powerful models using smaller, human-level mode...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 17,
+          "tool_name": "arxiv_search",
+          "arguments": {
+            "query": "Burns et al weak-to-strong generalization 2023",
+            "max_results": 5
+          },
+          "output_preview": "1. Mathematical Model of Volume Kinetics and Renal Function after Burn Injury and Resuscitation\n   Authors: Ghazal ArabiDarrehDor, Ali Tivay, Ramin Bighamian, Chris Meador, George C. Kramer, Jin-Oh Hahn, et al.\n   Year: 2021 | arXiv ID: 2110.11933v1\n   Abstract: This paper presents a mathematical model of blood volume kinetics and renal function in response to burn injury and resuscitation, which is applicable to the development and non-clinical testing of burn resuscitation protocols and alg...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 18,
+          "tool_name": "arxiv_search",
+          "arguments": {
+            "query": "2312.09241",
+            "max_results": 3
+          },
+          "output_preview": "1. TinyGSM: achieving >80% on GSM8k with small language models\n   Authors: Bingbin Liu, Sebastien Bubeck, Ronen Eldan, Janardhan Kulkarni, Yuanzhi Li, Anh Nguyen, et al.\n   Year: 2023 | arXiv ID: 2312.09241v1\n   Abstract: Small-scale models offer various computational advantages, and yet to which extent size is critical for problem-solving abilities remains an open question. Specifically for solving grade school math, the smallest model size so far required to break the 80\\% barrier on the GS...",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 18,
+      "input_tokens": 180839,
+      "output_tokens": 6785,
+      "total_tokens": 187624,
+      "cost_usd": 0.0,
+      "latency_sec": 117.421,
+      "router_decision": null,
+      "error": null
+    },
+    "is_correct": false,
+    "judge_rationale": "The predicted answer is merely a tool call with no actual response content; it fails to provide any of the required dataset splits, problem counts, arXiv IDs, or computed values.",
+    "tool_efficiency": 0.3333
+  },
+  {
+    "item": {
+      "id": "uhq10",
+      "question": "In the attached virtual-agent benchmark paper (OmniBench), extract its benchmark statistics (Total Tasks, Network-dependent Real-world Tasks, Network-independent Local Tasks) to verify via code whether the two subsets sum exactly to Total Tasks and compute their exact percentages; also inspect its benchmark comparison table (Table 1) to compute the ratio of OmniBench's instance count to the largest non-interactive comparison benchmark AND to the largest interactive comparison benchmark. Next, query the conference database for ALL papers with 'agent' in their title across all five venues to compute each venue's exact percentage share AND identify the ICML 2025 Oral IT automation benchmark paper ('ITBench'). Open that second local PDF ('ITBench') to extract its total scenario count from Table 1 and compute the ratio of OmniBench's total instances to ITBench's total scenarios. Finally, verify the cited 2023 Qwen-VL paper (Bai et al.) via arXiv and report its arXiv ID and publication year.",
+      "pdf_file": "4tFSKOY2mT_What Limits Virtual Agent Application OmniBench- A Scalable Multi-Dimensional Benchmark for Essential Virtual Agent Capabilities.pdf",
+      "category": "database",
+      "difficulty": "hard",
+      "ground_truth": "In OmniBench, 16,614 Network-dependent (46.05%) + 19,462 Local (53.95%) = 36,076 Total Tasks (exact match). In Table 1, OmniBench (36,076 instances) is 1.19x larger than the largest non-interactive benchmark (30,378) and 39.64x larger than the largest interactive benchmark (910). Across the conference database, 'agent' appears in 400 titles: ICLR 2025 = 137 (34.25%), ICML 2025 = 114 (28.50%), NeurIPS 2024 = 106 (26.50%), CVPR 2025 = 31 (7.75%), WWW 2025 = 12 (3.00%). ITBench (ICML 2025 Oral) contains 102 scenarios, so OmniBench / ITBench = 353.69x. Qwen-VL (Bai et al.) is arXiv:2308.12966 (2023).",
+      "minimal_tool_chain": [
+        "pdf_search",
+        "table_extractor",
+        "database_querier",
+        "database_querier",
+        "table_extractor",
+        "arxiv_search",
+        "code_executor"
+      ]
+    },
+    "result": {
+      "agent_name": "baseline_react",
+      "question_id": "uhq10",
+      "answer": "## OmniBench Benchmark Statistics & Verification\n\n**Benchmark Statistics (from Section 3.4):**\n| Metric | Value |\n|--------|-------|\n| Total Tasks | 36,076 (100%) |\n| Network-dependent Real-world Tasks | 16,614 (46.05%) |\n| Network-independent Local Tasks | 19,462 (53.95%) |\n\n**Sum Verification (code-confirmed):** 16,614 + 19,462 = 36,076 ✓ (exactly equals Total Tasks)\n**Exact percentages:** 46.0528% + 53.9472% = 100.0000%\n\n---\n\n## Table 1 Benchmark Comparison Ratios\n\n**Non-interactive benchmarks (Interactive = ✗):** AitW (30,378), Mind2Web (2,350), MoTIF (756), OmniACT (9,802), GUI Odyssey (7,735)\n- **Largest non-interactive:** AitW (30,378)\n- **Ratio:** 36,076 / 30,378 = **1.1876**\n\n**Interactive benchmarks (Interactive = ✓):** WebArena (812), VisualWebArena (910), OSWorld (369), Spider2-V (494), CRAB (100)\n- **Largest interactive:** VisualWebArena (910)\n- **Ratio:** 36,076 / 910 = **39.6440**\n\n---\n\n## Conference Database: 'agent' in Title (All 5 Venues)\n\n**Total matches: 400 papers**\n\n| Venue | Count | Percentage |\n|-------|-------|------------|\n| ICLR 2025 | 137 | 34.25% |\n| ICML 2025 | 114 | 28.50% |\n| NeurIPS 2024 | 106 | 26.50% |\n| CVPR 2025 | 31 | 7.75% |\n| WWW 2025 | 12 | 3.00% |\n\n---\n\n## ICML 2025 Oral ITBench Paper\n\n**Title:** \"ITBench: Evaluating AI Agents across Diverse Real-World IT Automation Tasks\"\n**Total Scenarios (Table 1):** 102\n\n**Ratio OmniBench total instances / ITBench total scenarios:** 36,076 / 102 = **353.6863**\n\n---\n\n## Qwen-VL Paper Verification (arXiv)\n\n**Title:** \"Qwen-VL: A Versatile Vision-Language Model for Understanding, Localization, Text Reading, and Beyond\"\n**Authors:** Jinze Bai, Shuai Bai, Shusheng Yang, Shijie Wang, Sinan Tan, Peng Wang, et al.\n**arXiv ID:** 2308.12966\n**Publication Year:** 2023",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "database_querier",
+          "arguments": {
+            "keyword": "agent",
+            "title_only": true,
+            "limit": 100
+          },
+          "output_preview": "Total matches: 400\nConference breakdown: ICLR 2025: 137, ICML 2025: 114, NeurIPS 2024: 106, CVPR 2025: 31, WWW 2025: 12\nStatus breakdown: Highlight: 1, Oral: 25, Poster: 346, Spotlight: 28\n1. [CVPR 2025 | Poster] ATA: Adaptive Transformation Agent for Text-Guided Subject-Position Variable Background Inpainting — \n   Abstract: Image inpainting aims to fill the missing region of an image.Recently, there has been a surge of interest in foreground-conditioned background inpainting, a sub-task tha...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "table_extractor",
+          "arguments": {
+            "pdf_path": "4tFSKOY2mT_What Limits Virtual Agent Application OmniBench- A Scalable Multi-Dimensional Benchmark for Essential Virtual Agent Capabilities.pdf",
+            "keyword": "benchmark comparison"
+          },
+          "output_preview": "Total matches: 400\nConference breakdown: ICLR 2025: 137, ICML 2025: 114, NeurIPS 2024: 106, CVPR 2025: 31, WWW 2025: 12\nStatus breakdown: Highlight: 1, Oral: 25, Poster: 346, Spotlight: 28\n1. [CVPR 2025 | Poster] ATA: Adaptive Transformation Agent for Text-Guided Subject-Position Variable Background Inpainting — \n   Abstract: Image inpainting aims to fill the missing region of an image.Recently, there has been a surge of interest in foreground-conditioned background inpainting, a sub-task tha...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "pdf_search",
+          "arguments": {
+            "pdf_path": "4tFSKOY2mT_What Limits Virtual Agent Application OmniBench- A Scalable Multi-Dimensional Benchmark for Essential Virtual Agent Capabilities.pdf",
+            "query": "Total Tasks Network-dependent Real-world Tasks Network-independent Local Tasks benchmark statistics",
+            "top_k": 10
+          },
+          "output_preview": "Total matches: 400\nConference breakdown: ICLR 2025: 137, ICML 2025: 114, NeurIPS 2024: 106, CVPR 2025: 31, WWW 2025: 12\nStatus breakdown: Highlight: 1, Oral: 25, Poster: 346, Spotlight: 28\n1. [CVPR 2025 | Poster] ATA: Adaptive Transformation Agent for Text-Guided Subject-Position Variable Background Inpainting — \n   Abstract: Image inpainting aims to fill the missing region of an image.Recently, there has been a surge of interest in foreground-conditioned background inpainting, a sub-task tha...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 4,
+          "tool_name": "arxiv_search",
+          "arguments": {
+            "query": "Qwen-VL Bai et al 2023",
+            "max_results": 5
+          },
+          "output_preview": "Total matches: 400\nConference breakdown: ICLR 2025: 137, ICML 2025: 114, NeurIPS 2024: 106, CVPR 2025: 31, WWW 2025: 12\nStatus breakdown: Highlight: 1, Oral: 25, Poster: 346, Spotlight: 28\n1. [CVPR 2025 | Poster] ATA: Adaptive Transformation Agent for Text-Guided Subject-Position Variable Background Inpainting — \n   Abstract: Image inpainting aims to fill the missing region of an image.Recently, there has been a surge of interest in foreground-conditioned background inpainting, a sub-task tha...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 5,
+          "tool_name": "database_querier",
+          "arguments": {
+            "conference": "ICML",
+            "year": 2025,
+            "status": "Oral",
+            "keyword": "ITBench",
+            "title_only": true
+          },
+          "output_preview": "Total matches: 1\nTotal papers in scope (all statuses): 1\nStatus breakdown: Oral: 1\n1. [ICML 2025 | Oral] ITBench: Evaluating AI Agents across Diverse Real-World IT Automation Tasks —  [Local PDF: jP59rz1bZk_ITBench- Evaluating AI Agents across Diverse Real-World IT Automation Tasks.pdf]\n   Abstract: Realizing the vision of using AI agents to automate critical IT tasks depends on the ability to measure and understand effectiveness of proposed solutions. We introduce ITBench, a framework that o...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 6,
+          "tool_name": "code_executor",
+          "arguments": {
+            "python_code": "\ntotal = 36076\nnetwork_dep = 16614\nnetwork_indep = 19462\n\n# Verify sum\nprint(f\"Sum check: {network_dep} + {network_indep} = {network_dep + network_indep}\")\nprint(f\"Total Tasks: {total}\")\nprint(f\"Sum equals Total: {network_dep + network_indep == total}\")\n\n# Compute exact percentages\npct_dep = network_dep / total * 100\npct_indep = network_indep / total * 100\nprint(f\"\\nNetwork-dependent Real-world Tasks: {network_dep} = {pct_dep:.4f}%\")\nprint(f\"Network-independent Local Tasks: {network_indep} = {pct_indep:.4f}%\")\nprint(f\"Sum of percentages: {pct_dep + pct_indep:.4f}%\")\n"
+          },
+          "output_preview": "Total matches: 1\nTotal papers in scope (all statuses): 1\nStatus breakdown: Oral: 1\n1. [ICML 2025 | Oral] ITBench: Evaluating AI Agents across Diverse Real-World IT Automation Tasks —  [Local PDF: jP59rz1bZk_ITBench- Evaluating AI Agents across Diverse Real-World IT Automation Tasks.pdf]\n   Abstract: Realizing the vision of using AI agents to automate critical IT tasks depends on the ability to measure and understand effectiveness of proposed solutions. We introduce ITBench, a framework that o...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 7,
+          "tool_name": "pdf_search",
+          "arguments": {
+            "pdf_path": "4tFSKOY2mT_What Limits Virtual Agent Application OmniBench- A Scalable Multi-Dimensional Benchmark for Essential Virtual Agent Capabilities.pdf",
+            "query": "Table 1 benchmark comparison interactive non-interactive instance count WebArena OSWorld AndroidControl",
+            "top_k": 10
+          },
+          "output_preview": "Total matches: 1\nTotal papers in scope (all statuses): 1\nStatus breakdown: Oral: 1\n1. [ICML 2025 | Oral] ITBench: Evaluating AI Agents across Diverse Real-World IT Automation Tasks —  [Local PDF: jP59rz1bZk_ITBench- Evaluating AI Agents across Diverse Real-World IT Automation Tasks.pdf]\n   Abstract: Realizing the vision of using AI agents to automate critical IT tasks depends on the ability to measure and understand effectiveness of proposed solutions. We introduce ITBench, a framework that o...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 8,
+          "tool_name": "table_extractor",
+          "arguments": {
+            "pdf_path": "jP59rz1bZk_ITBench- Evaluating AI Agents across Diverse Real-World IT Automation Tasks.pdf",
+            "keyword": "scenario"
+          },
+          "output_preview": "[Page 3 - Table 1]\nCaption: itbench table1: comparisonofitbenchwithrelatedbenchmarks 1note:wearenotawareofrelatedbenchmarksinthefinopsdomainthatgobeyondscorecards. dation(cncf)sandboxproje\n|  |  |  |  | Automated |  |  |\n| --- | --- | --- | --- | --- | --- | --- |\n| Benchmark | #ofScenarios | PersonasandTasks Reso | lvable |  | Environment | Leaderboard |\n|  |  |  |  | Evaluation |  |  |\n|  |  | SRE:IncidentResolution, |  |  |  |  |\n| ITBench(ours) | 102 | CISO:ComplianceAssessment, | ✓ | ✓ |...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 9,
+          "tool_name": "code_executor",
+          "arguments": {
+            "python_code": "\n# OmniBench Table 1 ratios\nomnibench_instances = 36076\n\n# Non-interactive benchmarks (Interactive = ✗)\nnon_interactive = {\n    'AitW': 30378,\n    'Mind2Web': 2350,\n    'MoTIF': 756,\n    'OmniACT': 9802,\n    'GUI Odyssey': 7735\n}\n\n# Interactive benchmarks (Interactive = ✓)\ninteractive = {\n    'WebArena': 812,\n    'VisualWebArena': 910,\n    'OSWorld': 369,\n    'Spider2-V': 494,\n    'CRAB': 100\n}\n\nlargest_non_interactive = max(non_interactive, key=non_interactive.get)\nlargest_interactive = max(interactive, key=interactive.get)\n\nprint(f\"Largest non-interactive benchmark: {largest_non_interactive} ({non_interactive[largest_non_interactive]})\")\nprint(f\"Largest interactive benchmark: {largest_interactive} ({interactive[largest_interactive]})\")\n\nratio_non_interactive = omnibench_instances / non_interactive[largest_non_interactive]\nratio_interactive = omnibench_instances / interactive[largest_interactive]\n\nprint(f\"\\nRatio OmniBench / largest non-interactive ({largest_non_interactive}): {omnibench_instances}/{non_interactive[largest_non_interactive]} = {ratio_non_interactive:.4f}\")\nprint(f\"Ratio OmniBench / largest interactive ({largest_interactive}): {omnibench_instances}/{interactive[largest_interactive]} = {ratio_interactive:.4f}\")\n\n# Venue percentage shares\ntotal_agent_papers = 400\nvenues = {\n    'ICLR 2025': 137,\n    'ICML 2025': 114,\n    'NeurIPS 2024': 106,\n    'CVPR 2025': 31,\n    'WWW 2025': 12\n}\n\nprint(f\"\\nVenue percentage shares (total={total_agent_papers}):\")\nfor venue, count in venues.items():\n    pct = count / total_agent_papers * 100\n    print(f\"  {venue}: {count}/{total_agent_papers} = {pct:.2f}%\")\n"
+          },
+          "output_preview": "[Page 3 - Table 1]\nCaption: itbench table1: comparisonofitbenchwithrelatedbenchmarks 1note:wearenotawareofrelatedbenchmarksinthefinopsdomainthatgobeyondscorecards. dation(cncf)sandboxproje\n|  |  |  |  | Automated |  |  |\n| --- | --- | --- | --- | --- | --- | --- |\n| Benchmark | #ofScenarios | PersonasandTasks Reso | lvable |  | Environment | Leaderboard |\n|  |  |  |  | Evaluation |  |  |\n|  |  | SRE:IncidentResolution, |  |  |  |  |\n| ITBench(ours) | 102 | CISO:ComplianceAssessment, | ✓ | ✓ |...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 10,
+          "tool_name": "code_executor",
+          "arguments": {
+            "python_code": "\nomnibench_total = 36076\nitbench_scenarios = 102\n\nratio = omnibench_total / itbench_scenarios\nprint(f\"Ratio OmniBench total instances / ITBench total scenarios: {omnibench_total}/{itbench_scenarios} = {ratio:.4f}\")\n"
+          },
+          "output_preview": "Ratio OmniBench total instances / ITBench total scenarios: 36076/102 = 353.6863",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 10,
+      "input_tokens": 82431,
+      "output_tokens": 5136,
+      "total_tokens": 87567,
+      "cost_usd": 0.0,
+      "latency_sec": 87.407,
+      "router_decision": null,
+      "error": null
+    },
+    "is_correct": true,
+    "judge_rationale": "All numerical values, percentages, ratios, venue counts, ITBench scenario count, and the Qwen-VL arXiv ID and year match the ground truth exactly.",
+    "tool_efficiency": 0.7
+  }
+]

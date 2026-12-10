@@ -1,0 +1,15 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.env
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+data/paperarena_official/*
+!data/paperarena_official/benchmark_official.json
+!data/paperarena_official/benchmark_official_hard.json
+!data/paperarena_official/benchmark_official_ultra_hard.json

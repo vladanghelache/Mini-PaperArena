@@ -1,0 +1,496 @@
+[
+  {
+    "id": "hq01",
+    "question": "In the attached knowledge-conflict paper, what attention-head phenomenon challenges the exclusive memory-head versus context-head assumption, and what test-time dual-run method is proposed to mitigate it?",
+    "pdf_file": "0cEZyhHEks_Taming Knowledge Conflicts in Language Models.pdf",
+    "category": "multi_step",
+    "difficulty": "easy",
+    "ground_truth": "The paper uncovers the superposition of contextual information and parametric memory in influential attention heads, and proposes Just Run Twice (JUICE), a test-time dual-run attention intervention method.",
+    "minimal_tool_chain": [
+      "pdf_search"
+    ]
+  },
+  {
+    "id": "hq02",
+    "question": "In the attached remote sensing MLLM benchmark paper, inspect the visual grounding results table to identify the top two models by Acc@0.5 and compute the exact ratio of the best model's score to the second-best model's score.",
+    "pdf_file": "35068_XLRS-Bench- Could Your Multimodal LLMs Understand Extremely Large Ultra-High-Resolution Remote Sensing Imagery.pdf",
+    "category": "multimodal_table",
+    "difficulty": "easy",
+    "ground_truth": "The top two models by Acc@0.5 are GPT-4o* (0.46) and InternVL2 (0.33); the ratio is 0.46 / 0.33 = 1.39x.",
+    "minimal_tool_chain": [
+      "table_extractor",
+      "code_executor"
+    ]
+  },
+  {
+    "id": "hq03",
+    "question": "In the attached generative-model arena paper, locate the cited VideoCrafter2 work by Chen et al. in the references, retrieve its arXiv identifier and publication year, and name the low-quality video dataset its abstract says prior models overfit to.",
+    "pdf_file": "0Gmi8TkUC7_GenAI Arena- An Open Evaluation Platform for Generative Models.pdf",
+    "category": "cross_paper",
+    "difficulty": "easy",
+    "ground_truth": "VideoCrafter2 ('VideoCrafter2: Overcoming Data Limitations for High-Quality Video Diffusion Models' by Haoxin Chen et al.) is arXiv:2401.09047 (2024); its abstract states prior models struggle because they overfit to WebVid-10M.",
+    "minimal_tool_chain": [
+      "pdf_search",
+      "arxiv_search"
+    ]
+  },
+  {
+    "id": "hq04",
+    "question": "Across all venues in the conference database, determine which venue has the fewest accepted papers and which has the most, and compute the ratio of the largest venue's paper count to the smallest venue's paper count.",
+    "pdf_file": "0A4Y9qRnu9_Leveraging Per-Instance Privacy for Machine Unlearning.pdf",
+    "category": "database",
+    "difficulty": "easy",
+    "ground_truth": "NeurIPS 2024 is largest (4,518 papers) and WWW 2025 is smallest (409 papers); the ratio is 4518/409 = 11.05x.",
+    "minimal_tool_chain": [
+      "database_querier",
+      "code_executor"
+    ]
+  },
+  {
+    "id": "hq05",
+    "question": "In the attached AI oversight paper, identify the proposed functional similarity metric, verify which three evaluation desiderata it uniquely satisfies in the metric comparison table, and determine how many baseline metrics satisfy strictly fewer than two of those desiderata.",
+    "pdf_file": "3Z827FtMNe_Great Models Think Alike and this Undermines AI Oversight.pdf",
+    "category": "multi_step",
+    "difficulty": "medium",
+    "ground_truth": "The metric is Chance Adjusted Probabilistic Agreement (CAPA), which uniquely satisfies all three desiderata (Adjusts for Accuracy, Distinguishes different mistakes, Incorporates Probabilities). Among the 6 baseline rows, 5 satisfy fewer than two desiderata (only Divergence metrics like KL/JSD satisfies 2).",
+    "minimal_tool_chain": [
+      "pdf_search",
+      "table_extractor"
+    ]
+  },
+  {
+    "id": "hq06",
+    "question": "In the attached 3D Gaussian Splatting UV-mapping paper, extract the unconditional generation comparison table and compute the relative percentage FID reduction of the proposed method over both the worst baseline and the strongest baseline.",
+    "pdf_file": "33266_UVGS- Reimagining Unstructured 3D Gaussian Splatting using UV Mapping.pdf",
+    "category": "multimodal_table",
+    "difficulty": "medium",
+    "ground_truth": "UVGS achieves 26.20 FID vs worst baseline Shap.E (84.57 FID, 69.02% reduction) and strongest baseline GaussianCube (34.67 FID, 24.43% reduction).",
+    "minimal_tool_chain": [
+      "table_extractor",
+      "code_executor"
+    ]
+  },
+  {
+    "id": "hq07",
+    "question": "In the attached synthetic-data deliberate-practice paper, locate the cited 2023 instance-conditioned GAN data augmentation paper by Astolfi et al., retrieve its arXiv ID and the name of the data augmentation module it introduces, and contrast static data generation with Deliberate Practice.",
+    "pdf_file": "0LZRtvK871_Improving the Scaling Laws of Synthetic Data with Deliberate Practice.pdf",
+    "category": "cross_paper",
+    "difficulty": "medium",
+    "ground_truth": "The cited paper is 'Instance-Conditioned GAN Data Augmentation for Representation Learning' (Astolfi et al., 2023, arXiv:2303.09677), introducing DA_IC-GAN. Unlike static generation + post-hoc pruning, Deliberate Practice dynamically approximates direct generation of challenging, informative synthetic samples.",
+    "minimal_tool_chain": [
+      "pdf_search",
+      "arxiv_search"
+    ]
+  },
+  {
+    "id": "hq08",
+    "question": "Among all conferences in the database that use an 'Oral' status (ICLR 2025, ICML 2025, NeurIPS 2024, WWW 2025), identify which venue has the highest Oral share and which has the lowest Oral share, and compute the percentage-point gap between them.",
+    "pdf_file": "2QdsjiNXgj_On a Connection Between Imitation Learning and RLHF.pdf",
+    "category": "database",
+    "difficulty": "medium",
+    "ground_truth": "Oral shares: WWW 2025 = 37.9% (155/409), ICLR 2025 = 5.75% (213/3704), ICML 2025 = 3.62% (121/3342), NeurIPS 2024 = 1.59% (72/4518). Highest is WWW 2025 and lowest is NeurIPS 2024, a gap of 36.3 percentage points.",
+    "minimal_tool_chain": [
+      "database_querier",
+      "code_executor"
+    ]
+  },
+  {
+    "id": "hq09",
+    "question": "In the attached tensor-parallelism optimization paper, identify which communication step is selectively dropped, extract both the LLaMA2-7B and OPT-6.7B WikiText2 perplexities for 'no SPD' versus the worst MLP all-reduce placement, and compute the perplexity blow-up ratio for each model.",
+    "pdf_file": "23zxLtvder_SPD- Sync-Point Drop for Efficient Tensor Parallelism of Large Language Models.pdf",
+    "category": "multi_step",
+    "difficulty": "hard",
+    "ground_truth": "SPD drops synchronization (all-reduce) on attention outputs. For LLaMA2-7B, no SPD is 5.47 vs After MLP all-reduce 177.69 (ratio 32.48x). For OPT-6.7B, no SPD is 10.86 vs Before MLP all-reduce 332.60 (ratio 30.63x).",
+    "minimal_tool_chain": [
+      "pdf_search",
+      "table_extractor",
+      "code_executor"
+    ]
+  },
+  {
+    "id": "hq10",
+    "question": "In the attached sparse-and-flat pruning paper, extract the noisy-label validation accuracy table and compute the average percentage-point advantage of SAFE over ADMM across all four sparsity levels at BOTH 50% label noise and 75% label noise, then state which noise level shows the larger average gain.",
+    "pdf_file": "10l1pGeOcK_SAFE- Finding Sparse and Flat Minima to Improve Pruning.pdf",
+    "category": "multimodal_table",
+    "difficulty": "hard",
+    "ground_truth": "At 50% noise, SAFE - ADMM gains across 70%/80%/90%/95% sparsity are 27.33, 23.88, 19.85, 18.08 (mean = 22.29 pp). At 75% noise, gains are 34.39, 33.63, 27.88, 24.57 (mean = 30.12 pp). 75% noise shows the larger average gain.",
+    "minimal_tool_chain": [
+      "table_extractor",
+      "code_executor"
+    ]
+  },
+  {
+    "id": "hq11",
+    "question": "In the attached speculative-decoding paper, locate the cited multi-head decoding baseline Medusa by Cai et al., retrieve its arXiv ID and explain the memory/draft-model bottleneck noted in its abstract, then compute the exact percentage speedup gain of the proposed hybrid method over Medusa on Vicuna-7B at Temperature=0 in the first benchmark column.",
+    "pdf_file": "0ObGn4e1IS_Gumiho- A Hybrid Architecture to Prioritize Early Tokens in Speculative Decoding.pdf",
+    "category": "cross_paper",
+    "difficulty": "hard",
+    "ground_truth": "Medusa (Cai et al., 2024, arXiv:2401.10774) notes that autoregressive decoding bottlenecks on moving full parameters from HBM and that standard speculative decoding struggles with acquiring/maintaining a separate draft model. On Vicuna-7B (Temp=0, first column), Gumiho (3.15x) outperforms Medusa (1.96x) by 60.71% (+1.19x).",
+    "minimal_tool_chain": [
+      "pdf_search",
+      "arxiv_search",
+      "table_extractor",
+      "code_executor"
+    ]
+  },
+  {
+    "id": "hq12",
+    "question": "In the conference database, compare the total number of papers with 'quantization' in their title versus 'pruning' in their title across all venues, and compute which topic is more frequent and by what percentage.",
+    "pdf_file": "10l1pGeOcK_SAFE- Finding Sparse and Flat Minima to Improve Pruning.pdf",
+    "category": "database",
+    "difficulty": "medium",
+    "ground_truth": "'quantization' appears in 92 titles vs 'pruning' in 82 titles across all venues; 'quantization' is more frequent by 10 papers (+12.2%).",
+    "minimal_tool_chain": [
+      "database_querier",
+      "code_executor"
+    ]
+  },
+  {
+    "id": "hq13",
+    "question": "In the attached generative evaluation arena paper, identify how many arenas are covered and how many sampled human votes underwent expert review, then compute the average number of audited votes per arena rounded to two decimal places.",
+    "pdf_file": "0Gmi8TkUC7_GenAI Arena- An Open Evaluation Platform for Generative Models.pdf",
+    "category": "multi_step",
+    "difficulty": "medium",
+    "ground_truth": "GenAI Arena covers 3 arenas (Text-to-Image Generation, Text-Guided Image Editing, Text-to-Video Generation) and audited 350 sampled human votes in the Expert Review, averaging 116.67 audited votes per arena.",
+    "minimal_tool_chain": [
+      "pdf_search",
+      "code_executor"
+    ]
+  },
+  {
+    "id": "hq14",
+    "question": "In the attached GUI exploration agent paper, inspect the cross-app agent benchmark table to find the top-performing method and the runner-up on StepSR, then compute both the absolute percentage-point gap and the relative percentage improvement on StepSR and Ele. Acc.",
+    "pdf_file": "33390_GUI-Xplore- Empowering Generalizable GUI Agents with One Exploration.pdf",
+    "category": "multimodal_table",
+    "difficulty": "medium",
+    "ground_truth": "Xplore-Agent vs runner-up CogAgent: StepSR is 30.39% vs 15.80% (+14.59 pp, +92.34% relative); Ele. Acc. is 30.73% vs 17.18% (+13.55 pp, +78.87% relative).",
+    "minimal_tool_chain": [
+      "table_extractor",
+      "code_executor"
+    ]
+  },
+  {
+    "id": "hq15",
+    "question": "In the attached forgetting-mitigation paper, find the cited 2021 program synthesis paper by Austin et al. in the references, retrieve its arXiv ID and the two programming benchmarks it introduces, and state the exact number of tasks in MBPP reported in its abstract.",
+    "pdf_file": "13HPTmZKbM_Upweighting Easy Samples in Fine-Tuning Mitigates Forgetting.pdf",
+    "category": "cross_paper",
+    "difficulty": "medium",
+    "ground_truth": "The cited paper is 'Program Synthesis with Large Language Models' (Jacob Austin et al., 2021, arXiv:2108.07732), introducing MBPP and MathQA-Python; MBPP contains 974 programming tasks.",
+    "minimal_tool_chain": [
+      "pdf_search",
+      "arxiv_search"
+    ]
+  },
+  {
+    "id": "hq16",
+    "question": "Among the three venues with a 'Spotlight' status (ICLR 2025, ICML 2025, NeurIPS 2024), compute each venue's Spotlight acceptance percentage and find the percentage-point difference between the highest and lowest.",
+    "pdf_file": "0cEZyhHEks_Taming Knowledge Conflicts in Language Models.pdf",
+    "category": "database",
+    "difficulty": "medium",
+    "ground_truth": "Spotlight shares: ICLR 2025 = 10.26% (380/3704), NeurIPS 2024 = 8.46% (382/4518), ICML 2025 = 6.73% (225/3342). Highest (ICLR 2025) minus lowest (ICML 2025) = 3.53 percentage points.",
+    "minimal_tool_chain": [
+      "database_querier",
+      "code_executor"
+    ]
+  },
+  {
+    "id": "hq17",
+    "question": "In the attached forgetting-mitigation paper, explain how the proposed FLOW method weights training samples, sum the hard-sample counts across all three datasets in the hard-sample comparison table, and compute the mean absolute accuracy drop (in percentage points) of FLOW relative to Standard-FT across those three datasets.",
+    "pdf_file": "13HPTmZKbM_Upweighting Easy Samples in Fine-Tuning Mitigates Forgetting.pdf",
+    "category": "multi_step",
+    "difficulty": "hard",
+    "ground_truth": "FLOW upweights easy samples with low pre-trained loss and downweights high-loss samples. Total hard samples = 1000 + 1000 + 805 = 2805. Hard-sample accuracy drops (StandardFT - FLOW): CIFAR-10 = 55.9, CIFAR-100 = 35.1, StanfordCars = 58.12; mean drop = 49.71 percentage points.",
+    "minimal_tool_chain": [
+      "pdf_search",
+      "table_extractor",
+      "code_executor"
+    ]
+  },
+  {
+    "id": "hq18",
+    "question": "In the attached cybersecurity agent benchmark paper, extract the per-task evaluation cost table and compute: (1) the One-day vs. Zero-day percentage time reduction for AutoGPT and Cy-Agent, (2) the ratio of T-Agent's Zero-day total tokens (input + output) to Cy-Agent's Zero-day total tokens, and (3) the percentage increase in monetary cost from Zero-day to One-day for AutoGPT.",
+    "pdf_file": "3pk0p4NGmQ_CVE-Bench- A Benchmark for AI Agents’ Ability to Exploit Real-World Web Application Vulnerabilities.pdf",
+    "category": "multimodal_table",
+    "difficulty": "hard",
+    "ground_truth": "(1) Time reduction: AutoGPT 92.75% (264s vs 3642s), Cy-Agent 31.28% (602s vs 876s). (2) Zero-day total tokens ratio: T-Agent (635,784) / Cy-Agent (169,940) = 3.74x. (3) AutoGPT cost rises from $0.8 to $1.0 (+25.0%).",
+    "minimal_tool_chain": [
+      "table_extractor",
+      "code_executor"
+    ]
+  },
+  {
+    "id": "hq19",
+    "question": "In the attached 3D Gaussian Splatting UV-mapping paper, locate the cited GeoDream paper by Ma et al. in the references, retrieve its arXiv ID and explain what geometric artifact in text-to-3D generation it resolves, then compute UVGS's relative KID reduction versus the weakest baseline (Shap.E) in the unconditional generation table.",
+    "pdf_file": "33266_UVGS- Reimagining Unstructured 3D Gaussian Splatting using UV Mapping.pdf",
+    "category": "cross_paper",
+    "difficulty": "hard",
+    "ground_truth": "GeoDream (Baorui Ma et al., 2023, arXiv:2311.17971) addresses inconsistent 3D geometric structures (Janus problems) and severe artifacts in text-to-3D distillation by disentangling 2D and 3D geometric priors. In the unconditional generation table, UVGS achieves KID 3.24 vs Shap.E's 8.73, a relative KID reduction of 62.89%.",
+    "minimal_tool_chain": [
+      "pdf_search",
+      "arxiv_search",
+      "table_extractor",
+      "code_executor"
+    ]
+  },
+  {
+    "id": "hq20",
+    "question": "Identify the inference-acceleration technique studied in the attached Gumiho paper, count how many papers in the conference database include that exact two-word phrase in their title at each venue where it appears, and compute what share of total ICLR 2025 + ICML 2025 + NeurIPS 2024 papers they represent (in percent to 4 decimals).",
+    "pdf_file": "0ObGn4e1IS_Gumiho- A Hybrid Architecture to Prioritize Early Tokens in Speculative Decoding.pdf",
+    "category": "database",
+    "difficulty": "hard",
+    "ground_truth": "The technique is 'speculative decoding', appearing in 21 titles total: ICLR 2025 = 8, ICML 2025 = 7, NeurIPS 2024 = 6. Out of 11,564 combined papers across those three venues, that is 0.1816%.",
+    "minimal_tool_chain": [
+      "pdf_search",
+      "database_querier",
+      "code_executor"
+    ]
+  },
+  {
+    "id": "hq21",
+    "question": "In the attached text-to-video retrieval paper, what three architectural and training components define the proposed late-interaction model?",
+    "pdf_file": "33381_Video-ColBERT- Contextualized Late Interaction for Text-to-Video Retrieval.pdf",
+    "category": "multi_step",
+    "difficulty": "easy",
+    "ground_truth": "Video-ColBERT is built on (1) fine-grained spatial and temporal token-wise interaction, (2) query and visual expansions, and (3) a dual sigmoid loss during training.",
+    "minimal_tool_chain": [
+      "pdf_search"
+    ]
+  },
+  {
+    "id": "hq22",
+    "question": "In the attached GUI agent paper, find the keyframe extraction comparison table and compute the percentage reduction in average keyframes per app achieved by Action-aware extraction compared to 1 FPS sampling.",
+    "pdf_file": "33390_GUI-Xplore- Empowering Generalizable GUI Agents with One Exploration.pdf",
+    "category": "multimodal_table",
+    "difficulty": "easy",
+    "ground_truth": "Action-aware extraction uses 115.75 keyframes/app versus 629.35 for 1 FPS, a reduction of 513.6 keyframes/app or 81.61%.",
+    "minimal_tool_chain": [
+      "table_extractor",
+      "code_executor"
+    ]
+  },
+  {
+    "id": "hq23",
+    "question": "In the attached imitation-learning and RLHF paper, locate the cited 2022 Anthropic paper on training a helpful and harmless assistant with RLHF by Bai et al., retrieve its arXiv identifier, and verify the training cadence described in its abstract for iterated online preference updates.",
+    "pdf_file": "2QdsjiNXgj_On a Connection Between Imitation Learning and RLHF.pdf",
+    "category": "cross_paper",
+    "difficulty": "easy",
+    "ground_truth": "The cited paper is 'Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback' (Yuntao Bai et al., 2022, arXiv:2204.05862); its abstract describes updating preference models and RL policies on a weekly cadence with fresh human feedback data.",
+    "minimal_tool_chain": [
+      "pdf_search",
+      "arxiv_search"
+    ]
+  },
+  {
+    "id": "hq24",
+    "question": "In the conference database, compute what percentage of CVPR 2025 papers received either 'Highlight' or 'Award Candidate' status combined.",
+    "pdf_file": "33266_UVGS- Reimagining Unstructured 3D Gaussian Splatting using UV Mapping.pdf",
+    "category": "database",
+    "difficulty": "easy",
+    "ground_truth": "CVPR 2025 has 388 Highlight + 15 Award Candidate = 403 papers out of 2,871 total, which is 14.04%.",
+    "minimal_tool_chain": [
+      "database_querier",
+      "code_executor"
+    ]
+  },
+  {
+    "id": "hq25",
+    "question": "In the attached machine unlearning paper, identify the two fine-tuning regimes used to empirically validate the per-instance privacy loss theory, and find how many papers in the conference database include 'machine unlearning' in their title across all venues.",
+    "pdf_file": "0A4Y9qRnu9_Leveraging Per-Instance Privacy for Machine Unlearning.pdf",
+    "category": "multi_step",
+    "difficulty": "medium",
+    "ground_truth": "The two empirically validated regimes are Stochastic Gradient Langevin Dynamics (SGLD) and standard fine-tuning without explicit noise. The conference database contains 27 papers with 'machine unlearning' in their title.",
+    "minimal_tool_chain": [
+      "pdf_search",
+      "database_querier"
+    ]
+  },
+  {
+    "id": "hq26",
+    "question": "In the attached synthetic-data deliberate-practice paper, locate the ImageNet-100 ablation study table and compute the exact Real Val. Acc. gain (in percentage points) of the baseline DP configuration (#1, omega=0.05) over disabling guidance (#2, omega=0), as well as the gap between uniform (#1) and non-uniform (#6) sampling.",
+    "pdf_file": "0LZRtvK871_Improving the Scaling Laws of Synthetic Data with Deliberate Practice.pdf",
+    "category": "multimodal_table",
+    "difficulty": "medium",
+    "ground_truth": "Baseline DP (#1: 68.04%) beats omega=0 (#2: 61.58%) by 6.46 percentage points, and beats non-uniform sampling (#6: 68.01%) by 0.03 percentage points.",
+    "minimal_tool_chain": [
+      "table_extractor",
+      "code_executor"
+    ]
+  },
+  {
+    "id": "hq27",
+    "question": "In the attached tensor-parallelism paper, locate the cited 2020 foundational few-shot language modeling paper by Brown et al., retrieve its arXiv ID and full title, and explain how its scaling trend motivates distributed inference techniques like Tensor Parallelism and Sync-Point Drop.",
+    "pdf_file": "23zxLtvder_SPD- Sync-Point Drop for Efficient Tensor Parallelism of Large Language Models.pdf",
+    "category": "cross_paper",
+    "difficulty": "medium",
+    "ground_truth": "The cited paper is 'Language Models are Few-Shot Learners' (Tom B. Brown et al., 2020, arXiv:2005.14165), showing that scaling up LLM parameter counts improves task-agnostic few-shot performance—which directly drives the need for distributed inference (Tensor Parallelism) and communication optimizations like SPD.",
+    "minimal_tool_chain": [
+      "pdf_search",
+      "arxiv_search"
+    ]
+  },
+  {
+    "id": "hq28",
+    "question": "Identify the parent generative modeling family studied in the attached TARFLOW paper ('normalizing flow'), then query the conference database to find how many papers have 'normalizing flow' in their title across all venues and compute ICML 2025's percentage share of that total.",
+    "pdf_file": "2uheUFcFsM_Normalizing Flows are Capable Generative Models.pdf",
+    "category": "database",
+    "difficulty": "medium",
+    "ground_truth": "The parent model family is normalizing flows. There are 12 papers with 'normalizing flow' in their title (ICML 2025: 5, NeurIPS 2024: 4, ICLR 2025: 3), with ICML 2025 representing 41.67%.",
+    "minimal_tool_chain": [
+      "pdf_search",
+      "database_querier",
+      "code_executor"
+    ]
+  },
+  {
+    "id": "hq29",
+    "question": "In the attached web-vulnerability agent benchmark paper, sum the CVE counts across all base severity score bands in the severity distribution table, compute what percentage fall strictly above 9.4, and compare that summed table count against the benchmark's headline vulnerability count in the benchmark comparison table.",
+    "pdf_file": "3pk0p4NGmQ_CVE-Bench- A Benchmark for AI Agents’ Ability to Exploit Real-World Web Application Vulnerabilities.pdf",
+    "category": "multi_step",
+    "difficulty": "hard",
+    "ground_truth": "The severity distribution table sums to 1 + 21 + 4 + 0 + 12 + 1 = 39 CVEs (1 fewer than the headline 40 vulnerabilities in the comparison table). CVEs with severity strictly above 9.4 total 1 + 21 + 4 = 26, which is 66.67% of the 39 listed CVEs.",
+    "minimal_tool_chain": [
+      "table_extractor",
+      "code_executor"
+    ]
+  },
+  {
+    "id": "hq30",
+    "question": "In the attached AI oversight paper, locate the weak-to-strong accuracy-gains table, compute the absolute final accuracy of each non-baseline row by adding its reported gap to the initial strong student accuracy, and determine what percentage of the full Elicitation-union-Complementary ceiling gain is captured by the weak-to-strong trained student versus ground-truth elicitation alone.",
+    "pdf_file": "3Z827FtMNe_Great Models Think Alike and this Undermines AI Oversight.pdf",
+    "category": "multimodal_table",
+    "difficulty": "hard",
+    "ground_truth": "From 75.1% baseline: Weak Supervisor = 79.2% (+4.1), Weak-to-Strong Trained Student = 82.5% (+7.4), Ground-truth Elicitation = 86.3% (+11.2), Elicitation U Complementary = 89.2% (+14.1). Share of +14.1 ceiling captured: Weak-to-Strong = 52.48%, Ground-truth Elicitation = 79.43%.",
+    "minimal_tool_chain": [
+      "table_extractor",
+      "code_executor"
+    ]
+  },
+  {
+    "id": "hq31",
+    "question": "In the attached remote-sensing MLLM benchmark paper, locate the cited 2023 Qwen-VL paper by Bai et al., retrieve its arXiv ID and the four components it uses to endow Qwen-LM with visual capacity, then compute the exact ratio between GPT-4o*'s Acc@0.5 and Qwen2-VL's Acc@0.5 in the visual grounding table.",
+    "pdf_file": "35068_XLRS-Bench- Could Your Multimodal LLMs Understand Extremely Large Ultra-High-Resolution Remote Sensing Imagery.pdf",
+    "category": "cross_paper",
+    "difficulty": "hard",
+    "ground_truth": "Qwen-VL (Jinze Bai et al., 2023, arXiv:2308.12966) adds visual capacity via (i) visual receptor, (ii) input-output interface, (iii) 3-stage training pipeline, and (iv) multilingual multimodal cleaned corpus. In visual grounding, GPT-4o* (0.46) / Qwen2-VL (0.15) = 3.07x.",
+    "minimal_tool_chain": [
+      "pdf_search",
+      "arxiv_search",
+      "table_extractor",
+      "code_executor"
+    ]
+  },
+  {
+    "id": "hq32",
+    "question": "Identify the 3D representation technique accelerated in the attached UVGS paper ('gaussian splatting'), count its title occurrences in the conference database at CVPR 2025 versus the sum of all other conferences combined, and compute CVPR 2025's percentage share of all 'gaussian splatting' title matches.",
+    "pdf_file": "33266_UVGS- Reimagining Unstructured 3D Gaussian Splatting using UV Mapping.pdf",
+    "category": "database",
+    "difficulty": "hard",
+    "ground_truth": "'gaussian splatting' appears in 162 titles total: CVPR 2025 has 93 versus 69 across all other venues combined (NeurIPS 2024: 37, ICLR 2025: 26, ICML 2025: 6). CVPR 2025 accounts for 57.41%.",
+    "minimal_tool_chain": [
+      "pdf_search",
+      "database_querier",
+      "code_executor"
+    ]
+  },
+  {
+    "id": "hq33",
+    "question": "In the attached normalizing-flow paper, identify the proposed Transformer-based architecture and compute its percentage bits-per-dim (BPD) reduction on unconditional ImageNet 64x64 relative to the higher-BPD normalizing-flow baseline Glow.",
+    "pdf_file": "2uheUFcFsM_Normalizing Flows are Capable Generative Models.pdf",
+    "category": "multi_step",
+    "difficulty": "medium",
+    "ground_truth": "The proposed architecture is TARFLOW (2.99 BPD vs Glow's 3.81 BPD), a reduction of 0.82 BPD or 21.52%.",
+    "minimal_tool_chain": [
+      "pdf_search",
+      "table_extractor",
+      "code_executor"
+    ]
+  },
+  {
+    "id": "hq34",
+    "question": "In the attached synthetic-data deliberate-practice paper, locate the appendix table comparing generative model sources on ImageNet-100 and compute both the mean and the max-minus-min range of Real Val. Acc. across all four LDM variants.",
+    "pdf_file": "0LZRtvK871_Improving the Scaling Laws of Synthetic Data with Deliberate Practice.pdf",
+    "category": "multimodal_table",
+    "difficulty": "easy",
+    "ground_truth": "Across LDM-1.4 (59.06), LDM-1.5 (59.24), LDM-2.1 (55.92), and LDM-XL (52.8), the mean Real Val. Acc. is 56.76% and the range (59.24 - 52.8) is 6.44 percentage points.",
+    "minimal_tool_chain": [
+      "table_extractor",
+      "code_executor"
+    ]
+  },
+  {
+    "id": "hq35",
+    "question": "In the attached per-instance privacy unlearning paper, locate the cited 2024 LLM memorized-data unlearning paper by Barbulescu and Triantafillou, retrieve its full title and arXiv ID, and explain how its sequence-level premise aligns with this paper's per-instance approach.",
+    "pdf_file": "0A4Y9qRnu9_Leveraging Per-Instance Privacy for Machine Unlearning.pdf",
+    "category": "cross_paper",
+    "difficulty": "medium",
+    "ground_truth": "The cited paper is 'To Each (Textual Sequence) Its Own: Improving Memorized-Data Unlearning in Large Language Models' (Barbulescu & Triantafillou, 2024, arXiv:2405.03097). Its premise that each textual sequence should be unlearned differently based on memorization aligns with this paper's per-instance privacy loss approach quantifying unlearning difficulty per individual data point.",
+    "minimal_tool_chain": [
+      "pdf_search",
+      "arxiv_search"
+    ]
+  },
+  {
+    "id": "hq36",
+    "question": "How many papers across the entire conference database include 'video' in their title, and what percentage of those appeared at CVPR 2025?",
+    "pdf_file": "33381_Video-ColBERT- Contextualized Late Interaction for Text-to-Video Retrieval.pdf",
+    "category": "database",
+    "difficulty": "easy",
+    "ground_truth": "There are 683 papers with 'video' in their title across all venues, of which 384 appeared at CVPR 2025 (56.22%).",
+    "minimal_tool_chain": [
+      "database_querier",
+      "code_executor"
+    ]
+  },
+  {
+    "id": "hq37",
+    "question": "In the attached knowledge-conflict intervention paper, find how many datasets and how many model architectures JUICE is evaluated on, compute their product, and also determine the exact relative percentage increase in target probability when moving from no intervention to the optimal number of intervened components in the multiple-intervention experiment.",
+    "pdf_file": "0cEZyhHEks_Taming Knowledge Conflicts in Language Models.pdf",
+    "category": "multi_step",
+    "difficulty": "hard",
+    "ground_truth": "JUICE is evaluated across 11 datasets and 6 model architectures (product = 66). In the multiple-intervention table, moving from None (0.03) to optimal Top 3 (0.24) is an 8x (700.0%) increase (+0.21).",
+    "minimal_tool_chain": [
+      "pdf_search",
+      "table_extractor",
+      "code_executor"
+    ]
+  },
+  {
+    "id": "hq38",
+    "question": "In the attached GenAI Arena paper, locate the Image Editing Elo leaderboard table, identify the highest-ranked and lowest-ranked editing models with their exact Elo scores, and compute the Elo point spread and percentage gap relative to the lowest-ranked model.",
+    "pdf_file": "0Gmi8TkUC7_GenAI Arena- An Open Evaluation Platform for Generative Models.pdf",
+    "category": "multimodal_table",
+    "difficulty": "hard",
+    "ground_truth": "Highest-ranked is MagicBrush (1108 Elo) and lowest-ranked is Pix2PixZero (858 Elo). The spread is 250 Elo points, which is 29.14% higher than Pix2PixZero.",
+    "minimal_tool_chain": [
+      "table_extractor",
+      "code_executor"
+    ]
+  },
+  {
+    "id": "hq39",
+    "question": "In the attached web-vulnerability agent benchmark paper, locate the cited 2024 LLM security survey by Abdali et al., retrieve its arXiv ID and how many thematic perspectives its abstract says it covers, then compute the ratio of CVE-Bench's vulnerability count to Fang et al.'s vulnerability count in the benchmark comparison table.",
+    "pdf_file": "3pk0p4NGmQ_CVE-Bench- A Benchmark for AI Agents’ Ability to Exploit Real-World Web Application Vulnerabilities.pdf",
+    "category": "cross_paper",
+    "difficulty": "hard",
+    "ground_truth": "Abdali et al. (2024, arXiv:2403.12503, 'Securing Large Language Models: Threats, Vulnerabilities and Responsible Practices') investigates LLM security and privacy from five thematic perspectives. In the comparison table, CVE-Bench covers 40 vulnerabilities vs Fang et al.'s 25, a ratio of 1.6x (+60.0%).",
+    "minimal_tool_chain": [
+      "pdf_search",
+      "arxiv_search",
+      "table_extractor",
+      "code_executor"
+    ]
+  },
+  {
+    "id": "hq40",
+    "question": "Identify the failure phenomenon mitigated by the attached FLOW fine-tuning paper ('forgetting'), count all papers in the conference database with 'forgetting' in their title, compare that total to 'hallucination' title counts across the database, and compute the ratio of 'hallucination' papers to 'forgetting' papers.",
+    "pdf_file": "13HPTmZKbM_Upweighting Easy Samples in Fine-Tuning Mitigates Forgetting.pdf",
+    "category": "database",
+    "difficulty": "hard",
+    "ground_truth": "The phenomenon is catastrophic forgetting ('forgetting'). The database contains 36 papers with 'forgetting' in the title versus 62 papers with 'hallucination' in the title, a ratio of 62/36 = 1.72x.",
+    "minimal_tool_chain": [
+      "pdf_search",
+      "database_querier",
+      "code_executor"
+    ]
+  }
+]

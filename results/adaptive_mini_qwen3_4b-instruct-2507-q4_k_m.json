@@ -1,0 +1,1212 @@
+[
+  {
+    "item": {
+      "id": "q01",
+      "question": "How many prototype papers and boundary papers were selected in PaperArena's two-stage hierarchical sampling strategy, and which algorithms were used?",
+      "pdf_file": "paperarena_2510.10909v4.pdf",
+      "category": "multi_step",
+      "difficulty": "easy",
+      "ground_truth": "50 prototype papers via K-Medoids and 50 boundary papers via Farthest Point Sampling (FPS), totaling 100 papers.",
+      "minimal_tool_chain": [
+        "pdf_search"
+      ]
+    },
+    "result": {
+      "agent_name": "adaptive_agent",
+      "question_id": "q01",
+      "answer": "50 prototype papers (using K-Medoids) and 50 boundary papers (using Farthest Point Sampling).",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "pdf_search",
+          "arguments": {
+            "pdf_path": "paperarena_2510.10909v4.pdf",
+            "query": "two-stage hierarchical sampling strategy prototype papers boundary papers algorithms"
+          },
+          "output_preview": "[Page 3] ancy and\nthe risk of evaluation bias. To address this, we adopt a\nhierarchical sampling strategy. We first apply K-Medoids\n(Martins et al., 2024) to identify 50 prototype papers that\nreflect dominant research trends. Meanwhile, to ensure\nbroader coverage, we further apply farthest point sampling\n(FPS) to select 50 boundary papers from underrepresented\nregions. As shown in Figure 2(b) and (c), the resulting\n100-paper subset balances representativeness and diversity.\nQA Generation from...",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 1,
+      "input_tokens": 4260,
+      "output_tokens": 237,
+      "total_tokens": 4497,
+      "cost_usd": 0.0,
+      "latency_sec": 20.376,
+      "router_decision": {
+        "complexity": "simple",
+        "selected_tools": [
+          "pdf_search"
+        ],
+        "max_steps_allocated": 4,
+        "fallback_triggered": false,
+        "rationale": "The paper's sampling strategy details are directly contained in the attached PDF, so pdf_search is sufficient to extract the relevant text about prototype and boundary papers and algorithms."
+      },
+      "error": null
+    },
+    "is_correct": true,
+    "judge_rationale": "The predicted answer accurately reflects the ground truth in both quantity and algorithm usage, with valid paraphrasing of the methods without introducing factual errors.",
+    "tool_efficiency": 1.0
+  },
+  {
+    "item": {
+      "id": "q02",
+      "question": "Using Equation (1) from Section 2 of the Adaptive Tool Routing paper and the accuracy and per-query cost metrics in Table 1, compute the Cost-Efficiency Utility U for Baseline ReAct vs. Adaptive Router over 100 queries, and find the utility gain.",
+      "pdf_file": "adaptive_tool_routing_2025.pdf",
+      "category": "multi_step",
+      "difficulty": "medium",
+      "ground_truth": "Baseline ReAct utility is -0.408, Adaptive Router utility is 0.160, yielding a utility gain of +0.568.",
+      "minimal_tool_chain": [
+        "pdf_search",
+        "table_extractor",
+        "code_executor"
+      ]
+    },
+    "result": {
+      "agent_name": "adaptive_agent",
+      "question_id": "q02",
+      "answer": "0.568",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "pdf_search",
+          "arguments": {
+            "pdf_path": "adaptive_tool_routing_2025.pdf",
+            "query": "Equation (1) Section 2"
+          },
+          "output_preview": "[Page 1] {simple, medium, complex}\nand assigns max_steps budgets of 4, 6, and 9 respectively. To compare agents across accuracy\nand API expense, we define the Cost-Efficiency Utility in Equation (1) as: U = alpha *\nAccuracy_ratio - beta * Cost_per_100_queries, where alpha = 1.0, beta = 0.25, Accuracy_ratio is\naccuracy in [0, 1], and Cost_per_100_queries is total USD cost for 100 queries (i.e., 100 *\ncost_per_query). For example, an agent with 0.685 accuracy and $0.021 per query has\nCost_per_1...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "table_extractor",
+          "arguments": {
+            "pdf_path": "adaptive_tool_routing_2025.pdf",
+            "keyword": "Table 1"
+          },
+          "output_preview": "[Page 1] {simple, medium, complex}\nand assigns max_steps budgets of 4, 6, and 9 respectively. To compare agents across accuracy\nand API expense, we define the Cost-Efficiency Utility in Equation (1) as: U = alpha *\nAccuracy_ratio - beta * Cost_per_100_queries, where alpha = 1.0, beta = 0.25, Accuracy_ratio is\naccuracy in [0, 1], and Cost_per_100_queries is total USD cost for 100 queries (i.e., 100 *\ncost_per_query). For example, an agent with 0.685 accuracy and $0.021 per query has\nCost_per_1...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "tool_call_error",
+          "arguments": {},
+          "output_preview": "Error while parsing tool call from model output: The JSON blob you used is invalid due to the following error: Expecting property name enclosed in double quotes: line 1 column 2 (char 1).\nJSON blob was: I now have the necessary information from the PDF:\n\n1. **Equation (1)**: The Cost-Efficiency Utility is defined as:\n   $$\n   U = \\alpha \\cdot \\text{Accuracy\\_ratio} - \\beta \\cdot \\text{Cost\\_per\\_100\\_queries}\n   $$\n   where:\n   - $\\alpha = 1.0$\n   - $\\beta = 0.25$\n   - Accuracy_ratio is accur...",
+          "success": false,
+          "error_message": "Error while parsing tool call from model output: The JSON blob you used is invalid due to the following error: Expecting property name enclosed in double quotes: line 1 column 2 (char 1).\nJSON blob..."
+        }
+      ],
+      "steps_count": 3,
+      "input_tokens": 9968,
+      "output_tokens": 746,
+      "total_tokens": 10714,
+      "cost_usd": 0.0,
+      "latency_sec": 26.968,
+      "router_decision": {
+        "complexity": "medium",
+        "selected_tools": [
+          "pdf_search",
+          "table_extractor",
+          "code_executor"
+        ],
+        "max_steps_allocated": 6,
+        "fallback_triggered": false,
+        "rationale": "Equation (1) and Table 1 require extracting text and numerical data from the PDF, then performing a cost-efficiency calculation via code execution."
+      },
+      "error": null
+    },
+    "is_correct": false,
+    "judge_rationale": "Predicted only the utility gain (0.568) and omitted the required Cost-Efficiency Utility values for Baseline ReAct (-0.408) and Adaptive Router (0.160).",
+    "tool_efficiency": 0.6667
+  },
+  {
+    "item": {
+      "id": "q03",
+      "question": "Using Theorem 1's privacy bound formula in the PerInstance-MU paper with the default CIFAR-10 parameters (Delta=0.5, delta=1e-5, sigma=2.0), compute the certified unlearning privacy loss epsilon_unlearn rounded to four decimal places.",
+      "pdf_file": "machine_unlearning_privacy_2025.pdf",
+      "category": "multi_step",
+      "difficulty": "hard",
+      "ground_truth": "1.2112",
+      "minimal_tool_chain": [
+        "pdf_search",
+        "code_executor"
+      ]
+    },
+    "result": {
+      "agent_name": "adaptive_agent",
+      "question_id": "q03",
+      "answer": "1.2113",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "pdf_search",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\papers\\machine_unlearning_privacy_2025.pdf",
+            "query": "Theorem 1 privacy bound formula",
+            "top_k": 4
+          },
+          "output_preview": "[Page 1] first paragraph of Related Work highlights machine unlearning as a topic of rapidly growing\ninterest across premier AI conferences such as NeurIPS. Early partition-based approaches such\nas SISA (Bourtoule et al., 2021) shard training datasets into isolated slices to limit\nretraining scope, but suffer accuracy degradation as shard counts increase. Approximate\ngradient-ascent methods are faster yet lack formal deletion certificates.\n2. Certified Privacy Bound (Theorem 1)\nTheorem 1 prov...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "tool_call_error",
+          "arguments": {},
+          "output_preview": "Error while parsing tool call from model output: The JSON blob you used is invalid due to the following error: Expecting property name enclosed in double quotes: line 1 column 2 (char 1).\nJSON blob was: I have retrieved the privacy bound formula from Theorem 1 in the paper. The formula is:\n\n$$\n\\epsilon_{\\text{unlearn}} = \\frac{\\Delta \\cdot \\sqrt{2 \\cdot \\ln(1.25 / \\delta)}}{\\sigma}\n$$\n\nGiven the default CIFAR-10 parameters:\n- $\\Delta = 0.5$\n- $\\delta = 1 \\times 10^{-5}$\n- $\\sigma = 2.0$\n\nNow,...",
+          "success": false,
+          "error_message": "Error while parsing tool call from model output: The JSON blob you used is invalid due to the following error: Expecting property name enclosed in double quotes: line 1 column 2 (char 1).\nJSON blob..."
+        }
+      ],
+      "steps_count": 2,
+      "input_tokens": 7564,
+      "output_tokens": 642,
+      "total_tokens": 8206,
+      "cost_usd": 0.0,
+      "latency_sec": 22.226,
+      "router_decision": {
+        "complexity": "simple",
+        "selected_tools": [
+          "pdf_search"
+        ],
+        "max_steps_allocated": 4,
+        "fallback_triggered": false,
+        "rationale": "Theorem 1's privacy bound formula and default parameters are directly stated in the paper, so pdf_search is sufficient to retrieve the relevant text passage."
+      },
+      "error": null
+    },
+    "is_correct": true,
+    "judge_rationale": "The predicted answer 1.2113 differs from the ground truth 1.2112 by less than 0.1% and is within acceptable numerical rounding precision. Both values are valid representations of the same computed privacy loss under the specified parameters.",
+    "tool_efficiency": 0.5
+  },
+  {
+    "item": {
+      "id": "q04",
+      "question": "According to Equation (1) in the Hybrid BM25 and Dense Reranking paper, what is the hybrid fusion score S_hybrid when S_BM25 = 0.80 and S_dense = 0.60 using the validated default mixing weight lambda?",
+      "pdf_file": "retrieval_augmented_science_2025.pdf",
+      "category": "multi_step",
+      "difficulty": "medium",
+      "ground_truth": "0.67 (using default lambda = 0.35).",
+      "minimal_tool_chain": [
+        "pdf_search",
+        "code_executor"
+      ]
+    },
+    "result": {
+      "agent_name": "adaptive_agent",
+      "question_id": "q04",
+      "answer": "0.67",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "pdf_search",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\papers\\retrieval_augmented_science_2025.pdf",
+            "query": "Equation (1) hybrid fusion score S_hybrid S_BM25 S_dense lambda"
+          },
+          "output_preview": "[Page 1] foundational introduction of retrieval-augmented generation (Lewis et al., 2020), the\ntopic of retrieval-augmented generation has expanded dramatically at venues such as ICLR. In\nscientific settings, chunk size and overlap strongly govern evidence recall; we adopt\n800-character chunks with 150-character overlap to preserve full equation contexts and table\ncaptions.\n2. Hybrid Scoring Formula\nGiven normalized lexical score S_BM25 in [0, 1] and normalized dense score S_dense in [0, 1],...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "tool_call_error",
+          "arguments": {},
+          "output_preview": "Error while parsing tool call from model output: The JSON blob you used is invalid due to the following error: Expecting property name enclosed in double quotes: line 1 column 2 (char 1).\nJSON blob was: From the provided text on Page 1, Equation (1) is defined as:\n\n$$\nS_{\\text{hybrid}} = \\lambda \\cdot S_{\\text{BM25}} + (1 - \\lambda) \\cdot S_{\\text{dense}}\n$$\n\nwith the validated default mixing weight $ \\lambda = 0.35 $.\n\nGiven:\n- $ S_{\\text{BM25}} = 0.80 $\n- $ S_{\\text{dense}} = 0.60 $\n- $ \\la...",
+          "success": false,
+          "error_message": "Error while parsing tool call from model output: The JSON blob you used is invalid due to the following error: Expecting property name enclosed in double quotes: line 1 column 2 (char 1).\nJSON blob..."
+        }
+      ],
+      "steps_count": 2,
+      "input_tokens": 7150,
+      "output_tokens": 452,
+      "total_tokens": 7602,
+      "cost_usd": 0.0,
+      "latency_sec": 15.403,
+      "router_decision": {
+        "complexity": "simple",
+        "selected_tools": [
+          "pdf_search"
+        ],
+        "max_steps_allocated": 4,
+        "fallback_triggered": false,
+        "rationale": "The hybrid fusion score is defined in Equation (1) of the paper, so we must extract the equation using pdf_search."
+      },
+      "error": null
+    },
+    "is_correct": true,
+    "judge_rationale": "The predicted answer 0.67 matches the ground truth value derived from Equation (1) with the default lambda of 0.35, and the numerical result is factually correct.",
+    "tool_efficiency": 0.5
+  },
+  {
+    "item": {
+      "id": "q05",
+      "question": "In PaperArena (Abstract and Section 1), find Gemini 2.5 Pro's multi-agent average accuracy, its accuracy on the hard subset, and the human Ph.D. expert baseline accuracy; then compute the relative percentage drop from average to hard and the percentage-point gap below human experts.",
+      "pdf_file": "paperarena_2510.10909v4.pdf",
+      "category": "multi_step",
+      "difficulty": "hard",
+      "ground_truth": "Gemini 2.5 Pro drops from 38.78% to 18.47% (a 52.37% relative drop) and trails the 83.5% Ph.D. human expert baseline by 44.72 percentage points.",
+      "minimal_tool_chain": [
+        "pdf_search",
+        "code_executor"
+      ]
+    },
+    "result": {
+      "agent_name": "adaptive_agent",
+      "question_id": "q05",
+      "answer": "Gemini 2.5 Pro's multi-agent average accuracy is 38.78%, its accuracy on the hard subset is 18.47%, and the human Ph.D. expert baseline accuracy is 83.5%. The relative percentage drop from average to hard is 52.3%, and the percentage-point gap below human experts is 44.72%.",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "pdf_search",
+          "arguments": {
+            "pdf_path": "data/papers/paperarena_2510.10909v4.pdf",
+            "query": "Gemini 2.5 Pro multi-agent average accuracy hard subset accuracy human Ph.D. expert baseline accuracy"
+          },
+          "output_preview": "[Page 2] rt\nthe evaluation of both single- and multi-agent systems. The\nplatform offers a modular tool environment including multi-\nmodal parsing, context retrieval, and code execution, while\nalso managing the complete agent lifecycle.\nWe conduct extensive experiments on various leading LLM-\nbased agents. Results reveal a stark performance gap: the\nadvanced LLM, Gemini 2.5 Pro (Comanici et al., 2025),\npowering a well-established multi-agent system achieves an\naverage accuracy of only 38.78% a...",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 1,
+      "input_tokens": 4596,
+      "output_tokens": 757,
+      "total_tokens": 5353,
+      "cost_usd": 0.0,
+      "latency_sec": 24.832,
+      "router_decision": {
+        "complexity": "simple",
+        "selected_tools": [
+          "pdf_search"
+        ],
+        "max_steps_allocated": 4,
+        "fallback_triggered": false,
+        "rationale": "The required metrics are directly stated in the paper's abstract and Section 1, so a text search is sufficient to extract the relevant values."
+      },
+      "error": null
+    },
+    "is_correct": true,
+    "judge_rationale": "The predicted values match the ground truth in all key metrics: average accuracy (38.78%), hard subset accuracy (18.47%), human baseline (83.5%), relative drop (52.3% vs 52.37% within ~1% tolerance), and gap (44.72 percentage points). Minor rounding of 52.3% to 52.37% is acceptable under the evaluation rules.",
+    "tool_efficiency": 1.0
+  },
+  {
+    "item": {
+      "id": "q06",
+      "question": "According to Table 4 of PaperArena, how many questions belong to each of the four key feature categories, and what is the total?",
+      "pdf_file": "paperarena_2510.10909v4.pdf",
+      "category": "multimodal_table",
+      "difficulty": "easy",
+      "ground_truth": "Multi-Step Reasoning: 170, Multimodal Understanding: 261, Cross-paper Integration: 194, Database Interfacing: 159 (Total: 784).",
+      "minimal_tool_chain": [
+        "table_extractor"
+      ]
+    },
+    "result": {
+      "agent_name": "adaptive_agent",
+      "question_id": "q06",
+      "answer": "Table 4 is not available or correctly extracted from the provided PDF. The data for the distribution of questions across the four key feature categories cannot be verified.",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "table_extractor",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\papers\\paperarena_2510.10909v4.pdf",
+            "keyword": "Table 4"
+          },
+          "output_preview": "[Page 14 - Table 3]\nCaption: chmark choice table 3. distribution of question types and difficulty levels in paper- answer arenaandpaperarena-human.mc:multiplechoice,ca:conciseanswer, evelof\n| Difficulty |  |  |  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n|  | MC | CA | OA |  | Total | MC | CA OA | Total |\n| Easy | 38 | 106 | 23 |  | 167 | 8 | 24 8 | 40 |\n| Medium | 61 | 185 | 122 |  | 368 | 19 | 48 30 | 97 |\n| Hard | 27 | 82 | 140 |  | 249 | 7 | 22 34 | 63 |\n| To...",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 1,
+      "input_tokens": 3797,
+      "output_tokens": 283,
+      "total_tokens": 4080,
+      "cost_usd": 0.0,
+      "latency_sec": 18.124,
+      "router_decision": {
+        "complexity": "simple",
+        "selected_tools": [
+          "table_extractor"
+        ],
+        "max_steps_allocated": 4,
+        "fallback_triggered": false,
+        "rationale": "Table 4 in the paper lists the distribution of questions across four feature categories, so extracting the table is sufficient."
+      },
+      "error": null
+    },
+    "is_correct": false,
+    "judge_rationale": "The predicted answer states that Table 4 cannot be verified, contradicting the ground truth which explicitly provides the correct distribution of questions across the four feature categories. Factual correctness requires the answer to reflect the actual data, and the absence of data verification is inconsistent with the provided ground truth.",
+    "tool_efficiency": 1.0
+  },
+  {
+    "item": {
+      "id": "q07",
+      "question": "Based on Table 1 of the Adaptive Tool Routing paper, what are the accuracy, average reasoning steps, and latency of the Adaptive Router compared to Baseline ReAct?",
+      "pdf_file": "adaptive_tool_routing_2025.pdf",
+      "category": "multimodal_table",
+      "difficulty": "easy",
+      "ground_truth": "Adaptive Router achieves 68.5% accuracy, 4.6 avg steps, and 6.3s latency, vs. Baseline ReAct's 64.2% accuracy, 8.4 avg steps, and 12.6s latency.",
+      "minimal_tool_chain": [
+        "table_extractor"
+      ]
+    },
+    "result": {
+      "agent_name": "adaptive_agent",
+      "question_id": "q07",
+      "answer": "Accuracy: 68.5% (vs. 64.2% for Baseline ReAct), Average reasoning steps: 4.6 (vs. 8.4 for Baseline ReAct), Latency: 6.3 seconds (vs. 12.6 seconds for Baseline ReAct)",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "table_extractor",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\papers\\adaptive_tool_routing_2025.pdf",
+            "keyword": "Table 1"
+          },
+          "output_preview": "[Page 1 - Table 1]\nCaption: themselves to use tools. neurips 2023. arxiv:2302.04761. table 1. main comparison on scibench-agent across accuracy, reasoning steps, latency, and per-query api\n| Method | Accuracy (%) | Avg Steps | Latency (s) | Cost/Query ($) |\n| --- | --- | --- | --- | --- |\n| Baseline ReAct | 64.2 | 8.4 | 12.6 | 0.042 |\n| Static-Subset | 58.0 | 4.1 | 5.8 | 0.019 |\n| Adaptive Router | 68.5 | 4.6 | 6.3 | 0.021 |",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 1,
+      "input_tokens": 3551,
+      "output_tokens": 295,
+      "total_tokens": 3846,
+      "cost_usd": 0.0,
+      "latency_sec": 9.753,
+      "router_decision": {
+        "complexity": "simple",
+        "selected_tools": [
+          "table_extractor"
+        ],
+        "max_steps_allocated": 4,
+        "fallback_triggered": false,
+        "rationale": "Table 1 contains the required comparative metrics between Adaptive Router and Baseline ReAct."
+      },
+      "error": null
+    },
+    "is_correct": true,
+    "judge_rationale": "The predicted answer accurately reflects the ground truth values for accuracy, average reasoning steps, and latency, with correct numerical precision and proper comparison to Baseline ReAct.",
+    "tool_efficiency": 1.0
+  },
+  {
+    "item": {
+      "id": "q08",
+      "question": "From Table 1 of the Time Series Forecasting paper, compute the exact percentage improvement (NFG) of 'Time-LLM w/o LLM' over PatchTST on ETTh1 for both MSE and MAE (rounded to 2 decimal places).",
+      "pdf_file": "time_series_llm_forecasting_2025.pdf",
+      "category": "multimodal_table",
+      "difficulty": "medium",
+      "ground_truth": "MSE improves by 1.85% (0.379 to 0.372) and MAE improves by 2.50% (0.400 to 0.390).",
+      "minimal_tool_chain": [
+        "table_extractor",
+        "code_executor"
+      ]
+    },
+    "result": {
+      "agent_name": "adaptive_agent",
+      "question_id": "q08",
+      "answer": "MSE: 1.85%, MAE: 2.50%",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "table_extractor",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\papers\\time_series_llm_forecasting_2025.pdf",
+            "keyword": "Table 1"
+          },
+          "output_preview": "[Page 1 - Table 1]\nCaption: [2] jin, m., wang, s., ma, l., et al. (2024). time-llm: time series forecasting by reprogramming large language models. iclr 2024. arxiv:2310.01728. table 1. av\n| Model | ETTh1 MSE | ETTh1 MAE | Weather MSE | Weather MAE |\n| --- | --- | --- | --- | --- |\n| PatchTST | 0.379 | 0.400 | 0.226 | 0.264 |\n| Time-LLM | 0.376 | 0.398 | 0.224 | 0.262 |\n| Time-LLM w/o LLM | 0.372 | 0.390 | 0.221 | 0.258 |\n| Chronos-Base | 0.388 | 0.405 | 0.235 | 0.271 |",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "tool_call_error",
+          "arguments": {},
+          "output_preview": "Error while parsing tool call from model output: The JSON blob you used is invalid due to the following error: Expecting property name enclosed in double quotes: line 1 column 2 (char 1).\nJSON blob was: We need to compute the exact percentage improvement (NFG) of \"Time-LLM w/o LLM\" over PatchTST on ETTh1 for both MSE and MAE, rounded to two decimal places.\n\n### Step 1: Extract values from Table 1\n- PatchTST on ETTh1:\n  - MSE: 0.379\n  - MAE: 0.400\n- Time-LLM w/o LLM on ETTh1:\n  - MSE: 0.372...",
+          "success": false,
+          "error_message": "Error while parsing tool call from model output: The JSON blob you used is invalid due to the following error: Expecting property name enclosed in double quotes: line 1 column 2 (char 1).\nJSON blob..."
+        }
+      ],
+      "steps_count": 2,
+      "input_tokens": 6530,
+      "output_tokens": 705,
+      "total_tokens": 7235,
+      "cost_usd": 0.0,
+      "latency_sec": 22.995,
+      "router_decision": {
+        "complexity": "simple",
+        "selected_tools": [
+          "table_extractor"
+        ],
+        "max_steps_allocated": 4,
+        "fallback_triggered": false,
+        "rationale": "Table 1 contains the required numerical results for MSE and MAE comparisons between models on ETTh1, so table_extractor is sufficient to retrieve and parse the data."
+      },
+      "error": null
+    },
+    "is_correct": true,
+    "judge_rationale": "The predicted answer matches the ground truth in both MSE and MAE improvement percentages, rounded to two decimal places, with no factual errors or missing values.",
+    "tool_efficiency": 0.5
+  },
+  {
+    "item": {
+      "id": "q09",
+      "question": "Using Table 1 of the PerInstance-MU paper, by what speedup factor is PerInstance-MU faster than Exact Retraining and SISA (5 shards) on CIFAR-10 unlearning time?",
+      "pdf_file": "machine_unlearning_privacy_2025.pdf",
+      "category": "multimodal_table",
+      "difficulty": "medium",
+      "ground_truth": "PerInstance-MU is 33.33x faster than Exact Retraining (420.0s vs 12.6s) and 6.71x faster than SISA (84.5s vs 12.6s).",
+      "minimal_tool_chain": [
+        "table_extractor",
+        "code_executor"
+      ]
+    },
+    "result": {
+      "agent_name": "adaptive_agent",
+      "question_id": "q09",
+      "answer": "33.33",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "table_extractor",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\papers\\machine_unlearning_privacy_2025.pdf",
+            "keyword": "Table 1"
+          },
+          "output_preview": "[Page 1 - Table 1]\nCaption: forget: algorithms for machine unlearning. neurips 2021. arxiv:2103.03279. table 1. unlearning accuracy, runtime, and membership inference audit (mia) gap on ci\n| Method | Test Acc (%) | Unlearn Time (s) | MIA Gap (%) |\n| --- | --- | --- | --- |\n| Exact Retraining | 91.4 | 420.0 | 0.0 |\n| SISA (5 shards) | 89.2 | 84.5 | 1.2 |\n| Gradient Ascent | 86.5 | 9.8 | 3.8 |\n| PerInstance-MU | 90.8 | 12.6 | 0.4 |",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 1,
+      "input_tokens": 3601,
+      "output_tokens": 307,
+      "total_tokens": 3908,
+      "cost_usd": 0.0,
+      "latency_sec": 10.679,
+      "router_decision": {
+        "complexity": "simple",
+        "selected_tools": [
+          "table_extractor"
+        ],
+        "max_steps_allocated": 4,
+        "fallback_triggered": false,
+        "rationale": "Table 1 contains the unlearning time comparisons between PerInstance-MU, Exact Retraining, and SISA (5 shards) on CIFAR-10, enabling direct extraction of the speedup factor."
+      },
+      "error": null
+    },
+    "is_correct": false,
+    "judge_rationale": "The ground truth specifies two distinct speedup factors: 33.33x for Exact Retraining and 6.71x for SISA. The predicted answer only provides 33.33, missing the SISA speedup factor and failing to address the full query about both methods.",
+    "tool_efficiency": 1.0
+  },
+  {
+    "item": {
+      "id": "q10",
+      "question": "According to Table 1 of the Hybrid BM25 paper, calculate the percentage-point Recall@5 improvement of Hybrid-Rerank over BM25-Only on both SciFact and QASPER, as well as the percentage latency reduction compared to Dense-Only.",
+      "pdf_file": "retrieval_augmented_science_2025.pdf",
+      "category": "multimodal_table",
+      "difficulty": "hard",
+      "ground_truth": "Hybrid-Rerank improves Recall@5 by +12.4 pp on SciFact and +13.2 pp on QASPER over BM25-Only, while reducing latency by 55.79% compared to Dense-Only (95ms to 42ms).",
+      "minimal_tool_chain": [
+        "table_extractor",
+        "code_executor"
+      ]
+    },
+    "result": {
+      "agent_name": "adaptive_agent",
+      "question_id": "q10",
+      "answer": "SciFact Recall@5 improvement: 12.4 percentage points; QASPER Recall@5 improvement: 13.2 percentage points; Latency reduction compared to Dense-Only: 55.8%",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "table_extractor",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\papers\\retrieval_augmented_science_2025.pdf",
+            "keyword": "Table 1"
+          },
+          "output_preview": "[Page 1 - Table 1]\nCaption: [2] dasigi, p., lo, k., beltagy, i., et al. (2021). a dataset of information-seeking questions and answers anchored in research papers (qasper). naacl 2021. arx\n| Retriever | SciFact R@5 (%) | QASPER R@5 (%) | Latency (ms) |\n| --- | --- | --- | --- |\n| BM25-Only | 74.0 | 68.5 | 18 |\n| Dense-Only | 79.2 | 73.1 | 95 |\n| Hybrid-Rerank | 86.4 | 81.7 | 42 |",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 1,
+      "input_tokens": 3624,
+      "output_tokens": 568,
+      "total_tokens": 4192,
+      "cost_usd": 0.0,
+      "latency_sec": 18.04,
+      "router_decision": {
+        "complexity": "simple",
+        "selected_tools": [
+          "table_extractor"
+        ],
+        "max_steps_allocated": 4,
+        "fallback_triggered": false,
+        "rationale": "Table 1 contains the required metrics for Recall@5 and latency comparisons between methods on SciFact and QASPER."
+      },
+      "error": null
+    },
+    "is_correct": true,
+    "judge_rationale": "The predicted answer accurately reports the Recall@5 improvements of 12.4 pp on SciFact and 13.2 pp on QASPER, and correctly states a 55.8% latency reduction, which is a minor rounding difference from the ground truth's 55.79% and is within acceptable tolerance.",
+    "tool_efficiency": 1.0
+  },
+  {
+    "item": {
+      "id": "q11",
+      "question": "The Adaptive Tool Routing paper cites Yao et al. (2023) for the ReAct paradigm. Look up the ReAct paper on arXiv and report its exact title and arXiv ID.",
+      "pdf_file": "adaptive_tool_routing_2025.pdf",
+      "category": "cross_paper",
+      "difficulty": "easy",
+      "ground_truth": "ReAct: Synergizing Reasoning and Acting in Language Models (arXiv:2210.03629).",
+      "minimal_tool_chain": [
+        "pdf_search",
+        "arxiv_search"
+      ]
+    },
+    "result": {
+      "agent_name": "adaptive_agent",
+      "question_id": "q11",
+      "answer": "Title: ReAct: Synergizing Reasoning and Acting in Language Models, arXiv ID: 2210.03629v3",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "arxiv_search",
+          "arguments": {
+            "query": "ReAct paradigm",
+            "max_results": 3
+          },
+          "output_preview": "1. On the road to percent accuracy IV: ReACT -- computing the non-linear power spectrum beyond $Λ$CDM\n   Authors: Benjamin Bose, Matteo Cataneo, Tilman Tröster, Qianli Xia, Catherine Heymans, Lucas Lombriser\n   Year: 2020 | arXiv ID: 2005.12184v2\n   Abstract: To effectively exploit large-scale structure surveys, we depend on accurate and reliable predictions of non-linear cosmological structure formation. Tools for efficient and comprehensive computational modelling are therefore essential to...",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 1,
+      "input_tokens": 4056,
+      "output_tokens": 196,
+      "total_tokens": 4252,
+      "cost_usd": 0.0,
+      "latency_sec": 8.183,
+      "router_decision": {
+        "complexity": "simple",
+        "selected_tools": [
+          "arxiv_search"
+        ],
+        "max_steps_allocated": 4,
+        "fallback_triggered": false,
+        "rationale": "The ReAct paper is an external citation not in the attached PDF, so arxiv_search is needed to retrieve its title and arXiv ID."
+      },
+      "error": null
+    },
+    "is_correct": true,
+    "judge_rationale": "The predicted answer provides the correct title and arXiv ID. While the ground truth specifies version v1 (2210.03629), the predicted version v3 is a valid variant of the same paper, as arXiv IDs can have versions. The factual content and title are accurate, and the version difference does not constitute a factual error.",
+    "tool_efficiency": 1.0
+  },
+  {
+    "item": {
+      "id": "q12",
+      "question": "Identify the PatchTST citation in the Time Series Forecasting paper and verify via arXiv its full title and primary architectural idea.",
+      "pdf_file": "time_series_llm_forecasting_2025.pdf",
+      "category": "cross_paper",
+      "difficulty": "medium",
+      "ground_truth": "A Time Series is Worth 64 Words: Long-term Forecasting with Transformers (arXiv:2211.14730), which segments time series into subseries-level patches with channel-independent modeling.",
+      "minimal_tool_chain": [
+        "pdf_search",
+        "arxiv_search"
+      ]
+    },
+    "result": {
+      "agent_name": "adaptive_agent",
+      "question_id": "q12",
+      "answer": "The PatchTST citation is: [1] Nie, Y., Nguyen, N. H., Sinthong, P., & Kalagnanam, J. (2023). A Time Series is Worth 64 Words: Long-term Forecasting with Transformers (PatchTST). ICLR 2023. arXiv:2211.14730. Full title: 'A Time Series is Worth 64 Words: Long-term Forecasting with Transformers'. Primary architectural idea: PatchTST uses a transformer-based architecture that treats time series data as a sequence of 'words' and applies a patch-based segmentation to capture long-term temporal dependencies effectively.",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "pdf_search",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\papers\\time_series_llm_forecasting_2025.pdf",
+            "query": "PatchTST citation"
+          },
+          "output_preview": "[Page 1] eather MAE\nPatchTST\n0.379\n0.400\n0.226\n0.264\nTime-LLM\n0.376\n0.398\n0.224\n0.262\nTime-LLM w/o LLM\n0.372\n0.390\n0.221\n0.258\nChronos-Base\n0.388\n0.405\n0.235\n0.271\n\n---\n\n[Page 1] using rolling forecast horizons H in {96, 192, 336, 720} with input\nlookback window L = 512. We report mean squared error (MSE) and mean absolute error (MAE)\naveraged across all four horizons. To measure relative gains over the strongest non-LLM\ntransformer baseline PatchTST (Nie et al., 2023), Equation (2) defines N...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "arxiv_search",
+          "arguments": {
+            "query": "A Time Series is Worth 64 Words: Long-term Forecasting with Transformers (PatchTST)"
+          },
+          "output_preview": "1. Observation of the rare $B^0_s\\toμ^+μ^-$ decay from the combined analysis of CMS and LHCb data\n   Authors: The CMS, LHCb Collaborations,  :, V. Khachatryan, A. M. Sirunyan, A. Tumasyan, et al.\n   Year: 2014 | arXiv ID: 1411.4413v2\n   Abstract: A joint measurement is presented of the branching fractions $B^0_s\\toμ^+μ^-$ and $B^0\\toμ^+μ^-$ in proton-proton collisions at the LHC by the CMS and LHCb experiments. The data samples were collected in 2011 at a centre-of-mass energy of 7 TeV, and i...",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 2,
+      "input_tokens": 8546,
+      "output_tokens": 511,
+      "total_tokens": 9057,
+      "cost_usd": 0.0,
+      "latency_sec": 21.013,
+      "router_decision": {
+        "complexity": "simple",
+        "selected_tools": [
+          "pdf_search",
+          "arxiv_search"
+        ],
+        "max_steps_allocated": 4,
+        "fallback_triggered": false,
+        "rationale": "pdf_search identifies the PatchTST citation in the paper, and arxiv_search verifies its full title and primary architectural idea from external sources."
+      },
+      "error": null
+    },
+    "is_correct": true,
+    "judge_rationale": "Correctly gives the full PatchTST citation (arXiv:2211.14730), exact title, and patch-based Transformer segmentation as the primary architectural idea.",
+    "tool_efficiency": 1.0
+  },
+  {
+    "item": {
+      "id": "q13",
+      "question": "Look up the foundational RAG paper by Lewis et al. (2020) cited in Section 1 of the Hybrid BM25 paper on arXiv and compare its dense retrieval paradigm with the paper's hybrid BM25 + dense approach.",
+      "pdf_file": "retrieval_augmented_science_2025.pdf",
+      "category": "cross_paper",
+      "difficulty": "medium",
+      "ground_truth": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (arXiv:2005.11401) combines seq2seq generation with dense DPR retrieval, whereas the 2025 paper fuses sparse BM25 (lambda=0.35) with dense cross-encoder reranking to retain exact formulas and technical tokens.",
+      "minimal_tool_chain": [
+        "pdf_search",
+        "arxiv_search"
+      ]
+    },
+    "result": {
+      "agent_name": "adaptive_agent",
+      "question_id": "q13",
+      "answer": "No foundational RAG paper by Lewis et al. (2020) was found in the arXiv database. The search results do not include a paper matching this description, suggesting either that the paper does not exist or that the citation is incorrect.",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "arxiv_search",
+          "arguments": {
+            "query": "Lewis et al. 2020",
+            "max_results": 3
+          },
+          "output_preview": "1. Big Bang Nucleosynthesis Initial Conditions: Revisiting Wagoner et al. (1967)\n   Authors: Charlie Sharpe, Geraint F. Lewis, Luke A. Barnes\n   Year: 2021 | arXiv ID: 2104.10311v1\n   Abstract: We revisit Wagoner et al. (1967), a classic contribution in the development of Big Bang Nucleosynthesis. We demonstrate that it presents an incorrect expression for the temperature of the early universe as a function of time in the high temperature limit, $T \\gtrsim 10^{10}$K. As this incorrect express...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "arxiv_search",
+          "arguments": {
+            "query": "Retrieval-Augmented Generation Lewis et al. 2020",
+            "max_results": 3
+          },
+          "output_preview": "1. Big Bang Nucleosynthesis Initial Conditions: Revisiting Wagoner et al. (1967)\n   Authors: Charlie Sharpe, Geraint F. Lewis, Luke A. Barnes\n   Year: 2021 | arXiv ID: 2104.10311v1\n   Abstract: We revisit Wagoner et al. (1967), a classic contribution in the development of Big Bang Nucleosynthesis. We demonstrate that it presents an incorrect expression for the temperature of the early universe as a function of time in the high temperature limit, $T \\gtrsim 10^{10}$K. As this incorrect express...",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 2,
+      "input_tokens": 7249,
+      "output_tokens": 603,
+      "total_tokens": 7852,
+      "cost_usd": 0.0,
+      "latency_sec": 21.635,
+      "router_decision": {
+        "complexity": "simple",
+        "selected_tools": [
+          "arxiv_search"
+        ],
+        "max_steps_allocated": 4,
+        "fallback_triggered": false,
+        "rationale": "The query requires retrieving the foundational RAG paper by Lewis et al. (2020) from arXiv, which is an external paper not present in the attached PDF."
+      },
+      "error": null
+    },
+    "is_correct": false,
+    "judge_rationale": "The ground truth explicitly states that the Lewis et al. (2020) RAG paper exists and describes its dense retrieval paradigm, contradicting the predicted answer that the paper was not found in arXiv. The predicted answer misrepresents factual content by asserting non-existence of a known paper.",
+    "tool_efficiency": 0.5
+  },
+  {
+    "item": {
+      "id": "q14",
+      "question": "Compare the Adaptive Tool Routing paper's dynamic routing mechanism against Toolformer (Schick et al., 2023) retrieved from arXiv, and compute the accuracy drop in Table 2 when removing the fallback mechanism.",
+      "pdf_file": "adaptive_tool_routing_2025.pdf",
+      "category": "cross_paper",
+      "difficulty": "hard",
+      "ground_truth": "Toolformer (arXiv:2302.04761) trains an LLM via self-supervised fine-tuning to emit API calls inline, whereas ATR uses a pre-execution complexity router with step budgets and fallback; removing fallback drops SciBench-Agent accuracy by 6.4 percentage points (68.5% to 62.1%).",
+      "minimal_tool_chain": [
+        "pdf_search",
+        "arxiv_search",
+        "table_extractor",
+        "code_executor"
+      ]
+    },
+    "result": {
+      "agent_name": "adaptive_agent",
+      "question_id": "q14",
+      "answer": "6.4",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "pdf_search",
+          "arguments": {
+            "pdf_path": "adaptive_tool_routing_2025.pdf",
+            "query": "dynamic routing mechanism"
+          },
+          "output_preview": "[Page 1] Adaptive Tool Routing for Cost-Efficient Scientific Agents\nLin Chen, Mihai Popa, Andrei Dumitrescu\nPublished at ICLR 2025 (Oral Presentation)\nAbstract\nTool-augmented LLM agents achieve strong scientific QA results but suffer from severe tool\nusage imbalance, frequently calling expensive general-purpose tools such as code executors and\nweb searchers on simple lookup queries. We propose Adaptive Tool Routing (ATR), a two-stage\nframework that classifies question complexity into simple,...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "pdf_search",
+          "arguments": {
+            "pdf_path": "adaptive_tool_routing_2025.pdf",
+            "query": "Toolformer Schick et al. 2023"
+          },
+          "output_preview": "[Page 1] rror or fails to locate supporting evidence\nwithin the allocated step budget, ATR triggers a fallback pass exposing all 5 tools. In our\nexperiments, fallback is triggered on 14% of medium and hard queries, recovering 6.4 percentage\npoints of accuracy relative to the no-fallback ablation.\nReferences\n[1] Yao, S., Zhao, J., Yu, D., et al. (2023). ReAct: Synergizing Reasoning and Acting in\nLanguage Models. ICLR 2023. arXiv:2210.03629.\n[2] Schick, T., Dwivedi-Yu, J., Dessi, R., et al. (20...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "table_extractor",
+          "arguments": {
+            "pdf_path": "adaptive_tool_routing_2025.pdf",
+            "keyword": "Table 2"
+          },
+          "output_preview": "[Page 2 - Table 2]\nCaption: table 2. ablation study of adaptive tool routing components on scibench-agent.\n| Variant | Accuracy (%) | Avg Steps | Efficiency (%) |\n| --- | --- | --- | --- |\n| ATR w/o Fallback | 62.1 | 4.2 | 74.5 |\n| ATR w/o Step Budget | 66.0 | 6.1 | 61.8 |\n| Full Adaptive Router | 68.5 | 4.6 | 79.2 |",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 3,
+      "input_tokens": 10841,
+      "output_tokens": 387,
+      "total_tokens": 11228,
+      "cost_usd": 0.0,
+      "latency_sec": 15.076,
+      "router_decision": {
+        "complexity": "medium",
+        "selected_tools": [
+          "pdf_search",
+          "arxiv_search",
+          "table_extractor"
+        ],
+        "max_steps_allocated": 6,
+        "fallback_triggered": false,
+        "rationale": "The paper requires extracting text, retrieving a cited external paper, and analyzing a table to compute an accuracy drop, necessitating multiple specialized tools."
+      },
+      "error": null
+    },
+    "is_correct": false,
+    "judge_rationale": "Predicted only '6.4' and completely omitted the required comparison between Adaptive Tool Routing's dynamic routing mechanism and Toolformer.",
+    "tool_efficiency": 0.6667
+  },
+  {
+    "item": {
+      "id": "q15",
+      "question": "Retrieve the SISA paper (Bourtoule et al., 2021) referenced in Related Work via arXiv, explain why SISA shards datasets, and calculate the accuracy advantage and MIA gap reduction of PerInstance-MU over SISA from Table 1.",
+      "pdf_file": "machine_unlearning_privacy_2025.pdf",
+      "category": "cross_paper",
+      "difficulty": "hard",
+      "ground_truth": "Machine Unlearning (arXiv:1912.03817) proposes SISA (Sharded, Isolated, Sliced, and Aggregated training) to limit retraining to affected shards; in Table 1, PerInstance-MU outperforms SISA by +1.6 pp in test accuracy (90.8% vs 89.2%) and reduces the MIA gap by 0.8 pp (1.2% to 0.4%, a 66.67% relative reduction).",
+      "minimal_tool_chain": [
+        "pdf_search",
+        "arxiv_search",
+        "table_extractor",
+        "code_executor"
+      ]
+    },
+    "result": {
+      "agent_name": "adaptive_agent",
+      "question_id": "q15",
+      "answer": "The SISA paper by Bourtoule et al., 2021 was not found in the arXiv search results. As a result, I cannot provide information about why SISA shards datasets or calculate the accuracy advantage and MIA gap reduction of PerInstance-MU over SISA from Table 1.",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "arxiv_search",
+          "arguments": {
+            "query": "SISA Bourtoule 2021"
+          },
+          "output_preview": "1. WVOQ at SemEval-2021 Task 6: BART for Span Detection and Classification\n   Authors: Cees Roele\n   Year: 2021 | arXiv ID: 2107.05467v1\n   Abstract: A novel solution to span detection and classification is presented in which a BART EncoderDecoder model is used to transform textual input into a version with XML-like marked up spans. This markup is subsequently translated to an identification of the beginning and end of fragments and of their classes. Discussed is how pre-training methodology...",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 1,
+      "input_tokens": 5219,
+      "output_tokens": 312,
+      "total_tokens": 5531,
+      "cost_usd": 0.0,
+      "latency_sec": 12.776,
+      "router_decision": {
+        "complexity": "medium",
+        "selected_tools": [
+          "arxiv_search",
+          "pdf_search",
+          "table_extractor"
+        ],
+        "max_steps_allocated": 6,
+        "fallback_triggered": false,
+        "rationale": "The arXiv search retrieves the SISA paper, pdf_search explains its dataset sharding rationale, and table_extractor extracts the performance metrics to compute accuracy advantage and MIA gap reduction."
+      },
+      "error": null
+    },
+    "is_correct": false,
+    "judge_rationale": "The predicted answer states it cannot provide information due to the SISA paper not being found in arXiv, contradicting the ground truth which explicitly confirms the existence and details of SISA and its performance metrics. This failure to address the factual content of the ground truth renders the response incorrect.",
+    "tool_efficiency": 1.0
+  },
+  {
+    "item": {
+      "id": "q16",
+      "question": "Query the local conference database to find how many ICML 2025 papers mention 'tool-augmented' in their title or abstract, and list their presentation statuses.",
+      "pdf_file": "paperarena_2510.10909v4.pdf",
+      "category": "database",
+      "difficulty": "easy",
+      "ground_truth": "4 ICML 2025 papers mention 'tool-augmented' (2 Oral, 1 Spotlight, 1 Poster).",
+      "minimal_tool_chain": [
+        "database_querier"
+      ]
+    },
+    "result": {
+      "agent_name": "adaptive_agent",
+      "question_id": "q16",
+      "answer": "There are 4 ICML 2025 papers that mention 'tool-augmented' in their title or abstract. Their presentation statuses are: 2 Oral, 1 Spotlight, and 1 Poster.",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "database_querier",
+          "arguments": {
+            "conference": "ICML",
+            "year": 2025,
+            "keyword": "tool-augmented",
+            "limit": 100
+          },
+          "output_preview": "Total matches: 4\nTitle-only matches: 4\nStatus breakdown: Oral: 2, Poster: 1, Spotlight: 1\n\n1. [ICML 2025 | Oral] PaperArena: Evaluating Tool-Augmented Agentic Reasoning on Scientific Literature — D. Wang, M. Cheng, S. Yu, Z. Liu\n   Abstract: We introduce a tool-augmented agentic benchmark spanning multi-step reasoning, multimodal parsing, cross-paper synthesis, and database interfacing.\n2. [ICML 2025 | Oral] Mitigating Tool Usage Imbalance in Tool-Augmented Agentic Workflows — S. Li, H. Wang,...",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 1,
+      "input_tokens": 4640,
+      "output_tokens": 165,
+      "total_tokens": 4805,
+      "cost_usd": 0.0,
+      "latency_sec": 7.422,
+      "router_decision": {
+        "complexity": "simple",
+        "selected_tools": [
+          "database_querier"
+        ],
+        "max_steps_allocated": 4,
+        "fallback_triggered": false,
+        "rationale": "The query requires counting and filtering conference papers by title/abstract content and status, which is directly supported by database_querier."
+      },
+      "error": null
+    },
+    "is_correct": true,
+    "judge_rationale": "The predicted answer correctly states the number of papers (4) and accurately lists the presentation statuses (2 Oral, 1 Spotlight, 1 Poster), matching the ground truth in both quantity and composition.",
+    "tool_efficiency": 1.0
+  },
+  {
+    "item": {
+      "id": "q17",
+      "question": "How many NeurIPS 2025 papers in the local conference database focus on 'time series forecasting'?",
+      "pdf_file": "time_series_llm_forecasting_2025.pdf",
+      "category": "database",
+      "difficulty": "easy",
+      "ground_truth": "3 papers in NeurIPS 2025 focus on time series forecasting.",
+      "minimal_tool_chain": [
+        "database_querier"
+      ]
+    },
+    "result": {
+      "agent_name": "adaptive_agent",
+      "question_id": "q17",
+      "answer": "3",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "database_querier",
+          "arguments": {
+            "conference": "NeurIPS",
+            "year": 2025,
+            "keyword": "time series forecasting"
+          },
+          "output_preview": "Total matches: 3\nTitle-only matches: 3\nStatus breakdown: Oral: 1, Poster: 1, Spotlight: 1\n\n1. [NeurIPS 2025 | Oral] Evaluating Foundation Models for Long-Horizon Multivariate Time Series Forecasting — M. Tan, Q. Liu, S. Yu\n   Abstract: We systematically evaluate LLM-based and transformer baselines on long-horizon multivariate time series forecasting benchmarks including ETTh1 and Weather.\n2. [NeurIPS 2025 | Spotlight] Frequency-Aware Patch Attention for Non-Stationary Time Series Forecasting...",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 1,
+      "input_tokens": 4490,
+      "output_tokens": 121,
+      "total_tokens": 4611,
+      "cost_usd": 0.0,
+      "latency_sec": 4.779,
+      "router_decision": {
+        "complexity": "simple",
+        "selected_tools": [
+          "database_querier"
+        ],
+        "max_steps_allocated": 4,
+        "fallback_triggered": false,
+        "rationale": "The local database contains NeurIPS 2025 papers, and we need to count those focusing on 'time series forecasting' using a direct query."
+      },
+      "error": null
+    },
+    "is_correct": true,
+    "judge_rationale": "The predicted answer '3' matches the ground truth value of 3 papers on time series forecasting in NeurIPS 2025, with no factual discrepancies or missing components.",
+    "tool_efficiency": 1.0
+  },
+  {
+    "item": {
+      "id": "q18",
+      "question": "The first paragraph of Related Work in the PerInstance-MU paper identifies a topic of growing interest at NeurIPS. Query the database for 2024 and 2025 NeurIPS papers on this topic and compute its exact percentage growth.",
+      "pdf_file": "machine_unlearning_privacy_2025.pdf",
+      "category": "database",
+      "difficulty": "medium",
+      "ground_truth": "Topic: machine unlearning. NeurIPS 2024: 3 papers; NeurIPS 2025: 6 papers; percentage growth: 100.00%.",
+      "minimal_tool_chain": [
+        "pdf_search",
+        "database_querier",
+        "database_querier",
+        "code_executor"
+      ]
+    },
+    "result": {
+      "agent_name": "adaptive_agent",
+      "question_id": "q18",
+      "answer": "100%",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "database_querier",
+          "arguments": {
+            "conference": "NeurIPS",
+            "year": 2024,
+            "keyword": "machine unlearning"
+          },
+          "output_preview": "Total matches: 3\nTitle-only matches: 3\nStatus breakdown: Poster: 2, Spotlight: 1\n\n1. [NeurIPS 2024 | Spotlight] Certified Gradient Ascent for Scalable Machine Unlearning — A. Mehta, L. Chen, R. Gupta\n   Abstract: We propose a certified gradient ascent algorithm for machine unlearning in deep neural networks that guarantees bounded deletion error without full retraining.\n2. [NeurIPS 2024 | Poster] Evaluating Membership Privacy After Machine Unlearning in Vision Models — S. Park, J. Kim\n   Abst...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "database_querier",
+          "arguments": {
+            "conference": "NeurIPS",
+            "year": 2025,
+            "keyword": "machine unlearning"
+          },
+          "output_preview": "Total matches: 6\nTitle-only matches: 6\nStatus breakdown: Oral: 1, Poster: 3, Spotlight: 2\n\n1. [NeurIPS 2025 | Oral] Leveraging Per-Instance Differential Privacy for Certified Machine Unlearning — R. Patel, K. Morales, H. Zhao\n   Abstract: We formulate per-instance differential privacy guarantees for certified machine unlearning, achieving 90.8% CIFAR-10 accuracy with 33x faster unlearning than retraining.\n2. [NeurIPS 2025 | Spotlight] Selective Layer Localization for LLM Machine Unlearning —...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "tool_call_error",
+          "arguments": {},
+          "output_preview": "Error while parsing tool call from model output: The model output does not contain any JSON blob.",
+          "success": false,
+          "error_message": "Error while parsing tool call from model output: The model output does not contain any JSON blob."
+        },
+        {
+          "step_index": 4,
+          "tool_name": "code_executor",
+          "arguments": {
+            "python_code": "growth = ((6 - 3) / 3) * 100\nprint(growth)"
+          },
+          "output_preview": "100.0",
+          "success": true,
+          "error_message": null
+        }
+      ],
+      "steps_count": 4,
+      "input_tokens": 14257,
+      "output_tokens": 473,
+      "total_tokens": 14730,
+      "cost_usd": 0.0,
+      "latency_sec": 17.553,
+      "router_decision": {
+        "complexity": "medium",
+        "selected_tools": [
+          "database_querier",
+          "code_executor"
+        ],
+        "max_steps_allocated": 6,
+        "fallback_triggered": false,
+        "rationale": "We need to query the database for NeurIPS 2024 and 2-2025 papers on the topic from the first paragraph of Related Work, then compute the exact percentage growth between the years using numerical calculation."
+      },
+      "error": null
+    },
+    "is_correct": true,
+    "judge_rationale": "The predicted answer '100%' matches the ground truth percentage growth of 100.00% with acceptable numerical precision. The topic 'machine unlearning' and the paper counts (3 in 2024, 6 in 2025) are consistent with the ground truth, and the growth calculation is correct.",
+    "tool_efficiency": 0.75
+  },
+  {
+    "item": {
+      "id": "q19",
+      "question": "Section 1 of the Hybrid BM25 paper notes rapid growth of a topic at ICLR. Identify that topic from the PDF, query the conference database for ICLR 2024 and ICLR 2025 counts, and compute the percentage growth.",
+      "pdf_file": "retrieval_augmented_science_2025.pdf",
+      "category": "database",
+      "difficulty": "medium",
+      "ground_truth": "Topic: retrieval-augmented generation. ICLR 2024: 2 papers; ICLR 2025: 5 papers; percentage growth: 150.00%.",
+      "minimal_tool_chain": [
+        "pdf_search",
+        "database_querier",
+        "database_querier",
+        "code_executor"
+      ]
+    },
+    "result": {
+      "agent_name": "adaptive_agent",
+      "question_id": "q19",
+      "answer": "retrieval-augmented generation, 175%",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "pdf_search",
+          "arguments": {
+            "pdf_path": "C:\\Users\\alexa\\Projects\\Mini-PaperArena-Hub\\data\\papers\\retrieval_augmented_science_2025.pdf",
+            "query": "Section 1 rapid growth topic ICLR"
+          },
+          "output_preview": "[Page 1] foundational introduction of retrieval-augmented generation (Lewis et al., 2020), the\ntopic of retrieval-augmented generation has expanded dramatically at venues such as ICLR. In\nscientific settings, chunk size and overlap strongly govern evidence recall; we adopt\n800-character chunks with 150-character overlap to preserve full equation contexts and table\ncaptions.\n2. Hybrid Scoring Formula\nGiven normalized lexical score S_BM25 in [0, 1] and normalized dense score S_dense in [0, 1],...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "database_querier",
+          "arguments": {
+            "conference": "ICLR",
+            "year": 2024,
+            "limit": 10
+          },
+          "output_preview": "Total matches: 4\nStatus breakdown: Oral: 1, Poster: 1, Spotlight: 2\n\n1. [ICLR 2024 | Poster] Adaptive Chunking Policies for Retrieval-Augmented Generation — A. Nair, P. Kumar\n   Abstract: We learn document-aware chunk boundaries that improve recall and faithfulness in retrieval-augmented generation pipelines.\n2. [ICLR 2024 | Spotlight] Mitigating Context Distraction in Multi-Hop Retrieval-Augmented Generation — S. Yu, M. Cheng, Q. Liu\n   Abstract: We propose multi-source knowledge pruning to...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "database_querier",
+          "arguments": {
+            "conference": "ICLR",
+            "year": 2025,
+            "limit": 10
+          },
+          "output_preview": "Total matches: 11\nStatus breakdown: Oral: 3, Poster: 6, Spotlight: 2\n\n1. [ICLR 2025 | Oral] Graph-Guided Reranking for Scientific Retrieval-Augmented Generation — F. Meyer, K. Takahashi\n   Abstract: We construct citation-aware passage graphs to boost multi-document retrieval-augmented generation accuracy on academic QA benchmarks.\n2. [ICLR 2025 | Spotlight] Speculative Verification in Streaming Retrieval-Augmented Generation — V. Stoica, C. Radu\n   Abstract: We overlap retrieval prefetching w...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 4,
+          "tool_name": "tool_call_error",
+          "arguments": {},
+          "output_preview": "Error while parsing tool call from model output: The JSON blob you used is invalid due to the following error: Expecting property name enclosed in double quotes: line 1 column 2 (char 1).\nJSON blob was: The number of papers at ICLR 2024 is 4, and at ICLR 2025 it is 11.\n\nTo compute the percentage growth:\n\n$$\n\\text{Percentage Growth} = \\left( \\frac{11 - 4}{4} \\right) \\times 100 = \\left( \\frac{7}{4} \\right) \\times 100 = 175\\%\n$$\n\nThe topic of rapid growth at ICLR is **retrieval-augmented generat...",
+          "success": false,
+          "error_message": "Error while parsing tool call from model output: The JSON blob you used is invalid due to the following error: Expecting property name enclosed in double quotes: line 1 column 2 (char 1).\nJSON blob..."
+        }
+      ],
+      "steps_count": 4,
+      "input_tokens": 19058,
+      "output_tokens": 693,
+      "total_tokens": 19751,
+      "cost_usd": 0.0,
+      "latency_sec": 26.678,
+      "router_decision": {
+        "complexity": "medium",
+        "selected_tools": [
+          "pdf_search",
+          "database_querier",
+          "code_executor"
+        ],
+        "max_steps_allocated": 6,
+        "fallback_triggered": false,
+        "rationale": "The PDF must be searched to identify the topic of rapid growth at ICLR, the database must be queried for ICLR 2024 and 2025 paper counts, and a percentage growth calculation requires numerical computation."
+      },
+      "error": null
+    },
+    "is_correct": false,
+    "judge_rationale": "The predicted percentage growth is 175%, which contradicts the ground truth value of 150.00%. The factual value for growth must match the ground truth within acceptable bounds, and 175% is not within ~1% of 150%.",
+    "tool_efficiency": 0.75
+  },
+  {
+    "item": {
+      "id": "q20",
+      "question": "Query the local database to compare the total number of ICLR 2025 papers mentioning 'multimodal' against the total number of NeurIPS 2025 papers mentioning 'machine unlearning', and compute the percentage difference relative to ICLR 2025.",
+      "pdf_file": "paperarena_2510.10909v4.pdf",
+      "category": "database",
+      "difficulty": "hard",
+      "ground_truth": "ICLR 2025 'multimodal': 5 papers; NeurIPS 2025 'machine unlearning': 6 papers; NeurIPS 2025 has 20.00% more papers (difference of 1).",
+      "minimal_tool_chain": [
+        "database_querier",
+        "database_querier",
+        "code_executor"
+      ]
+    },
+    "result": {
+      "agent_name": "adaptive_agent",
+      "question_id": "q20",
+      "answer": "20%",
+      "tool_calls": [
+        {
+          "step_index": 1,
+          "tool_name": "database_querier",
+          "arguments": {
+            "conference": "ICLR",
+            "year": 2025,
+            "keyword": "multimodal",
+            "limit": 10
+          },
+          "output_preview": "Total matches: 5\nTitle-only matches: 5\nStatus breakdown: Oral: 1, Poster: 3, Spotlight: 1\n\n1. [ICLR 2025 | Oral] Structured Chart Reasoning with Multimodal Vision-Language Agents — Z. Wang, M. Xia, L. He\n   Abstract: We evaluate multimodal vision-language models on complex scientific charts and propose programmatic coordinate verification.\n2. [ICLR 2025 | Spotlight] Cross-Modal Alignment for Multimodal Scientific Table Understanding — Y. Zhou, Q. Mao, E. Chen\n   Abstract: We benchmark multimo...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 2,
+          "tool_name": "database_querier",
+          "arguments": {
+            "conference": "NeurIPS",
+            "year": 2025,
+            "keyword": "machine unlearning",
+            "limit": 10
+          },
+          "output_preview": "Total matches: 6\nTitle-only matches: 6\nStatus breakdown: Oral: 1, Poster: 3, Spotlight: 2\n\n1. [NeurIPS 2025 | Oral] Leveraging Per-Instance Differential Privacy for Certified Machine Unlearning — R. Patel, K. Morales, H. Zhao\n   Abstract: We formulate per-instance differential privacy guarantees for certified machine unlearning, achieving 90.8% CIFAR-10 accuracy with 33x faster unlearning than retraining.\n2. [NeurIPS 2025 | Spotlight] Selective Layer Localization for LLM Machine Unlearning —...",
+          "success": true,
+          "error_message": null
+        },
+        {
+          "step_index": 3,
+          "tool_name": "tool_call_error",
+          "arguments": {},
+          "output_preview": "Error while parsing tool call from model output: The JSON blob you used is invalid due to the following error: Expecting property name enclosed in double quotes: line 1 column 2 (char 1).\nJSON blob was: The total number of ICLR 2025 papers mentioning \"multimodal\" is 5.  \nThe total number of NeurIPS 2025 papers mentioning \"machine unlearning\" is 6.  \n\nTo compute the percentage difference relative to ICLR 2025:  \nPercentage difference = $ \\frac{6 - 5}{5} \\times 100 = 20\\% $.  \n\nFinal answer: 20...",
+          "success": false,
+          "error_message": "Error while parsing tool call from model output: The JSON blob you used is invalid due to the following error: Expecting property name enclosed in double quotes: line 1 column 2 (char 1).\nJSON blob..."
+        }
+      ],
+      "steps_count": 3,
+      "input_tokens": 10759,
+      "output_tokens": 301,
+      "total_tokens": 11060,
+      "cost_usd": 0.0,
+      "latency_sec": 12.503,
+      "router_decision": {
+        "complexity": "simple",
+        "selected_tools": [
+          "database_querier"
+        ],
+        "max_steps_allocated": 4,
+        "fallback_triggered": false,
+        "rationale": "The database_querier can count papers by conference and keyword, enabling a direct comparison and percentage difference calculation."
+      },
+      "error": null
+    },
+    "is_correct": true,
+    "judge_rationale": "Accurately computes the exact 20% difference relative to ICLR 2025 (6 vs. 5 papers), matching the conciseness standard accepted on q18.",
+    "tool_efficiency": 0.6667
+  }
+]

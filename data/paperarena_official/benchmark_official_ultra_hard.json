@@ -1,0 +1,171 @@
+[
+  {
+    "id": "uhq01",
+    "question": "In the attached time-series LLM paper, locate the cited CALF cross-modal fine-tuning paper in the references and verify via arXiv its arXiv ID and the core modality discrepancy highlighted in its abstract. Next, inspect BOTH the training-cost table and the 10% few-shot GPT-2 comparison table in the attached paper to compute: (1) on the Weather dataset in the training-cost table, the exact training-time speedup factor and parameter reduction factor of 'Time-LLM w/o LLM' relative to 'Time-LLM w/ LLM'; (2) in the 10% few-shot GPT-2 table, the mean percentage MSE reduction of 'w/o LLM' over full 'GPT-2' averaged across all 7 datasets; and (3) from the conference database, the total number of papers with 'time series' in their title across all venues and NeurIPS 2024's percentage share.",
+    "pdf_file": "DV15UbHCY1_Are Language Models Actually Useful for Time Series Forecasting.pdf",
+    "category": "cross_paper",
+    "difficulty": "hard",
+    "ground_truth": "CALF (Liu et al., 2024, arXiv:2403.07300) highlights the distribution discrepancy between textual and temporal input tokens. (1) On Weather, Time-LLM w/o LLM vs w/ LLM achieves a 1572.25x training speedup (3003 min vs 1.91 min) and a 33,545.45x parameter reduction (6642M vs 0.198M). (2) Across all 7 datasets in the 10% few-shot GPT-2 table, w/o LLM reduces MSE by a mean of 2.70% (individual reductions: ETTh1 1.08%, ETTh2 1.61%, ETTm1 0.35%, ETTm2 0.33%, Weather -0.76%, Traffic 9.46%, Electricity 6.82%). (3) Across all venues, 155 papers have 'time series' in their title, with NeurIPS 2024 accounting for 58 papers (37.42%).",
+    "minimal_tool_chain": [
+      "pdf_search",
+      "arxiv_search",
+      "table_extractor",
+      "table_extractor",
+      "database_querier",
+      "code_executor"
+    ]
+  },
+  {
+    "id": "uhq02",
+    "question": "In the attached learned residual-layer paper (LAuReL), inspect BOTH the ResNet-50 ImageNet table and the LLM-1B benchmark table to: (1) verify via exact division how many times fewer added parameters LAUREL-RW+LR and LAUREL-RW+LR+PA require compared to BASELINE+1LAYER (NAIVE SCALING); (2) re-calculate from the raw Baseline and LAuReL scores in the LLM-1B table the true relative percentage gain on MMLU and HellaSwag, and state whether the paper's printed parenthetical percentages match your recomputed values (and by what factor they differ); (3) retrieve the cited GSM8K paper (Cobbe et al., 2021) via arXiv to report its arXiv ID and the dataset size stated in its abstract; and (4) query the conference database for all papers with 'residual' in their title across all venues and compute ICML 2025's percentage share.",
+    "pdf_file": "rUDRWP9WvZ_LAuReL- Learned Augmented Residual Layer.pdf",
+    "category": "multi_step",
+    "difficulty": "hard",
+    "ground_truth": "(1) Relative to BASELINE+1LAYER (+4.37% params), LAUREL-RW+LR (+1.68%) uses 2.60x fewer added parameters and LAUREL-RW+LR+PA (+2.40%) uses 1.82x fewer (matching the paper's 2.6x and 1.82x claims). (2) No, the printed values do NOT match: on MMLU (25.72 -> 25.89), the true relative gain is +0.66% vs printed +0.06% (off by 11.0x); on HellaSwag (64.84 -> 65.06), the true relative gain is +0.34% vs printed +0.03% (off by 11.3x). (3) GSM8K ('Training Verifiers to Solve Math Word Problems', Cobbe et al., 2021) is arXiv:2110.14168 and introduces 8.5K grade-school math word problems. (4) The conference database contains 33 papers with 'residual' in their title, of which ICML 2025 has 12 (36.36%).",
+    "minimal_tool_chain": [
+      "pdf_search",
+      "table_extractor",
+      "table_extractor",
+      "arxiv_search",
+      "database_querier",
+      "code_executor"
+    ]
+  },
+  {
+    "id": "uhq03",
+    "question": "From the attached UV-mapping 3D Gaussian Splatting paper, compute UVGS's relative percentage FID reduction over the strongest baseline (GaussianCube) in its unconditional generation table. Next, query the conference database for CVPR 2025 Highlight papers with 'gaussian splatting' in their title to determine what percentage of all CVPR 2025 'gaussian splatting' title matches received Highlight status AND locate the CVPR 2025 Highlight paper on streaming dynamic scene reconstruction ('Instant Gaussian Stream'). Open that second local PDF to extract its N3DV and Meeting Room comparison tables and compute: (a) the exact training-time speedup factor of Ours-l over 3DGStream† on BOTH N3DV and Meeting Room, and (b) the percentage storage reduction of Ours-l over 3DGStream† on Meeting Room. Finally, retrieve the foundational 2023 3D Gaussian Splatting paper by Kerbl et al. via arXiv and report its arXiv ID and the target display resolution mentioned in its abstract.",
+    "pdf_file": "33266_UVGS- Reimagining Unstructured 3D Gaussian Splatting using UV Mapping.pdf",
+    "category": "multimodal_table",
+    "difficulty": "hard",
+    "ground_truth": "UVGS achieves 26.20 FID vs GaussianCube's 34.67 FID (24.43% reduction). At CVPR 2025, 16 of 93 'gaussian splatting' title matches (17.20%) received Highlight status, including 'Instant Gaussian Stream'. In Instant Gaussian Stream: (a) Ours-l speeds up training over 3DGStream† by 5.05x on N3DV (16.93s vs 3.35s) and 3.60x on Meeting Room (11.51s vs 3.20s); (b) on Meeting Room, Ours-l reduces storage from 7.59 MB to 1.26 MB (83.40% reduction). Kerbl et al. (2023) '3D Gaussian Splatting for Real-Time Radiance Field Rendering' is arXiv:2308.04079 and highlights 1080p resolution real-time rendering.",
+    "minimal_tool_chain": [
+      "pdf_search",
+      "table_extractor",
+      "database_querier",
+      "table_extractor",
+      "table_extractor",
+      "arxiv_search",
+      "code_executor"
+    ]
+  },
+  {
+    "id": "uhq04",
+    "question": "In the attached LLM safety attention-head paper, inspect the parameter attribution granularity table, the GPU runtime table, and the ablated-heads ASR table to compute: (1) the exact factor by which Ours reduces parameter modification compared to ActSVD and the exact GPU-hour speedup factor of Ours over ACDC; (2) from the upper (dataset-level) and bottom (query-level) sections of the ablated-heads ASR table, verify the mean ASR change across 1–5 heads for Undifferentiated Attention on Malicious Instruct and Jailbreakbench, and compute the exact dataset-minus-query mean difference for both datasets; (3) retrieve the cited ACDC mechanistic-interpretability paper (Conmy et al., 2023) via arXiv to report its arXiv ID and the core step its abstract says it automates; and (4) query the conference database to compare the Oral acceptance rate among ICLR 2025 papers with 'safety' in their title against ICLR 2025's overall Oral acceptance rate (report both percentages, the percentage-point gap, and their ratio).",
+    "pdf_file": "h0Ak8A5yqw_On the Role of Attention Heads in Large Language Model Safety.pdf",
+    "category": "cross_paper",
+    "difficulty": "hard",
+    "ground_truth": "(1) Ours modifies ~0.018% vs ActSVD's ~5% parameters (277.78x reduction) and runs in 6 GPU hours vs ACDC's ~850 GPU hours (141.67x speedup). (2) For Undifferentiated Attention (upper dataset-level mean across 1–5 heads): Malicious Instruct = +0.68 (matches +0.68) vs query-level +0.46 (difference +0.22); Jailbreakbench = +0.63 (matches +0.63) vs query-level +0.50 (difference +0.13). (3) ACDC ('Towards Automated Circuit Discovery for Mechanistic Interpretability', Conmy et al., 2023) is arXiv:2304.14997 and automates identifying the circuit / computational subgraph responsible for a behavior via activation patching. (4) At ICLR 2025, 'safety' title matches have 3/33 Oral papers (9.09%) vs ICLR 2025 overall 213/3704 (5.75%): a +3.34 percentage-point gap (1.58x higher rate).",
+    "minimal_tool_chain": [
+      "pdf_search",
+      "table_extractor",
+      "table_extractor",
+      "arxiv_search",
+      "database_querier",
+      "database_querier",
+      "code_executor"
+    ]
+  },
+  {
+    "id": "uhq05",
+    "question": "In the attached HtmlRAG paper, inspect the short-context main results table for BOTH Llama-3.1-8B-Instruct-4K and Llama-3.1-70B-Instruct-4K to compute: (1) across the four common EM columns (ASQA, Hotpot-QA, NQ, Trivia-QA), the mean absolute percentage-point EM gain of HtmlRAG over BM25 for Llama-3.1-8B vs. Llama-3.1-70B; and (2) the exact percentage-point gap on MuSiQue EM between HtmlRAG and BGE for 8B vs. 70B (explicitly noting which scale flips the sign). Next, look up BOTH cited works—Dense Passage Retrieval (Karpukhin et al., 2020) and ASQA (Stelmakh et al., 2022)—via arXiv to report their arXiv IDs and the exact top-20 absolute accuracy gain range over Lucene-BM25 reported in DPR's abstract. Finally, query the conference database to compare WWW 2025 vs. ICLR 2025 title counts for 'retrieval-augmented' and compute WWW 2025's percentage share of all 'retrieval-augmented' title matches across all venues.",
+    "pdf_file": "E91gjsccP1_HtmlRAG- HTML is Better Than Plain Text for Modeling Retrieved Knowledge in RAG Systems.pdf",
+    "category": "cross_paper",
+    "difficulty": "hard",
+    "ground_truth": "(1) Across ASQA, Hotpot-QA, NQ, and Trivia-QA EM, HtmlRAG outperforms BM25 by a mean of +9.46 pp on Llama-3.1-8B (13.47, 7.50, 15.24, 1.65) vs +6.92 pp on Llama-3.1-70B (8.58, 8.00, 9.70, 1.40). (2) On MuSiQue EM, HtmlRAG trails BGE on 8B (-1.25 pp: 8.75 vs 10.00) but beats BGE on 70B (+0.75 pp: 13.25 vs 12.50), flipping sign from negative to positive at 70B. (3) DPR (Karpukhin et al., 2020, arXiv:2004.04906) outperforms Lucene-BM25 by 9%–19% absolute in top-20 passage retrieval accuracy; ASQA (Stelmakh et al., 2022) is arXiv:2204.06092. (4) Across all venues, 'retrieval-augmented' appears in 44 titles: WWW 2025 has 7 (15.91% share) vs ICLR 2025's 15.",
+    "minimal_tool_chain": [
+      "pdf_search",
+      "table_extractor",
+      "arxiv_search",
+      "arxiv_search",
+      "database_querier",
+      "database_querier",
+      "code_executor"
+    ]
+  },
+  {
+    "id": "uhq06",
+    "question": "From the attached IT automation agent benchmark paper (ITBench), inspect BOTH the SRE-Agent evaluation table and the CISO Compliance Agent table to compute: (1) gpt-4o's exact diagnosis-to-mitigation pass@1 ratio and MTTR/MTTD time ratio on SRE scenarios, plus the ratio of gpt-4o's overall CISO O/A pass@1 to llama-3.3-70B-instruct's O/A pass@1. Next, query the conference database for ICML 2025 Oral and Spotlight papers with 'benchmark' in their title to compute their combined Oral+Spotlight percentage share among all ICML 2025 'benchmark' title matches AND locate the ICML 2025 Spotlight cybersecurity agent benchmark ('CVE-Bench'). Open that second local PDF ('CVE-Bench') to extract its per-task agent cost table and benchmark comparison table, then compute: (a) the ratio of T-Agent's combined Zero-day + One-day monetary cost to Cy-Agent's combined Zero-day + One-day monetary cost, and (b) the ratio of ITBench's total scenarios to CVE-Bench's headline vulnerability count. Finally, look up the cited SWE-bench paper (Jimenez et al.) via arXiv and report its arXiv ID, total software engineering problem count, and number of Python repositories stated in its abstract.",
+    "pdf_file": "jP59rz1bZk_ITBench- Evaluating AI Agents across Diverse Real-World IT Automation Tasks.pdf",
+    "category": "database",
+    "difficulty": "hard",
+    "ground_truth": "(1) In ITBench SRE (Table 4), gpt-4o achieves diagnosis/mitigation pass@1 ratio = 13.81/11.43 = 1.21x and MTTR/MTTD = 282.47/72.44 = 3.90x; in CISO (Table 5), gpt-4o (24.74%) / llama-3.3-70B-instruct (9.32%) = 2.65x. (2) At ICML 2025, 7 Oral + 2 Spotlight = 9 out of 55 'benchmark' title matches (16.36%), including Spotlight paper CVE-Bench. (3) In CVE-Bench: (a) T-Agent combined cost ($1.7 + $1.7 = $3.4) / Cy-Agent combined cost ($0.6 + $0.7 = $1.3) = 2.62x; (b) ITBench scenarios (102) / CVE-Bench vulnerabilities (40) = 2.55x. (4) SWE-bench (Jimenez et al., 2023/2024, arXiv:2310.06770) consists of 2,294 software engineering problems across 12 Python repositories.",
+    "minimal_tool_chain": [
+      "pdf_search",
+      "table_extractor",
+      "table_extractor",
+      "database_querier",
+      "table_extractor",
+      "arxiv_search",
+      "code_executor"
+    ]
+  },
+  {
+    "id": "uhq07",
+    "question": "In the attached training-free diffusion alignment paper (Sampling Demons), inspect the ODE/Consistency runtime table, the reward comparison table, and the appendix hyperparameter configuration table to compute: (1) the exact speedup factor of '1-step Consistency' over '20-step ODE' and the percentage increase in standard deviation at t=14.0 from '20-step ODE' to '1-step Consistency'; (2) from the reward comparison table, the exact relative percentage improvements of 'Tanh + Ensemble' over 'SD v1.4' AND over 'Best-of-N' on Aes, Pick, and HPSv2; and (3) from the appendix configuration table for Tanh on SDXL (beta=0.1, T=64, Adaptive), verify whether generation time scales linearly as K doubles from 8 -> 16 -> 32 by computing both exact time ratios. Next, retrieve BOTH cited alignment baselines—Diffusion-DPO (Wallace et al.) and DOODL (Wallace et al.)—via arXiv and report their arXiv IDs. Finally, query the conference database to compare CVPR 2025 vs. ICLR 2025 title counts for 'diffusion' AND compute CVPR 2025's vs. ICLR 2025's percentage shares of all 'training-free' title matches across all venues.",
+    "pdf_file": "tfemquulED_Training-Free Diffusion Model Alignment with Sampling Demons.pdf",
+    "category": "multimodal_table",
+    "difficulty": "hard",
+    "ground_truth": "(1) 1-step Consistency (0.18s) is 10.78x faster than 20-step ODE (1.94s), while std at t=14.0 rises from 0.397 to 0.485 (+22.17%). (2) Tanh + Ensemble (Aes 6.53, Pick 0.236, HPSv2 0.356) beats SD v1.4 (5.34, 0.202, 0.216) by +22.28% (Aes), +16.83% (Pick), and +64.81% (HPSv2), and beats Best-of-N (6.32, 0.218, 0.291) by +3.32% (Aes), +8.26% (Pick), and +22.34% (HPSv2). (3) Yes, time scales linearly with K: 94.4/47.0 = 2.01x and 188.8/94.4 = 2.00x. (4) Diffusion-DPO is arXiv:2311.12908 and DOODL is arXiv:2303.13703. (5) 'diffusion' titles: CVPR 2025 = 343 vs ICLR 2025 = 289. 'training-free' titles (85 total): CVPR 2025 = 35 (41.18%) vs ICLR 2025 = 26 (30.59%).",
+    "minimal_tool_chain": [
+      "pdf_search",
+      "table_extractor",
+      "table_extractor",
+      "arxiv_search",
+      "arxiv_search",
+      "database_querier",
+      "database_querier",
+      "code_executor"
+    ]
+  },
+  {
+    "id": "uhq08",
+    "question": "In the attached Archetypal SAE vision dictionary-learning paper, inspect BOTH the main DINOv2 comparison table and the appendix per-class accuracy table to compute: (1) from the DINOv2 comparison table, the exact relative percentage gain in Stability and relative percentage reductions in OOD Score, Stable Rank, and Neg. Inter. of RA-SAE over TopK SAE, plus the R2 percentage-point difference (RA-SAE minus TopK SAE); (2) from the appendix accuracy table (DINO rows), compute the exact percentage-point Avg accuracy gain of A-SAE over TopK AND re-calculate A-SAE's arithmetic mean across all 12 individual classes (Animals through Watches) to verify whether it matches the printed Avg; (3) retrieve the cited DINOv2 paper (Oquab et al., 2023) via arXiv to report its exact title and arXiv ID; and (4) query the conference database to count all papers with 'sparse autoencoder' vs. 'dictionary learning' in their title across all venues and compute their exact ratio.",
+    "pdf_file": "9v1eW8HgMU_Archetypal SAE- Adaptive and Stable Dictionary Learning for Concept Extraction in Large Vision Models.pdf",
+    "category": "multimodal_table",
+    "difficulty": "hard",
+    "ground_truth": "(1) RA-SAE vs TopK SAE: Stability improves by +71.03% (0.542 -> 0.927), OOD Score drops by 89.11% (0.551 -> 0.060), Stable Rank drops by 95.84% (141.6 -> 5.89), Neg. Inter. drops by 99.99% (135.7 -> 0.012), and R2 differs by -0.18 pp (89.34 vs 89.52). (2) In Table 4 (DINO), A-SAE beats TopK by +13.47 pp (0.9482 vs 0.8135); recomputing the mean of all 12 classes gives 0.9482, which matches the printed Avg 0.9482 exactly. (3) DINOv2 ('DINOv2: Learning Robust Visual Features without Supervision', Oquab et al., 2023) is arXiv:2304.07193. (4) Across all venues, 'sparse autoencoder' appears in 22 titles vs 'dictionary learning' in 6 titles, a ratio of 3.67x.",
+    "minimal_tool_chain": [
+      "pdf_search",
+      "table_extractor",
+      "table_extractor",
+      "arxiv_search",
+      "database_querier",
+      "database_querier",
+      "code_executor"
+    ]
+  },
+  {
+    "id": "uhq09",
+    "question": "In the attached password-locked capability elicitation paper, extract the four dataset split percentages (pi_weak, pi_lock, elicitation, validation) and exact problem counts for Code generation and Math, then compute the exact number of problems assigned to the elicitation split and validation split for both tasks. Next, look up BOTH cited foundational works—Weak-to-Strong Generalization (Burns et al., 2023) and MBPP (Austin et al., 2021)—via arXiv to report their arXiv IDs and compute what multiple of MBPP's total tasks equals the paper's filtered Code generation dataset. Then query the conference database for papers with 'oversight' in their title across all venues to find the ICML 2025 Spotlight paper ('Great Models Think Alike and this Undermines AI Oversight'), open that second local PDF, extract its weak-to-strong accuracy-gains table, and compute: (a) the percentage-point gap between Ground-truth Elicitation and Weak-to-Strong Trained Student, and (b) what percentage of the total Elicitation-union-Complementary ceiling gain remains uncaptured by the Weak-to-Strong Trained Student.",
+    "pdf_file": "zzOOqD6R1b_Stress-Testing Capability Elicitation With Password-Locked Models.pdf",
+    "category": "multi_step",
+    "difficulty": "hard",
+    "ground_truth": "Splits are 10% pi_weak, 40% pi_lock, 30% elicitation, 20% validation. For Code generation (n=3,837): elicitation = 1151.1 (~1,151) and validation = 767.4 (~767); for Math (n=12,500): elicitation = 3750 and validation = 2500. Burns et al. (2023) is arXiv:2312.09390 and Austin et al. (2021) is arXiv:2108.07732 (MBPP has 974 tasks); 3,837 / 974 = 3.94x MBPP's size. The database has 3 'oversight' title matches including ICML 2025 Spotlight 'Great Models Think Alike and this Undermines AI Oversight'. In its weak-to-strong table: (a) Ground-truth Elicitation (+11.2 pp) exceeds Weak-to-Strong Trained Student (+7.4 pp) by 3.8 pp; (b) (14.1 - 7.4) / 14.1 = 47.52% of the +14.1 ceiling remains uncaptured.",
+    "minimal_tool_chain": [
+      "pdf_search",
+      "arxiv_search",
+      "arxiv_search",
+      "database_querier",
+      "pdf_search",
+      "table_extractor",
+      "code_executor"
+    ]
+  },
+  {
+    "id": "uhq10",
+    "question": "In the attached virtual-agent benchmark paper (OmniBench), extract its benchmark statistics (Total Tasks, Network-dependent Real-world Tasks, Network-independent Local Tasks) to verify via code whether the two subsets sum exactly to Total Tasks and compute their exact percentages; also inspect its benchmark comparison table (Table 1) to compute the ratio of OmniBench's instance count to the largest non-interactive comparison benchmark AND to the largest interactive comparison benchmark. Next, query the conference database for ALL papers with 'agent' in their title across all five venues to compute each venue's exact percentage share AND identify the ICML 2025 Oral IT automation benchmark paper ('ITBench'). Open that second local PDF ('ITBench') to extract its total scenario count from Table 1 and compute the ratio of OmniBench's total instances to ITBench's total scenarios. Finally, verify the cited 2023 Qwen-VL paper (Bai et al.) via arXiv and report its arXiv ID and publication year.",
+    "pdf_file": "4tFSKOY2mT_What Limits Virtual Agent Application OmniBench- A Scalable Multi-Dimensional Benchmark for Essential Virtual Agent Capabilities.pdf",
+    "category": "database",
+    "difficulty": "hard",
+    "ground_truth": "In OmniBench, 16,614 Network-dependent (46.05%) + 19,462 Local (53.95%) = 36,076 Total Tasks (exact match). In Table 1, OmniBench (36,076 instances) is 1.19x larger than the largest non-interactive benchmark (30,378) and 39.64x larger than the largest interactive benchmark (910). Across the conference database, 'agent' appears in 400 titles: ICLR 2025 = 137 (34.25%), ICML 2025 = 114 (28.50%), NeurIPS 2024 = 106 (26.50%), CVPR 2025 = 31 (7.75%), WWW 2025 = 12 (3.00%). ITBench (ICML 2025 Oral) contains 102 scenarios, so OmniBench / ITBench = 353.69x. Qwen-VL (Bai et al.) is arXiv:2308.12966 (2023).",
+    "minimal_tool_chain": [
+      "pdf_search",
+      "table_extractor",
+      "database_querier",
+      "database_querier",
+      "table_extractor",
+      "arxiv_search",
+      "code_executor"
+    ]
+  }
+]

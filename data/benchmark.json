@@ -1,0 +1,182 @@
+[
+  {
+    "id": "q01",
+    "question": "How many prototype papers and boundary papers were selected in PaperArena's two-stage hierarchical sampling strategy, and which algorithms were used?",
+    "pdf_file": "paperarena_2510.10909v4.pdf",
+    "category": "multi_step",
+    "difficulty": "easy",
+    "ground_truth": "50 prototype papers via K-Medoids and 50 boundary papers via Farthest Point Sampling (FPS), totaling 100 papers.",
+    "minimal_tool_chain": ["pdf_search"]
+  },
+  {
+    "id": "q02",
+    "question": "Using Equation (1) from Section 2 of the Adaptive Tool Routing paper and the accuracy and per-query cost metrics in Table 1, compute the Cost-Efficiency Utility U for Baseline ReAct vs. Adaptive Router over 100 queries, and find the utility gain.",
+    "pdf_file": "adaptive_tool_routing_2025.pdf",
+    "category": "multi_step",
+    "difficulty": "medium",
+    "ground_truth": "Baseline ReAct utility is -0.408, Adaptive Router utility is 0.160, yielding a utility gain of +0.568.",
+    "minimal_tool_chain": ["pdf_search", "table_extractor", "code_executor"]
+  },
+  {
+    "id": "q03",
+    "question": "Using Theorem 1's privacy bound formula in the PerInstance-MU paper with the default CIFAR-10 parameters (Delta=0.5, delta=1e-5, sigma=2.0), compute the certified unlearning privacy loss epsilon_unlearn rounded to four decimal places.",
+    "pdf_file": "machine_unlearning_privacy_2025.pdf",
+    "category": "multi_step",
+    "difficulty": "hard",
+    "ground_truth": "1.2112",
+    "minimal_tool_chain": ["pdf_search", "code_executor"]
+  },
+  {
+    "id": "q04",
+    "question": "According to Equation (1) in the Hybrid BM25 and Dense Reranking paper, what is the hybrid fusion score S_hybrid when S_BM25 = 0.80 and S_dense = 0.60 using the validated default mixing weight lambda?",
+    "pdf_file": "retrieval_augmented_science_2025.pdf",
+    "category": "multi_step",
+    "difficulty": "medium",
+    "ground_truth": "0.67 (using default lambda = 0.35).",
+    "minimal_tool_chain": ["pdf_search", "code_executor"]
+  },
+  {
+    "id": "q05",
+    "question": "In PaperArena (Abstract and Section 1), find Gemini 2.5 Pro's multi-agent average accuracy, its accuracy on the hard subset, and the human Ph.D. expert baseline accuracy; then compute the relative percentage drop from average to hard and the percentage-point gap below human experts.",
+    "pdf_file": "paperarena_2510.10909v4.pdf",
+    "category": "multi_step",
+    "difficulty": "hard",
+    "ground_truth": "Gemini 2.5 Pro drops from 38.78% to 18.47% (a 52.37% relative drop) and trails the 83.5% Ph.D. human expert baseline by 44.72 percentage points.",
+    "minimal_tool_chain": ["pdf_search", "code_executor"]
+  },
+  {
+    "id": "q06",
+    "question": "According to Table 4 of PaperArena, how many questions belong to each of the four key feature categories, and what is the total?",
+    "pdf_file": "paperarena_2510.10909v4.pdf",
+    "category": "multimodal_table",
+    "difficulty": "easy",
+    "ground_truth": "Multi-Step Reasoning: 170, Multimodal Understanding: 261, Cross-paper Integration: 194, Database Interfacing: 159 (Total: 784).",
+    "minimal_tool_chain": ["table_extractor"]
+  },
+  {
+    "id": "q07",
+    "question": "Based on Table 1 of the Adaptive Tool Routing paper, what are the accuracy, average reasoning steps, and latency of the Adaptive Router compared to Baseline ReAct?",
+    "pdf_file": "adaptive_tool_routing_2025.pdf",
+    "category": "multimodal_table",
+    "difficulty": "easy",
+    "ground_truth": "Adaptive Router achieves 68.5% accuracy, 4.6 avg steps, and 6.3s latency, vs. Baseline ReAct's 64.2% accuracy, 8.4 avg steps, and 12.6s latency.",
+    "minimal_tool_chain": ["table_extractor"]
+  },
+  {
+    "id": "q08",
+    "question": "From Table 1 of the Time Series Forecasting paper, compute the exact percentage improvement (NFG) of 'Time-LLM w/o LLM' over PatchTST on ETTh1 for both MSE and MAE (rounded to 2 decimal places).",
+    "pdf_file": "time_series_llm_forecasting_2025.pdf",
+    "category": "multimodal_table",
+    "difficulty": "medium",
+    "ground_truth": "MSE improves by 1.85% (0.379 to 0.372) and MAE improves by 2.50% (0.400 to 0.390).",
+    "minimal_tool_chain": ["table_extractor", "code_executor"]
+  },
+  {
+    "id": "q09",
+    "question": "Using Table 1 of the PerInstance-MU paper, by what speedup factor is PerInstance-MU faster than Exact Retraining and SISA (5 shards) on CIFAR-10 unlearning time?",
+    "pdf_file": "machine_unlearning_privacy_2025.pdf",
+    "category": "multimodal_table",
+    "difficulty": "medium",
+    "ground_truth": "PerInstance-MU is 33.33x faster than Exact Retraining (420.0s vs 12.6s) and 6.71x faster than SISA (84.5s vs 12.6s).",
+    "minimal_tool_chain": ["table_extractor", "code_executor"]
+  },
+  {
+    "id": "q10",
+    "question": "According to Table 1 of the Hybrid BM25 paper, calculate the percentage-point Recall@5 improvement of Hybrid-Rerank over BM25-Only on both SciFact and QASPER, as well as the percentage latency reduction compared to Dense-Only.",
+    "pdf_file": "retrieval_augmented_science_2025.pdf",
+    "category": "multimodal_table",
+    "difficulty": "hard",
+    "ground_truth": "Hybrid-Rerank improves Recall@5 by +12.4 pp on SciFact and +13.2 pp on QASPER over BM25-Only, while reducing latency by 55.79% compared to Dense-Only (95ms to 42ms).",
+    "minimal_tool_chain": ["table_extractor", "code_executor"]
+  },
+  {
+    "id": "q11",
+    "question": "The Adaptive Tool Routing paper cites Yao et al. (2023) for the ReAct paradigm. Look up the ReAct paper on arXiv and report its exact title and arXiv ID.",
+    "pdf_file": "adaptive_tool_routing_2025.pdf",
+    "category": "cross_paper",
+    "difficulty": "easy",
+    "ground_truth": "ReAct: Synergizing Reasoning and Acting in Language Models (arXiv:2210.03629).",
+    "minimal_tool_chain": ["pdf_search", "arxiv_search"]
+  },
+  {
+    "id": "q12",
+    "question": "Identify the PatchTST citation in the Time Series Forecasting paper and verify via arXiv its full title and primary architectural idea.",
+    "pdf_file": "time_series_llm_forecasting_2025.pdf",
+    "category": "cross_paper",
+    "difficulty": "medium",
+    "ground_truth": "A Time Series is Worth 64 Words: Long-term Forecasting with Transformers (arXiv:2211.14730), which segments time series into subseries-level patches with channel-independent modeling.",
+    "minimal_tool_chain": ["pdf_search", "arxiv_search"]
+  },
+  {
+    "id": "q13",
+    "question": "Look up the foundational RAG paper by Lewis et al. (2020) cited in Section 1 of the Hybrid BM25 paper on arXiv and compare its dense retrieval paradigm with the paper's hybrid BM25 + dense approach.",
+    "pdf_file": "retrieval_augmented_science_2025.pdf",
+    "category": "cross_paper",
+    "difficulty": "medium",
+    "ground_truth": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (arXiv:2005.11401) combines seq2seq generation with dense DPR retrieval, whereas the 2025 paper fuses sparse BM25 (lambda=0.35) with dense cross-encoder reranking to retain exact formulas and technical tokens.",
+    "minimal_tool_chain": ["pdf_search", "arxiv_search"]
+  },
+  {
+    "id": "q14",
+    "question": "Compare the Adaptive Tool Routing paper's dynamic routing mechanism against Toolformer (Schick et al., 2023) retrieved from arXiv, and compute the accuracy drop in Table 2 when removing the fallback mechanism.",
+    "pdf_file": "adaptive_tool_routing_2025.pdf",
+    "category": "cross_paper",
+    "difficulty": "hard",
+    "ground_truth": "Toolformer (arXiv:2302.04761) trains an LLM via self-supervised fine-tuning to emit API calls inline, whereas ATR uses a pre-execution complexity router with step budgets and fallback; removing fallback drops SciBench-Agent accuracy by 6.4 percentage points (68.5% to 62.1%).",
+    "minimal_tool_chain": ["pdf_search", "arxiv_search", "table_extractor", "code_executor"]
+  },
+  {
+    "id": "q15",
+    "question": "Retrieve the SISA paper (Bourtoule et al., 2021) referenced in Related Work via arXiv, explain why SISA shards datasets, and calculate the accuracy advantage and MIA gap reduction of PerInstance-MU over SISA from Table 1.",
+    "pdf_file": "machine_unlearning_privacy_2025.pdf",
+    "category": "cross_paper",
+    "difficulty": "hard",
+    "ground_truth": "Machine Unlearning (arXiv:1912.03817) proposes SISA (Sharded, Isolated, Sliced, and Aggregated training) to limit retraining to affected shards; in Table 1, PerInstance-MU outperforms SISA by +1.6 pp in test accuracy (90.8% vs 89.2%) and reduces the MIA gap by 0.8 pp (1.2% to 0.4%, a 66.67% relative reduction).",
+    "minimal_tool_chain": ["pdf_search", "arxiv_search", "table_extractor", "code_executor"]
+  },
+  {
+    "id": "q16",
+    "question": "Query the local conference database to find how many ICML 2025 papers mention 'tool-augmented' in their title or abstract, and list their presentation statuses.",
+    "pdf_file": "paperarena_2510.10909v4.pdf",
+    "category": "database",
+    "difficulty": "easy",
+    "ground_truth": "4 ICML 2025 papers mention 'tool-augmented' (2 Oral, 1 Spotlight, 1 Poster).",
+    "minimal_tool_chain": ["database_querier"]
+  },
+  {
+    "id": "q17",
+    "question": "How many NeurIPS 2025 papers in the local conference database focus on 'time series forecasting'?",
+    "pdf_file": "time_series_llm_forecasting_2025.pdf",
+    "category": "database",
+    "difficulty": "easy",
+    "ground_truth": "3 papers in NeurIPS 2025 focus on time series forecasting.",
+    "minimal_tool_chain": ["database_querier"]
+  },
+  {
+    "id": "q18",
+    "question": "The first paragraph of Related Work in the PerInstance-MU paper identifies a topic of growing interest at NeurIPS. Query the database for 2024 and 2025 NeurIPS papers on this topic and compute its exact percentage growth.",
+    "pdf_file": "machine_unlearning_privacy_2025.pdf",
+    "category": "database",
+    "difficulty": "medium",
+    "ground_truth": "Topic: machine unlearning. NeurIPS 2024: 3 papers; NeurIPS 2025: 6 papers; percentage growth: 100.00%.",
+    "minimal_tool_chain": ["pdf_search", "database_querier", "database_querier", "code_executor"]
+  },
+  {
+    "id": "q19",
+    "question": "Section 1 of the Hybrid BM25 paper notes rapid growth of a topic at ICLR. Identify that topic from the PDF, query the conference database for ICLR 2024 and ICLR 2025 counts, and compute the percentage growth.",
+    "pdf_file": "retrieval_augmented_science_2025.pdf",
+    "category": "database",
+    "difficulty": "medium",
+    "ground_truth": "Topic: retrieval-augmented generation. ICLR 2024: 2 papers; ICLR 2025: 5 papers; percentage growth: 150.00%.",
+    "minimal_tool_chain": ["pdf_search", "database_querier", "database_querier", "code_executor"]
+  },
+  {
+    "id": "q20",
+    "question": "Query the local database to compare the total number of ICLR 2025 papers mentioning 'multimodal' against the total number of NeurIPS 2025 papers mentioning 'machine unlearning', and compute the percentage difference relative to ICLR 2025.",
+    "pdf_file": "paperarena_2510.10909v4.pdf",
+    "category": "database",
+    "difficulty": "hard",
+    "ground_truth": "ICLR 2025 'multimodal': 5 papers; NeurIPS 2025 'machine unlearning': 6 papers; NeurIPS 2025 has 20.00% more papers (difference of 1).",
+    "minimal_tool_chain": ["database_querier", "database_querier", "code_executor"]
+  }
+]
